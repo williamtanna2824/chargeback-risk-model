@@ -1,0 +1,284 @@
+[
+  {
+    "runId": "run1",
+    "hypothesisId": "H11",
+    "message": "[realistic_~3pct] RandomForest @0.5 under 8.0% imbalance",
+    "data": {
+      "rows": 900,
+      "chargebacks": 72,
+      "rate_pct": 8.0,
+      "test_rows": 180,
+      "test_chargebacks": 14,
+      "roc_auc": 0.9765,
+      "pr_auc": 0.8686,
+      "at_0.5": {
+        "threshold": 0.5,
+        "precision": 0.8462,
+        "recall": 0.7857,
+        "f1": 0.8148,
+        "tp": 11,
+        "fp": 2,
+        "tn": 164,
+        "fn": 3
+      }
+    }
+  },
+  {
+    "runId": "run1",
+    "hypothesisId": "H11",
+    "message": "[imbalanced_~1.5pct] RandomForest @0.5 under 5.417% imbalance",
+    "data": {
+      "rows": 1200,
+      "chargebacks": 65,
+      "rate_pct": 5.417,
+      "test_rows": 240,
+      "test_chargebacks": 13,
+      "roc_auc": 0.9886,
+      "pr_auc": 0.8748,
+      "at_0.5": {
+        "threshold": 0.5,
+        "precision": 0.9,
+        "recall": 0.6923,
+        "f1": 0.7826,
+        "tp": 9,
+        "fp": 1,
+        "tn": 226,
+        "fn": 4
+      }
+    }
+  },
+  {
+    "runId": "run1",
+    "hypothesisId": "H12",
+    "message": "Decision-threshold sweep (0.5 default vs recall-optimised)",
+    "data": {
+      "sweep": [
+        {
+          "threshold": 0.1,
+          "precision": 0.6471,
+          "recall": 0.7857,
+          "f1": 0.7097,
+          "tp": 11,
+          "fp": 6,
+          "tn": 160,
+          "fn": 3
+        },
+        {
+          "threshold": 0.2,
+          "precision": 0.7857,
+          "recall": 0.7857,
+          "f1": 0.7857,
+          "tp": 11,
+          "fp": 3,
+          "tn": 163,
+          "fn": 3
+        },
+        {
+          "threshold": 0.3,
+          "precision": 0.7857,
+          "recall": 0.7857,
+          "f1": 0.7857,
+          "tp": 11,
+          "fp": 3,
+          "tn": 163,
+          "fn": 3
+        },
+        {
+          "threshold": 0.4,
+          "precision": 0.8462,
+          "recall": 0.7857,
+          "f1": 0.8148,
+          "tp": 11,
+          "fp": 2,
+          "tn": 164,
+          "fn": 3
+        },
+        {
+          "threshold": 0.5,
+          "precision": 0.8462,
+          "recall": 0.7857,
+          "f1": 0.8148,
+          "tp": 11,
+          "fp": 2,
+          "tn": 164,
+          "fn": 3
+        },
+        {
+          "threshold": 0.6,
+          "precision": 0.9167,
+          "recall": 0.7857,
+          "f1": 0.8462,
+          "tp": 11,
+          "fp": 1,
+          "tn": 165,
+          "fn": 3
+        },
+        {
+          "threshold": 0.7,
+          "precision": 1.0,
+          "recall": 0.7143,
+          "f1": 0.8333,
+          "tp": 10,
+          "fp": 0,
+          "tn": 166,
+          "fn": 4
+        },
+        {
+          "threshold": 0.8,
+          "precision": 1.0,
+          "recall": 0.2857,
+          "f1": 0.4444,
+          "tp": 4,
+          "fp": 0,
+          "tn": 166,
+          "fn": 10
+        },
+        {
+          "threshold": 0.9,
+          "precision": 1.0,
+          "recall": 0.0714,
+          "f1": 0.1333,
+          "tp": 1,
+          "fp": 0,
+          "tn": 166,
+          "fn": 13
+        }
+      ],
+      "at_0.5": {
+        "threshold": 0.5,
+        "precision": 0.8462,
+        "recall": 0.7857,
+        "f1": 0.8148,
+        "tp": 11,
+        "fp": 2,
+        "tn": 164,
+        "fn": 3
+      },
+      "recall_optimal": {
+        "threshold": 0.6,
+        "precision": 0.9167,
+        "recall": 0.7857,
+        "f1": 0.8462,
+        "tp": 11,
+        "fp": 1,
+        "tn": 165,
+        "fn": 3
+      },
+      "f1_optimal": {
+        "threshold": 0.6,
+        "precision": 0.9167,
+        "recall": 0.7857,
+        "f1": 0.8462,
+        "tp": 11,
+        "fp": 1,
+        "tn": 165,
+        "fn": 3
+      },
+      "recall_gain_vs_0.5": 0.0
+    }
+  },
+  {
+    "runId": "run1",
+    "hypothesisId": "H13",
+    "message": "rule_based_risk_score leakage and dominance",
+    "data": {
+      "corr_rule_score_vs_label": 0.6665,
+      "auc_with_rule_features": 0.9765,
+      "auc_without_rule_features": 0.7438,
+      "auc_drop_when_removed": 0.2327,
+      "top_features": [
+        {
+          "feature": "num__rule_based_risk_score",
+          "importance": 0.3274
+        },
+        {
+          "feature": "num__merchant_chargeback_rate_30d",
+          "importance": 0.1515
+        },
+        {
+          "feature": "cat__rule_based_risk_level_LOW",
+          "importance": 0.1145
+        },
+        {
+          "feature": "cat__rule_based_risk_level_CRITICAL",
+          "importance": 0.0938
+        },
+        {
+          "feature": "cat__rule_based_risk_level_MEDIUM",
+          "importance": 0.0604
+        },
+        {
+          "feature": "cat__rule_based_risk_level_HIGH",
+          "importance": 0.0349
+        },
+        {
+          "feature": "num__amount_z_score",
+          "importance": 0.0238
+        },
+        {
+          "feature": "num__country_risk_score",
+          "importance": 0.021
+        },
+        {
+          "feature": "num__amount",
+          "importance": 0.0204
+        },
+        {
+          "feature": "num__payment_method_risk_score",
+          "importance": 0.014
+        },
+        {
+          "feature": "num__shared_device_count",
+          "importance": 0.0117
+        },
+        {
+          "feature": "num__merchant_transaction_count_7d",
+          "importance": 0.0115
+        }
+      ],
+      "rule_features_total_importance": 0.631,
+      "note": "rule_based_risk_score includes +20 chargebackHistory when chargeback=true -> direct label leakage"
+    }
+  },
+  {
+    "runId": "run1",
+    "hypothesisId": "H13",
+    "message": "Training pipeline feature set after leakage fix",
+    "data": {
+      "feature_columns": [
+        "amount",
+        "country_risk_score",
+        "payment_method_risk_score",
+        "merchant_chargeback_rate_30d",
+        "merchant_transaction_count_24h",
+        "merchant_transaction_count_7d",
+        "is_duplicate",
+        "is_round_number",
+        "amount_z_score",
+        "is_amount_outlier",
+        "has_future_timestamp",
+        "is_missing_country",
+        "bin_country_mismatch",
+        "ip_country_mismatch",
+        "shared_device_count",
+        "prior_chargebacks_same_device",
+        "country",
+        "payment_method",
+        "merchant_id_or_name"
+      ],
+      "leaky_features_still_present": [],
+      "leak_excluded": true
+    }
+  },
+  {
+    "runId": "run1",
+    "hypothesisId": "H12",
+    "message": "Decision threshold is config-driven (no longer hardcoded)",
+    "data": {
+      "threshold_from_current_config": 0.5,
+      "threshold_if_config_set_0.3": 0.3,
+      "threshold_if_retrain_set_0.25": 0.25,
+      "config_driven": true
+    }
+  }
+]

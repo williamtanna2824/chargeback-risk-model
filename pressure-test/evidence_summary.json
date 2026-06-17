@@ -1,0 +1,744 @@
+[
+  {
+    "hypothesisId": "H4",
+    "runId": "run1",
+    "message": "Clean low-risk txns at increasing amounts (only amount varies)",
+    "data": {
+      "detail": [
+        {
+          "amount": 500,
+          "score": 38,
+          "final": 38,
+          "level": "MEDIUM",
+          "amountPts": 0,
+          "roundFlag": true
+        },
+        {
+          "amount": 900,
+          "score": 30,
+          "final": 30,
+          "level": "LOW",
+          "amountPts": 0,
+          "roundFlag": false
+        },
+        {
+          "amount": 1000,
+          "score": 36,
+          "final": 36,
+          "level": "MEDIUM",
+          "amountPts": 10,
+          "roundFlag": true
+        },
+        {
+          "amount": 2500,
+          "score": 36,
+          "final": 36,
+          "level": "MEDIUM",
+          "amountPts": 10,
+          "roundFlag": true
+        },
+        {
+          "amount": 4999,
+          "score": 28,
+          "final": 28,
+          "level": "LOW",
+          "amountPts": 10,
+          "roundFlag": false
+        },
+        {
+          "amount": 5000,
+          "score": 43,
+          "final": 43,
+          "level": "MEDIUM",
+          "amountPts": 25,
+          "roundFlag": false
+        },
+        {
+          "amount": 9999,
+          "score": 43,
+          "final": 43,
+          "level": "MEDIUM",
+          "amountPts": 25,
+          "roundFlag": false
+        },
+        {
+          "amount": 10000,
+          "score": 53,
+          "final": 53,
+          "level": "MEDIUM",
+          "amountPts": 35,
+          "roundFlag": false
+        },
+        {
+          "amount": 25000,
+          "score": 55,
+          "final": 55,
+          "level": "MEDIUM",
+          "amountPts": 35,
+          "roundFlag": false
+        },
+        {
+          "amount": 75000,
+          "score": 100,
+          "final": 100,
+          "level": "CRITICAL",
+          "amountPts": 50,
+          "roundFlag": false
+        },
+        {
+          "amount": 250000,
+          "score": 100,
+          "final": 100,
+          "level": "CRITICAL",
+          "amountPts": 50,
+          "roundFlag": false
+        }
+      ],
+      "cleanReachingReview65": 2,
+      "total": 11,
+      "amountScoring": {
+        "CRITICAL": {
+          "scorePoints": 35
+        },
+        "HIGH": {
+          "scorePoints": 25
+        },
+        "MEDIUM": {
+          "scorePoints": 10
+        },
+        "LOW": {
+          "scorePoints": 0
+        }
+      },
+      "amountTiers": {
+        "LOW": {
+          "maxExclusive": 1000
+        },
+        "MEDIUM": {
+          "min": 1000,
+          "max": 4999
+        },
+        "HIGH": {
+          "min": 5000,
+          "max": 9999
+        },
+        "CRITICAL": {
+          "min": 10000
+        }
+      }
+    }
+  },
+  {
+    "hypothesisId": "H5",
+    "runId": "run1",
+    "message": "Country risk points: UNKNOWN vs MEDIUM vs LOW",
+    "data": {
+      "detail": [
+        {
+          "country": "United States",
+          "countryPts": 0,
+          "score": 8,
+          "level": "LOW",
+          "flags": []
+        },
+        {
+          "country": "Brazil",
+          "countryPts": 15,
+          "score": 23,
+          "level": "LOW",
+          "flags": []
+        },
+        {
+          "country": "Nigeria",
+          "countryPts": 30,
+          "score": 38,
+          "level": "MEDIUM",
+          "flags": []
+        },
+        {
+          "country": "Poland",
+          "countryPts": 10,
+          "score": 18,
+          "level": "LOW",
+          "flags": []
+        },
+        {
+          "country": "Greece",
+          "countryPts": 10,
+          "score": 18,
+          "level": "LOW",
+          "flags": []
+        },
+        {
+          "country": "Iceland",
+          "countryPts": 10,
+          "score": 18,
+          "level": "LOW",
+          "flags": []
+        },
+        {
+          "country": "Estonia",
+          "countryPts": 10,
+          "score": 18,
+          "level": "LOW",
+          "flags": []
+        },
+        {
+          "country": "Slovenia",
+          "countryPts": 10,
+          "score": 18,
+          "level": "LOW",
+          "flags": []
+        },
+        {
+          "country": "Unknown",
+          "countryPts": 10,
+          "score": 28,
+          "level": "LOW",
+          "flags": [
+            "MISSING_COUNTRY"
+          ]
+        },
+        {
+          "country": "Unknown",
+          "countryPts": 10,
+          "score": 28,
+          "level": "LOW",
+          "flags": [
+            "MISSING_COUNTRY"
+          ]
+        }
+      ],
+      "scorePoints": {
+        "HIGH": 30,
+        "MEDIUM": 15,
+        "LOW": 0,
+        "UNKNOWN": 10
+      },
+      "note": "UNKNOWN scorePoints vs MEDIUM scorePoints"
+    }
+  },
+  {
+    "hypothesisId": "H6",
+    "runId": "run1",
+    "message": "Merchant chargeback-rate band assignment near 5% / 20% edges",
+    "data": {
+      "baseline": [
+        {
+          "merchant": "M_21pct",
+          "cbRate": 21,
+          "flags": [
+            "MERCHANT_CHARGEBACK_RATE_HIGH"
+          ]
+        },
+        {
+          "merchant": "M_20pct",
+          "cbRate": 20,
+          "flags": [
+            "MERCHANT_CHARGEBACK_RATE_HIGH"
+          ]
+        },
+        {
+          "merchant": "M_19pct",
+          "cbRate": 19,
+          "flags": [
+            "MERCHANT_CHARGEBACK_RATE_MEDIUM"
+          ]
+        },
+        {
+          "merchant": "M_5pct",
+          "cbRate": 5,
+          "flags": [
+            "MERCHANT_CHARGEBACK_RATE_MEDIUM"
+          ]
+        },
+        {
+          "merchant": "M_4_9pct",
+          "cbRate": 5,
+          "flags": [
+            "MERCHANT_CHARGEBACK_RATE_MEDIUM"
+          ]
+        },
+        {
+          "merchant": "M_4pct",
+          "cbRate": 4,
+          "flags": []
+        }
+      ],
+      "bands": {
+        "LOW": {
+          "maxExclusive": 5
+        },
+        "MEDIUM": {
+          "min": 5,
+          "maxExclusive": 20
+        },
+        "HIGH": {
+          "min": 20
+        }
+      },
+      "flagsByMerchant": {
+        "M_4pct": [],
+        "M_5pct": [
+          "MERCHANT_CHARGEBACK_RATE_MEDIUM"
+        ],
+        "M_19pct": [
+          "MERCHANT_CHARGEBACK_RATE_MEDIUM"
+        ],
+        "M_20pct": [
+          "MERCHANT_CHARGEBACK_RATE_HIGH"
+        ],
+        "M_4_9pct": [
+          "MERCHANT_CHARGEBACK_RATE_MEDIUM"
+        ],
+        "M_21pct": [
+          "MERCHANT_CHARGEBACK_RATE_HIGH"
+        ]
+      }
+    }
+  },
+  {
+    "hypothesisId": "H7",
+    "runId": "run1",
+    "message": "Normal high-volume merchant (60 clean small txns/day)",
+    "data": {
+      "totalTxns": 60,
+      "velocityFlaggedCount": 60,
+      "sampleFlags": [
+        "MERCHANT_VELOCITY_HIGH_24H",
+        "MERCHANT_VELOCITY_BURST"
+      ],
+      "sampleScore": 44,
+      "sampleLevel": "MEDIUM",
+      "velocityViolations": 61,
+      "velocity24hHighThreshold": 9,
+      "burstMin": 3
+    }
+  },
+  {
+    "hypothesisId": "H8",
+    "runId": "run1",
+    "message": "Legit repeated fixed prices (coffee $4.50, subscription $9.99) same day",
+    "data": {
+      "totalTxns": 55,
+      "potentialDuplicateFlagged": 0,
+      "duplicateGroups": [],
+      "dupKeyDefinition": "merchant|amount|date"
+    }
+  },
+  {
+    "hypothesisId": "H9",
+    "runId": "run1",
+    "message": "z-score threshold 2.5 on tiny (n=3) and skewed datasets",
+    "data": {
+      "zThreshold": 2.5,
+      "smallDataset": [
+        {
+          "amount": 100,
+          "z": 0.674,
+          "outlier": false
+        },
+        {
+          "amount": 120,
+          "z": 0,
+          "outlier": false
+        },
+        {
+          "amount": 5000,
+          "z": 164.576,
+          "outlier": false
+        }
+      ],
+      "skewStats": {
+        "mean": 47737.14,
+        "stdDev": 212932.46,
+        "median": 110,
+        "max": 1000000
+      },
+      "genuine4xTxn": {
+        "amount": 400,
+        "z": 19.56,
+        "flaggedOutlier": true
+      },
+      "totalOutliersFlaggedInSkew": 2,
+      "note": "engine uses population std (÷N); single mega outlier inflates std and masks genuine outliers"
+    }
+  },
+  {
+    "hypothesisId": "H10",
+    "runId": "run1",
+    "message": "Inferred labels on refunds / won-disputes / reversed / returned / open cases",
+    "data": {
+      "detail": [
+        {
+          "merchant": "RefundShop",
+          "status": null,
+          "chargeback": false,
+          "labelSource": null,
+          "actualOutcome": 0
+        },
+        {
+          "merchant": "WonDispute",
+          "status": "Won",
+          "chargeback": false,
+          "labelSource": null,
+          "actualOutcome": 0
+        },
+        {
+          "merchant": "Reversal",
+          "status": "reversed_cb",
+          "chargeback": false,
+          "labelSource": null,
+          "actualOutcome": 0
+        },
+        {
+          "merchant": "Returned",
+          "status": "returned",
+          "chargeback": false,
+          "labelSource": null,
+          "actualOutcome": 0
+        },
+        {
+          "merchant": "OpenCase",
+          "status": "under review",
+          "chargeback": true,
+          "labelSource": null,
+          "actualOutcome": 1
+        },
+        {
+          "merchant": "CleanNone",
+          "status": "None",
+          "chargeback": false,
+          "labelSource": null,
+          "actualOutcome": 0
+        },
+        {
+          "merchant": "RealFraud",
+          "status": "lost",
+          "chargeback": true,
+          "labelSource": null,
+          "actualOutcome": 1
+        }
+      ],
+      "labelDetail": [
+        {
+          "merchant": "RefundShop",
+          "chargeback_label": 0,
+          "rule_score": 50
+        },
+        {
+          "merchant": "WonDispute",
+          "chargeback_label": 0,
+          "rule_score": 50
+        },
+        {
+          "merchant": "Reversal",
+          "chargeback_label": 0,
+          "rule_score": 50
+        },
+        {
+          "merchant": "Returned",
+          "chargeback_label": 0,
+          "rule_score": 50
+        },
+        {
+          "merchant": "OpenCase",
+          "chargeback_label": 1,
+          "rule_score": 76
+        },
+        {
+          "merchant": "CleanNone",
+          "chargeback_label": 0,
+          "rule_score": 50
+        },
+        {
+          "merchant": "RealFraud",
+          "chargeback_label": 1,
+          "rule_score": 86
+        }
+      ],
+      "falselyLabeledChargeback": [],
+      "falseCount": 0
+    }
+  },
+  {
+    "hypothesisId": "H1",
+    "runId": "run1",
+    "message": "finalRiskScore band distribution: clean vs chargeback (bands 35/65/85)",
+    "data": {
+      "bands": {
+        "LOW": {
+          "min": 0,
+          "max": 34
+        },
+        "MEDIUM": {
+          "min": 35,
+          "max": 64
+        },
+        "HIGH": {
+          "min": 65,
+          "max": 84
+        },
+        "CRITICAL": {
+          "min": 85,
+          "max": 100
+        }
+      },
+      "cleanCount": 828,
+      "chargebackCount": 72,
+      "cleanBands": {
+        "LOW": 476,
+        "MEDIUM": 315,
+        "HIGH": 31,
+        "CRITICAL": 6
+      },
+      "chargebackBands": {
+        "LOW": 0,
+        "MEDIUM": 5,
+        "HIGH": 23,
+        "CRITICAL": 44
+      },
+      "cleanPctInMediumPlus": 42.512,
+      "chargebackPctInLow": 0,
+      "cleanScoreP50": 31,
+      "cbScoreP50": 90
+    }
+  },
+  {
+    "hypothesisId": "H2",
+    "runId": "run1",
+    "message": "Divergence between riskScore, finalRiskScore and riskLevel",
+    "data": {
+      "total": 900,
+      "riskScoreNeqFinalRiskScore": 0,
+      "finalRiskScoreOver100": 0,
+      "riskLevelMismatchVsFinal": 0,
+      "examples": [],
+      "note": "riskLevel derived from capped riskScore; finalRiskScore (sum of scoreBreakdown) is uncapped and used by validation/threshold/ML"
+    }
+  },
+  {
+    "hypothesisId": "H3",
+    "runId": "run1",
+    "message": "Threshold sweep on labeled data (is score 65 the right review cutoff?)",
+    "data": {
+      "defaultThreshold": 65,
+      "available": true,
+      "rows": [
+        {
+          "threshold": 30,
+          "precision": 0.1437,
+          "recall": 1,
+          "f1": 0.2513,
+          "flagged": 501,
+          "cbCaught": 72,
+          "cleanFlagged": 429
+        },
+        {
+          "threshold": 35,
+          "precision": 0.1698,
+          "recall": 1,
+          "f1": 0.2903,
+          "flagged": 424,
+          "cbCaught": 72,
+          "cleanFlagged": 352
+        },
+        {
+          "threshold": 40,
+          "precision": 0.2188,
+          "recall": 1,
+          "f1": 0.359,
+          "flagged": 329,
+          "cbCaught": 72,
+          "cleanFlagged": 257
+        },
+        {
+          "threshold": 45,
+          "precision": 0.2806,
+          "recall": 0.9861,
+          "f1": 0.4369,
+          "flagged": 253,
+          "cbCaught": 71,
+          "cleanFlagged": 182
+        },
+        {
+          "threshold": 50,
+          "precision": 0.3641,
+          "recall": 0.9861,
+          "f1": 0.5318,
+          "flagged": 195,
+          "cbCaught": 71,
+          "cleanFlagged": 124
+        },
+        {
+          "threshold": 55,
+          "precision": 0.4487,
+          "recall": 0.9722,
+          "f1": 0.614,
+          "flagged": 156,
+          "cbCaught": 70,
+          "cleanFlagged": 86
+        },
+        {
+          "threshold": 60,
+          "precision": 0.562,
+          "recall": 0.9444,
+          "f1": 0.7047,
+          "flagged": 121,
+          "cbCaught": 68,
+          "cleanFlagged": 53
+        },
+        {
+          "threshold": 65,
+          "precision": 0.6442,
+          "recall": 0.9306,
+          "f1": 0.7614,
+          "flagged": 104,
+          "cbCaught": 67,
+          "cleanFlagged": 37
+        },
+        {
+          "threshold": 70,
+          "precision": 0.7654,
+          "recall": 0.8611,
+          "f1": 0.8104,
+          "flagged": 81,
+          "cbCaught": 62,
+          "cleanFlagged": 19
+        },
+        {
+          "threshold": 75,
+          "precision": 0.8082,
+          "recall": 0.8194,
+          "f1": 0.8138,
+          "flagged": 73,
+          "cbCaught": 59,
+          "cleanFlagged": 14
+        },
+        {
+          "threshold": 80,
+          "precision": 0.85,
+          "recall": 0.7083,
+          "f1": 0.7727,
+          "flagged": 60,
+          "cbCaught": 51,
+          "cleanFlagged": 9
+        },
+        {
+          "threshold": 85,
+          "precision": 0.88,
+          "recall": 0.6111,
+          "f1": 0.7213,
+          "flagged": 50,
+          "cbCaught": 44,
+          "cleanFlagged": 6
+        }
+      ],
+      "recommendations": {
+        "maxRecall": {
+          "threshold": 40,
+          "precision": 0.2188,
+          "recall": 1,
+          "accuracy": 0.7144,
+          "falsePositiveRate": 0.3104,
+          "falseNegativeRate": 0,
+          "f1": 0.359,
+          "transactionsFlagged": 329,
+          "estimatedChargebacksCaught": 72,
+          "estimatedCleanIncorrectlyFlagged": 257
+        },
+        "maxPrecision": {
+          "threshold": 85,
+          "precision": 0.88,
+          "recall": 0.6111,
+          "accuracy": 0.9622,
+          "falsePositiveRate": 0.0072,
+          "falseNegativeRate": 0.3889,
+          "f1": 0.7213,
+          "transactionsFlagged": 50,
+          "estimatedChargebacksCaught": 44,
+          "estimatedCleanIncorrectlyFlagged": 6
+        },
+        "balancedF1": {
+          "threshold": 75,
+          "precision": 0.8082,
+          "recall": 0.8194,
+          "accuracy": 0.97,
+          "falsePositiveRate": 0.0169,
+          "falseNegativeRate": 0.1806,
+          "f1": 0.8138,
+          "transactionsFlagged": 73,
+          "estimatedChargebacksCaught": 59,
+          "estimatedCleanIncorrectlyFlagged": 14
+        }
+      }
+    }
+  },
+  {
+    "hypothesisId": "H14",
+    "runId": "run1",
+    "message": "Validation-metrics row exclusion vs total",
+    "data": {
+      "total": 900,
+      "labeledRowCount": 900,
+      "excludedRowCount": 0,
+      "excludedPct": 0,
+      "metricsAvailable": true,
+      "warnings": []
+    }
+  },
+  {
+    "hypothesisId": "H14b",
+    "runId": "run1",
+    "message": "Weak-label dataset (no outcome columns) — validation availability",
+    "data": {
+      "total": 200,
+      "metricsAvailable": false,
+      "unavailableReason": "Validation metrics unavailable because this dataset does not include actual chargeback outcomes.",
+      "labeledRowCount": 0,
+      "excludedRowCount": 200
+    }
+  },
+  {
+    "hypothesisId": "H11",
+    "runId": "run1",
+    "message": "ML export class balance for training",
+    "data": {
+      "realistic": {
+        "rows": 900,
+        "chargebacks": 72,
+        "rate": 8
+      },
+      "imbalanced": {
+        "rows": 1200,
+        "chargebacks": 65,
+        "rate": 5.417
+      },
+      "columns": [
+        "transaction_id",
+        "amount",
+        "country",
+        "country_risk_score",
+        "payment_method",
+        "payment_method_risk_score",
+        "merchant_id_or_name",
+        "merchant_chargeback_rate_30d",
+        "merchant_transaction_count_24h",
+        "merchant_transaction_count_7d",
+        "is_duplicate",
+        "is_round_number",
+        "amount_z_score",
+        "is_amount_outlier",
+        "has_future_timestamp",
+        "is_missing_country",
+        "bin_country_mismatch",
+        "ip_country_mismatch",
+        "shared_device_count",
+        "prior_chargebacks_same_device",
+        "rule_based_risk_score",
+        "rule_based_risk_level",
+        "chargeback_label"
+      ]
+    }
+  }
+]

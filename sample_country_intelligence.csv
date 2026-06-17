@@ -1,0 +1,1141 @@
+transaction_id,merchant,merchant_id,country,amount,currency,payment_method,date,is_chargeback,chargeback_reason,fraud_type,card_bin,issuer_country,ip_country,device_id,customer_id,email,velocity_24h
+TXN-00001,Initech,M-1,United States,212,USD,Credit Card,2026-04-16,false,,,446209,United States,United States,D-447,C-548,user479@mail.com,4
+TXN-00002,Hooli,M-2,United States,138,USD,Credit Card,2026-04-10,false,,,410986,United States,United States,D-634,C-762,user180@mail.com,2
+TXN-00003,Initech,M-3,United States,149,USD,Credit Card,2026-04-17,false,,,493020,United States,United States,D-775,C-214,user573@mail.com,6
+TXN-00004,Initech,M-4,United States,184,USD,Credit Card,2026-04-19,false,,,464162,United States,United States,D-802,C-443,user729@mail.com,4
+TXN-00005,Initech,M-0,United States,166,USD,Credit Card,2026-04-16,false,,,441932,United States,United States,D-704,C-535,user356@mail.com,3
+TXN-00006,Globex,M-1,United States,150,USD,Credit Card,2026-04-11,false,,,434866,United States,United States,D-117,C-267,user120@mail.com,5
+TXN-00007,Globex,M-2,United States,151,USD,Credit Card,2026-04-14,false,,,410027,United States,United States,D-676,C-835,user269@mail.com,4
+TXN-00008,Globex,M-3,United States,173,USD,Credit Card,2026-04-08,false,,,411002,United States,United States,D-465,C-155,user306@mail.com,6
+TXN-00009,Initech,M-4,United States,212,USD,Credit Card,2026-04-16,false,,,411718,United States,United States,D-662,C-579,user569@mail.com,2
+TXN-00010,Globex,M-0,United States,198,USD,Credit Card,2026-04-13,false,,,417370,United States,United States,D-269,C-265,user846@mail.com,2
+TXN-00011,Initech,M-1,United States,166,USD,Credit Card,2026-04-18,false,,,446049,United States,United States,D-306,C-862,user276@mail.com,2
+TXN-00012,Hooli,M-2,United States,158,USD,Credit Card,2026-04-19,false,,,462335,United States,United States,D-634,C-500,user639@mail.com,2
+TXN-00013,Globex,M-3,United States,166,USD,Credit Card,2026-04-16,false,,,447281,United States,United States,D-343,C-204,user813@mail.com,4
+TXN-00014,Hooli,M-4,United States,152,USD,Credit Card,2026-04-16,false,,,468038,United States,United States,D-770,C-275,user875@mail.com,3
+TXN-00015,Umbrella,M-0,United States,214,USD,Credit Card,2026-04-02,false,,,451575,United States,United States,D-662,C-212,user820@mail.com,2
+TXN-00016,Acme,M-1,United States,192,USD,Credit Card,2026-04-19,false,,,455697,United States,United States,D-501,C-447,user549@mail.com,2
+TXN-00017,Acme,M-2,United States,196,USD,Credit Card,2026-04-13,false,,,494629,United States,United States,D-696,C-876,user391@mail.com,1
+TXN-00018,Initech,M-3,United States,215,USD,Credit Card,2026-04-13,false,,,483617,United States,United States,D-276,C-170,user833@mail.com,2
+TXN-00019,Globex,M-4,United States,149,USD,Credit Card,2026-04-14,false,,,436212,United States,US,D-754,C-656,user590@mail.com,4
+TXN-00020,Umbrella,M-0,United States,216,USD,Credit Card,2026-04-18,false,,,478803,United States,United States,D-708,C-793,user294@mail.com,6
+TXN-00021,Initech,M-1,United States,236,USD,Credit Card,2026-04-02,false,,,448975,United States,United States,D-849,C-898,user339@mail.com,4
+TXN-00022,Acme,M-2,United States,139,USD,Credit Card,2026-04-09,false,,,411902,United States,United States,D-517,C-599,user682@mail.com,4
+TXN-00023,Acme,M-3,United States,143,USD,Credit Card,2026-04-01,false,,,488760,United States,United States,D-80,C-650,user667@mail.com,1
+TXN-00024,Umbrella,M-4,United States,201,USD,Credit Card,2026-04-09,false,,,482327,United States,United States,D-457,C-498,user471@mail.com,4
+TXN-00025,Hooli,M-0,United States,122,USD,Credit Card,2026-04-05,false,,,411135,United States,United States,D-8,C-475,user455@mail.com,1
+TXN-00026,Umbrella,M-1,United States,151,USD,Credit Card,2026-04-08,false,,,432965,United States,United States,D-243,C-263,user560@mail.com,1
+TXN-00027,Umbrella,M-2,United States,181,USD,Credit Card,2026-04-04,false,,,481411,United States,United States,D-185,C-773,user447@mail.com,3
+TXN-00028,Acme,M-3,United States,154,USD,Credit Card,2026-04-20,false,,,462179,United States,United States,D-160,C-879,user342@mail.com,6
+TXN-00029,Globex,M-4,United States,170,USD,Credit Card,2026-04-25,false,,,462025,United States,United States,D-875,C-277,user147@mail.com,1
+TXN-00030,Acme,M-0,United States,200,USD,Credit Card,2026-04-13,false,,,497970,United States,United States,D-352,C-589,user793@mail.com,6
+TXN-00031,Acme,M-1,United States,121,USD,Credit Card,2026-04-12,false,,,457854,United States,United States,D-819,C-96,user32@mail.com,3
+TXN-00032,Initech,M-2,United States,128,USD,Credit Card,2026-04-27,false,,,470566,United States,United States,D-710,C-328,user883@mail.com,5
+TXN-00033,Umbrella,M-3,United States,178,USD,Credit Card,2026-04-26,false,,,428979,United States,United States,D-189,C-877,user136@mail.com,3
+TXN-00034,Acme,M-4,United States,216,USD,Credit Card,2026-04-05,false,,,407601,United States,United States,D-560,C-359,user740@mail.com,1
+TXN-00035,Globex,M-0,United States,160,USD,Credit Card,2026-04-15,false,,,499597,United States,United States,D-524,C-476,user446@mail.com,1
+TXN-00036,Umbrella,M-1,United States,140,USD,Credit Card,2026-04-10,false,,,420498,United States,United States,D-165,C-305,user573@mail.com,1
+TXN-00037,Initech,M-2,United States,178,USD,Credit Card,2026-04-10,false,,,477698,United States,United States,D-750,C-422,user504@mail.com,2
+TXN-00038,Initech,M-3,United States,231,USD,Credit Card,2026-04-28,false,,,486356,United States,United States,D-813,C-245,user281@mail.com,4
+TXN-00039,Acme,M-4,United States,172,USD,Credit Card,2026-04-10,false,,,457374,United States,United States,D-367,C-236,user523@mail.com,4
+TXN-00040,Hooli,M-0,United States,209,USD,Credit Card,2026-04-09,false,,,437200,United States,United States,D-159,C-827,user556@mail.com,1
+TXN-00041,Umbrella,M-1,United States,201,USD,Credit Card,2026-04-12,false,,,402108,United States,United States,D-316,C-389,user152@mail.com,2
+TXN-00042,Hooli,M-2,United States,164,USD,Credit Card,2026-04-03,false,,,459676,United States,United States,D-792,C-646,user877@mail.com,2
+TXN-00043,Hooli,M-3,United States,140,USD,Credit Card,2026-04-28,false,,,412059,United States,United States,D-379,C-88,user814@mail.com,3
+TXN-00044,Hooli,M-4,United States,191,USD,Credit Card,2026-04-13,false,,,472654,United States,US,D-316,C-553,user814@mail.com,5
+TXN-00045,Hooli,M-0,United States,237,USD,Credit Card,2026-04-23,false,,,465265,United States,United States,D-94,C-549,user811@mail.com,6
+TXN-00046,Acme,M-1,United States,209,USD,Credit Card,2026-04-25,false,,,427728,United States,United States,D-157,C-381,user297@mail.com,3
+TXN-00047,Initech,M-2,United States,144,USD,Credit Card,2026-04-04,false,,,419751,United States,United States,D-545,C-359,user813@mail.com,5
+TXN-00048,Globex,M-3,United States,228,USD,Credit Card,2026-04-25,false,,,457186,United States,United States,D-10,C-186,user125@mail.com,2
+TXN-00049,Globex,M-4,United States,197,USD,Credit Card,2026-04-16,false,,,401870,United States,United States,D-11,C-277,user478@mail.com,3
+TXN-00050,Hooli,M-0,United States,210,USD,Credit Card,2026-04-08,false,,,462420,United States,United States,D-889,C-889,user511@mail.com,5
+TXN-00051,Initech,M-1,United States,204,USD,Credit Card,2026-04-12,false,,,424358,United States,United States,D-6,C-848,user768@mail.com,1
+TXN-00052,Globex,M-2,United States,238,USD,Credit Card,2026-04-18,false,,,450131,United States,United States,D-387,C-490,user680@mail.com,6
+TXN-00053,Hooli,M-3,United States,178,USD,Credit Card,2026-04-07,false,,,403108,United States,United States,D-786,C-212,user68@mail.com,5
+TXN-00054,Initech,M-4,United States,155,USD,Credit Card,2026-04-11,false,,,474554,United States,United States,D-636,C-115,user206@mail.com,6
+TXN-00055,Hooli,M-0,United States,218,USD,Credit Card,2026-04-01,false,,,465033,United States,United States,D-153,C-20,user786@mail.com,1
+TXN-00056,Acme,M-1,United States,157,USD,Credit Card,2026-04-22,false,,,496544,United States,United States,D-321,C-227,user398@mail.com,4
+TXN-00057,Globex,M-2,United States,125,USD,Credit Card,2026-04-26,false,,,492245,United States,United States,D-328,C-636,user6@mail.com,2
+TXN-00058,Globex,M-3,United States,228,USD,Credit Card,2026-04-06,false,,,473398,United States,United States,D-2,C-274,user604@mail.com,3
+TXN-00059,Globex,M-4,United States,220,USD,Credit Card,2026-04-16,false,,,414572,United States,United States,D-240,C-806,user352@mail.com,2
+TXN-00060,Umbrella,M-0,United States,141,USD,Credit Card,2026-04-24,false,,,448483,United States,United States,D-755,C-45,user512@mail.com,2
+TXN-00061,Initech,M-1,United States,162,USD,Credit Card,2026-04-20,false,,,405533,United States,United States,D-778,C-633,user217@mail.com,3
+TXN-00062,Hooli,M-2,United States,124,USD,Credit Card,2026-04-17,false,,,448462,United States,United States,D-436,C-378,user257@mail.com,5
+TXN-00063,Acme,M-3,United States,192,USD,Credit Card,2026-04-21,false,,,473046,United States,United States,D-854,C-306,user711@mail.com,5
+TXN-00064,Hooli,M-4,United States,162,USD,Credit Card,2026-04-24,false,,,438050,United States,United States,D-589,C-786,user864@mail.com,1
+TXN-00065,Globex,M-0,United States,199,USD,Credit Card,2026-04-08,false,,,465182,United States,United States,D-658,C-276,user641@mail.com,1
+TXN-00066,Hooli,M-1,United States,230,USD,Credit Card,2026-04-20,false,,,444671,United States,United States,D-859,C-219,user470@mail.com,1
+TXN-00067,Acme,M-2,United States,214,USD,Credit Card,2026-04-04,false,,,445942,United States,United States,D-780,C-327,user169@mail.com,4
+TXN-00068,Umbrella,M-3,United States,132,USD,Credit Card,2026-04-18,false,,,495027,United States,United States,D-788,C-660,user418@mail.com,2
+TXN-00069,Umbrella,M-4,United States,147,USD,Credit Card,2026-04-12,false,,,483604,United States,United States,D-539,C-551,user584@mail.com,3
+TXN-00070,Globex,M-0,United States,175,USD,Credit Card,2026-04-10,false,,,408075,United States,US,D-518,C-761,user377@mail.com,5
+TXN-00071,Umbrella,M-1,United States,146,USD,Credit Card,2026-04-14,false,,,417743,United States,United States,D-525,C-69,user601@mail.com,6
+TXN-00072,Umbrella,M-2,United States,153,USD,Credit Card,2026-04-01,false,,,484107,United States,United States,D-694,C-674,user617@mail.com,2
+TXN-00073,Globex,M-3,United States,229,USD,Credit Card,2026-04-20,true,not received,identity_theft,441224,United States,United States,D-547,C-515,user537@mail.com,1
+TXN-00074,Acme,M-4,United States,174,USD,Credit Card,2026-04-05,false,,,455362,United States,United States,D-47,C-658,user415@mail.com,2
+TXN-00075,Globex,M-0,United States,188,USD,Credit Card,2026-04-06,false,,,462162,United States,US,D-295,C-110,user631@mail.com,6
+TXN-00076,Acme,M-1,United States,136,USD,Credit Card,2026-04-26,false,,,454176,United States,United States,D-283,C-19,user809@mail.com,1
+TXN-00077,Globex,M-2,United States,166,USD,Credit Card,2026-04-17,false,,,456395,United States,United States,D-574,C-805,user663@mail.com,2
+TXN-00078,Acme,M-3,United States,238,USD,Credit Card,2026-04-09,false,,,443408,United States,United States,D-365,C-869,user835@mail.com,6
+TXN-00079,Globex,M-4,United States,220,USD,Credit Card,2026-04-03,false,,,495673,United States,United States,D-833,C-512,user214@mail.com,6
+TXN-00080,Umbrella,M-0,United States,166,USD,Credit Card,2026-04-10,false,,,476539,United States,United States,D-237,C-281,user895@mail.com,1
+TXN-00081,Acme,M-1,United States,237,USD,Credit Card,2026-04-06,false,,,469312,United States,United States,D-770,C-490,user545@mail.com,1
+TXN-00082,Initech,M-2,United States,201,USD,Credit Card,2026-04-16,false,,,439029,United States,United States,D-875,C-287,user700@mail.com,1
+TXN-00083,Hooli,M-3,United States,201,USD,Credit Card,2026-04-23,false,,,428031,United States,United States,D-898,C-203,user443@mail.com,2
+TXN-00084,Umbrella,M-4,United States,197,USD,Credit Card,2026-04-14,false,,,450036,United States,United States,D-721,C-715,user483@mail.com,2
+TXN-00085,Initech,M-0,United States,161,USD,Credit Card,2026-04-13,false,,,443378,United States,United States,D-379,C-843,user710@mail.com,5
+TXN-00086,Acme,M-1,United States,164,USD,Credit Card,2026-04-05,false,,,496247,United States,United States,D-758,C-570,user117@mail.com,6
+TXN-00087,Initech,M-2,United States,173,USD,Credit Card,2026-04-07,false,,,440083,United States,United States,D-165,C-75,user61@mail.com,6
+TXN-00088,Acme,M-3,United States,235,USD,Credit Card,2026-04-17,false,,,476625,United States,United States,D-259,C-314,user846@mail.com,3
+TXN-00089,Hooli,M-4,United States,169,USD,Credit Card,2026-04-20,false,,,419540,United States,United States,D-539,C-199,user255@mail.com,4
+TXN-00090,Globex,M-0,United States,224,USD,Credit Card,2026-04-25,false,,,402746,United States,United States,D-892,C-727,user68@mail.com,2
+TXN-00091,Initech,M-1,United States,233,USD,Credit Card,2026-04-21,false,,,460799,United States,US,D-242,C-346,user597@mail.com,6
+TXN-00092,Initech,M-2,United States,124,USD,Credit Card,2026-04-14,false,,,457409,United States,United States,D-43,C-301,user146@mail.com,5
+TXN-00093,Globex,M-3,United States,221,USD,Credit Card,2026-04-28,false,,,414387,United States,United States,D-193,C-725,user60@mail.com,1
+TXN-00094,Hooli,M-4,United States,191,USD,Credit Card,2026-04-03,true,unauthorized,identity_theft,409317,United States,United States,D-573,C-715,user715@mail.com,2
+TXN-00095,Initech,M-0,United States,160,USD,Credit Card,2026-04-23,false,,,449790,United States,United States,D-82,C-279,user431@mail.com,6
+TXN-00096,Initech,M-1,United States,154,USD,Credit Card,2026-04-17,false,,,416621,United States,United States,D-800,C-160,user481@mail.com,4
+TXN-00097,Globex,M-2,United States,212,USD,Credit Card,2026-04-15,false,,,457666,United States,United States,D-32,C-418,user656@mail.com,3
+TXN-00098,Acme,M-3,United States,153,USD,Credit Card,2026-04-03,false,,,422423,United States,United States,D-393,C-748,user235@mail.com,3
+TXN-00099,Initech,M-4,United States,189,USD,Credit Card,2026-04-17,false,,,436290,United States,United States,D-745,C-332,user526@mail.com,6
+TXN-00100,Acme,M-0,United States,223,USD,Credit Card,2026-04-11,false,,,494286,United States,United States,D-446,C-378,user692@mail.com,5
+TXN-00101,Globex,M-1,United States,122,USD,Credit Card,2026-04-27,false,,,432133,United States,United States,D-334,C-280,user492@mail.com,1
+TXN-00102,Hooli,M-2,United States,199,USD,Credit Card,2026-04-09,false,,,442864,United States,United States,D-775,C-313,user528@mail.com,5
+TXN-00103,Initech,M-3,United States,194,USD,Credit Card,2026-04-09,false,,,486100,United States,US,D-13,C-875,user543@mail.com,5
+TXN-00104,Hooli,M-4,United States,162,USD,Credit Card,2026-04-06,false,,,460873,United States,United States,D-762,C-424,user260@mail.com,2
+TXN-00105,Hooli,M-0,United States,177,USD,Credit Card,2026-04-17,false,,,486587,United States,United States,D-604,C-471,user211@mail.com,2
+TXN-00106,Hooli,M-1,United States,127,USD,Credit Card,2026-04-21,false,,,478758,United States,United States,D-148,C-824,user783@mail.com,5
+TXN-00107,Acme,M-2,United States,126,USD,Credit Card,2026-04-01,false,,,459526,United States,United States,D-677,C-360,user582@mail.com,3
+TXN-00108,Hooli,M-3,United States,135,USD,Credit Card,2026-04-24,false,,,437785,United States,United States,D-882,C-258,user747@mail.com,1
+TXN-00109,Acme,M-4,United States,219,USD,Credit Card,2026-04-19,false,,,417654,United States,United States,D-803,C-762,user76@mail.com,6
+TXN-00110,Umbrella,M-0,United States,159,USD,Credit Card,2026-04-08,false,,,470586,United States,United States,D-577,C-884,user195@mail.com,2
+TXN-00111,Hooli,M-1,United States,188,USD,Credit Card,2026-04-06,false,,,414304,United States,United States,D-659,C-521,user660@mail.com,5
+TXN-00112,Umbrella,M-2,United States,221,USD,Credit Card,2026-04-04,false,,,413798,United States,United States,D-593,C-700,user7@mail.com,2
+TXN-00113,Umbrella,M-3,United States,207,USD,Credit Card,2026-04-16,false,,,422462,United States,US,D-227,C-446,user418@mail.com,5
+TXN-00114,Umbrella,M-4,United States,236,USD,Credit Card,2026-04-17,false,,,477985,United States,United States,D-435,C-678,user654@mail.com,5
+TXN-00115,Initech,M-0,United States,186,USD,Credit Card,2026-04-19,false,,,463583,United States,United States,D-599,C-847,user206@mail.com,2
+TXN-00116,Initech,M-1,United States,151,USD,Credit Card,2026-04-21,false,,,489973,United States,United States,D-773,C-551,user438@mail.com,5
+TXN-00117,Umbrella,M-2,United States,146,USD,Credit Card,2026-04-23,false,,,474837,United States,United States,D-23,C-274,user83@mail.com,1
+TXN-00118,Acme,M-3,United States,207,USD,Credit Card,2026-04-09,false,,,449545,United States,United States,D-899,C-413,user96@mail.com,6
+TXN-00119,Initech,M-4,United States,223,USD,Credit Card,2026-04-17,true,unauthorized,identity_theft,480991,United States,United States,D-402,C-814,user817@mail.com,1
+TXN-00120,Hooli,M-0,United States,142,USD,Credit Card,2026-04-03,false,,,498895,United States,United States,D-42,C-355,user540@mail.com,4
+TXN-00121,Acme,M-1,United States,220,USD,Credit Card,2026-04-24,false,,,478543,United States,United States,D-335,C-103,user118@mail.com,5
+TXN-00122,Initech,M-2,United States,211,USD,Credit Card,2026-04-23,false,,,428428,United States,United States,D-229,C-440,user889@mail.com,2
+TXN-00123,Acme,M-3,United States,132,USD,Credit Card,2026-04-22,false,,,469039,United States,United States,D-649,C-645,user835@mail.com,3
+TXN-00124,Hooli,M-4,United States,139,USD,Credit Card,2026-04-01,false,,,437982,United States,United States,D-767,C-854,user169@mail.com,5
+TXN-00125,Initech,M-0,United States,120,USD,Credit Card,2026-04-26,false,,,449658,United States,United States,D-809,C-593,user687@mail.com,6
+TXN-00126,Globex,M-1,United States,200,USD,Credit Card,2026-04-05,false,,,410036,United States,United States,D-564,C-589,user842@mail.com,4
+TXN-00127,Globex,M-2,United States,226,USD,Credit Card,2026-04-01,false,,,446365,United States,United States,D-825,C-894,user489@mail.com,3
+TXN-00128,Globex,M-3,United States,211,USD,Credit Card,2026-04-12,false,,,418226,United States,United States,D-258,C-203,user884@mail.com,6
+TXN-00129,Initech,M-4,United States,160,USD,Credit Card,2026-04-14,false,,,461274,United States,United States,D-233,C-394,user608@mail.com,3
+TXN-00130,Acme,M-0,United States,226,USD,Credit Card,2026-04-01,false,,,473064,United States,United States,D-670,C-775,user677@mail.com,5
+TXN-00131,Acme,M-1,United States,130,USD,Credit Card,2026-04-08,false,,,420315,United States,United States,D-458,C-501,user420@mail.com,3
+TXN-00132,Globex,M-2,United States,144,USD,Credit Card,2026-04-28,false,,,413046,United States,United States,D-56,C-597,user103@mail.com,4
+TXN-00133,Globex,M-3,United States,152,USD,Credit Card,2026-04-23,false,,,405060,United States,United States,D-372,C-599,user714@mail.com,2
+TXN-00134,Globex,M-4,United States,171,USD,Credit Card,2026-04-09,false,,,414188,United States,United States,D-377,C-871,user552@mail.com,3
+TXN-00135,Initech,M-0,United States,128,USD,Credit Card,2026-04-13,false,,,451107,United States,United States,D-643,C-599,user268@mail.com,3
+TXN-00136,Globex,M-1,United States,232,USD,Credit Card,2026-04-08,false,,,421516,United States,United States,D-875,C-266,user548@mail.com,3
+TXN-00137,Acme,M-2,United States,160,USD,Credit Card,2026-04-25,false,,,463597,United States,United States,D-897,C-282,user510@mail.com,6
+TXN-00138,Hooli,M-3,United States,189,USD,Credit Card,2026-04-16,false,,,497159,United States,United States,D-649,C-876,user312@mail.com,4
+TXN-00139,Hooli,M-4,United States,231,USD,Credit Card,2026-04-28,false,,,482003,United States,United States,D-536,C-470,user785@mail.com,6
+TXN-00140,Initech,M-0,United States,212,USD,Credit Card,2026-04-26,false,,,485666,United States,United States,D-671,C-883,user283@mail.com,6
+TXN-00141,Globex,M-1,United States,212,USD,Credit Card,2026-04-25,false,,,488087,United States,United States,D-408,C-522,user783@mail.com,6
+TXN-00142,Acme,M-2,United States,181,USD,Credit Card,2026-04-07,false,,,488019,United States,United States,D-613,C-649,user659@mail.com,4
+TXN-00143,Globex,M-3,United States,146,USD,Credit Card,2026-04-02,false,,,400971,United States,United States,D-70,C-233,user843@mail.com,6
+TXN-00144,Initech,M-4,United States,154,USD,Credit Card,2026-04-09,false,,,428371,United States,United States,D-761,C-370,user176@mail.com,2
+TXN-00145,Globex,M-0,United States,228,USD,Credit Card,2026-04-19,false,,,410858,United States,United States,D-747,C-514,user196@mail.com,4
+TXN-00146,Initech,M-1,United States,215,USD,Credit Card,2026-04-24,false,,,408693,United States,United States,D-299,C-249,user97@mail.com,3
+TXN-00147,Globex,M-2,United States,184,USD,Credit Card,2026-04-05,false,,,429026,United States,United States,D-160,C-587,user532@mail.com,5
+TXN-00148,Hooli,M-3,United States,150,USD,Credit Card,2026-04-07,false,,,420333,United States,United States,D-349,C-270,user414@mail.com,5
+TXN-00149,Umbrella,M-4,United States,205,USD,Credit Card,2026-04-06,false,,,461704,United States,United States,D-43,C-232,user43@mail.com,3
+TXN-00150,Umbrella,M-0,United States,166,USD,Credit Card,2026-04-20,false,,,464247,United States,United States,D-74,C-795,user606@mail.com,1
+TXN-00151,Umbrella,M-1,United States,146,USD,Credit Card,2026-04-24,false,,,474473,United States,United States,D-396,C-69,user214@mail.com,3
+TXN-00152,Initech,M-2,United States,186,USD,Credit Card,2026-04-02,false,,,402683,United States,United States,D-527,C-367,user385@mail.com,2
+TXN-00153,Initech,M-3,United States,201,USD,Credit Card,2026-04-07,false,,,417202,United States,United States,D-144,C-346,user321@mail.com,6
+TXN-00154,Initech,M-4,United States,207,USD,Credit Card,2026-04-04,false,,,452265,United States,United States,D-113,C-30,user489@mail.com,6
+TXN-00155,Hooli,M-0,United States,237,USD,Credit Card,2026-04-05,false,,,450077,United States,United States,D-191,C-275,user441@mail.com,2
+TXN-00156,Acme,M-1,United States,189,USD,Credit Card,2026-04-19,false,,,469966,United States,United States,D-695,C-709,user658@mail.com,1
+TXN-00157,Umbrella,M-2,United States,233,USD,Credit Card,2026-04-27,false,,,473724,United States,United States,D-155,C-89,user41@mail.com,5
+TXN-00158,Globex,M-3,United States,223,USD,Credit Card,2026-04-10,false,,,469025,United States,United States,D-640,C-357,user668@mail.com,1
+TXN-00159,Hooli,M-4,United States,239,USD,Credit Card,2026-04-14,false,,,417593,United States,United States,D-26,C-606,user382@mail.com,3
+TXN-00160,Hooli,M-0,United States,167,USD,Credit Card,2026-04-10,false,,,496783,United States,United States,D-86,C-502,user166@mail.com,1
+TXN-00161,Hooli,M-1,United States,142,USD,Credit Card,2026-04-13,false,,,455816,United States,United States,D-749,C-770,user881@mail.com,5
+TXN-00162,Acme,M-2,United States,120,USD,Credit Card,2026-04-22,false,,,480779,United States,United States,D-328,C-837,user781@mail.com,4
+TXN-00163,Umbrella,M-3,United States,182,USD,Credit Card,2026-04-04,false,,,467913,United States,United States,D-717,C-481,user800@mail.com,2
+TXN-00164,Globex,M-4,United States,210,USD,Credit Card,2026-04-02,false,,,433067,United States,United States,D-700,C-593,user727@mail.com,1
+TXN-00165,Globex,M-0,United States,125,USD,Credit Card,2026-04-05,false,,,477114,United States,United States,D-72,C-229,user868@mail.com,4
+TXN-00166,Umbrella,M-1,United States,204,USD,Credit Card,2026-04-20,false,,,466635,United States,US,D-132,C-317,user475@mail.com,3
+TXN-00167,Acme,M-2,United States,143,USD,Credit Card,2026-04-19,false,,,426192,United States,United States,D-896,C-2,user768@mail.com,6
+TXN-00168,Hooli,M-3,United States,127,USD,Credit Card,2026-04-19,false,,,483431,United States,United States,D-57,C-823,user667@mail.com,2
+TXN-00169,Acme,M-4,United States,186,USD,Credit Card,2026-04-03,false,,,435081,United States,United States,D-414,C-433,user332@mail.com,5
+TXN-00170,Initech,M-0,United States,160,USD,Credit Card,2026-04-15,false,,,406997,United States,United States,D-434,C-192,user378@mail.com,3
+TXN-00171,Acme,M-1,United States,223,USD,Credit Card,2026-04-20,false,,,460048,United States,United States,D-195,C-15,user716@mail.com,3
+TXN-00172,Hooli,M-2,United States,191,USD,Credit Card,2026-04-18,false,,,461328,United States,United States,D-687,C-619,user138@mail.com,4
+TXN-00173,Acme,M-3,United States,127,USD,Credit Card,2026-04-04,false,,,458220,United States,United States,D-672,C-150,user489@mail.com,3
+TXN-00174,Globex,M-4,United States,188,USD,Credit Card,2026-04-19,false,,,428798,United States,United States,D-789,C-628,user555@mail.com,3
+TXN-00175,Initech,M-0,United States,228,USD,Credit Card,2026-04-28,false,,,451253,United States,United States,D-172,C-125,user733@mail.com,3
+TXN-00176,Acme,M-1,United States,123,USD,Credit Card,2026-04-25,false,,,471433,United States,United States,D-840,C-676,user137@mail.com,2
+TXN-00177,Globex,M-2,United States,157,USD,Credit Card,2026-04-11,false,,,489013,United States,United States,D-254,C-305,user9@mail.com,3
+TXN-00178,Initech,M-3,United States,125,USD,Credit Card,2026-04-11,false,,,403252,United States,United States,D-627,C-429,user785@mail.com,6
+TXN-00179,Acme,M-4,United States,140,USD,Credit Card,2026-04-22,false,,,482690,United States,United States,D-814,C-731,user436@mail.com,1
+TXN-00180,Hooli,M-0,United States,132,USD,Credit Card,2026-04-13,false,,,455865,United States,United States,D-132,C-355,user62@mail.com,6
+TXN-00181,Hooli,M-1,United States,187,USD,Credit Card,2026-04-09,false,,,424599,United States,United States,D-524,C-729,user127@mail.com,4
+TXN-00182,Acme,M-2,United States,148,USD,Credit Card,2026-04-01,false,,,459410,United States,United States,D-573,C-408,user127@mail.com,4
+TXN-00183,Hooli,M-3,United States,127,USD,Credit Card,2026-04-03,false,,,438285,United States,United States,D-660,C-321,user115@mail.com,6
+TXN-00184,Initech,M-4,United States,224,USD,Credit Card,2026-04-23,false,,,426594,United States,United States,D-604,C-37,user830@mail.com,6
+TXN-00185,Acme,M-0,United States,155,USD,Credit Card,2026-04-15,false,,,490397,United States,United States,D-43,C-178,user591@mail.com,5
+TXN-00186,Initech,M-1,United States,128,USD,Credit Card,2026-04-27,false,,,422495,United States,United States,D-773,C-107,user96@mail.com,6
+TXN-00187,Hooli,M-2,United States,199,USD,Credit Card,2026-04-15,false,,,455567,United States,United States,D-357,C-628,user869@mail.com,1
+TXN-00188,Globex,M-3,United States,225,USD,Credit Card,2026-04-09,false,,,495023,United States,United States,D-547,C-395,user15@mail.com,5
+TXN-00189,Hooli,M-4,United States,218,USD,Credit Card,2026-04-05,false,,,435195,United States,United States,D-117,C-258,user835@mail.com,4
+TXN-00190,Initech,M-0,United States,215,USD,Credit Card,2026-04-07,false,,,459858,United States,US,D-740,C-618,user85@mail.com,5
+TXN-00191,Hooli,M-1,United States,127,USD,Credit Card,2026-04-08,false,,,402490,United States,United States,D-733,C-802,user408@mail.com,5
+TXN-00192,Initech,M-2,United States,189,USD,Credit Card,2026-04-14,false,,,415747,United States,United States,D-159,C-2,user574@mail.com,4
+TXN-00193,Globex,M-3,United States,138,USD,Credit Card,2026-04-10,false,,,486842,United States,US,D-303,C-639,user617@mail.com,5
+TXN-00194,Acme,M-4,United States,126,USD,Credit Card,2026-04-22,false,,,434855,United States,United States,D-598,C-637,user629@mail.com,2
+TXN-00195,Initech,M-0,United States,201,USD,Credit Card,2026-04-13,false,,,418296,United States,United States,D-403,C-861,user71@mail.com,3
+TXN-00196,Umbrella,M-1,United States,133,USD,Credit Card,2026-04-17,false,,,482969,United States,United States,D-166,C-714,user618@mail.com,2
+TXN-00197,Globex,M-2,United States,146,USD,Credit Card,2026-04-09,false,,,449053,United States,US,D-75,C-847,user530@mail.com,2
+TXN-00198,Hooli,M-3,United States,186,USD,Credit Card,2026-04-16,false,,,451626,United States,United States,D-424,C-379,user5@mail.com,3
+TXN-00199,Acme,M-4,United States,180,USD,Credit Card,2026-04-07,false,,,417662,United States,United States,D-164,C-184,user748@mail.com,4
+TXN-00200,Umbrella,M-0,United States,166,USD,Credit Card,2026-04-19,false,,,473887,United States,United States,D-545,C-748,user845@mail.com,1
+TXN-00201,Acme,M-1,United States,163,USD,Credit Card,2026-04-10,false,,,441844,United States,United States,D-279,C-28,user770@mail.com,6
+TXN-00202,Globex,M-2,United States,223,USD,Credit Card,2026-04-15,false,,,432856,United States,United States,D-838,C-52,user298@mail.com,1
+TXN-00203,Hooli,M-3,United States,220,USD,Credit Card,2026-04-21,false,,,404687,United States,United States,D-71,C-352,user619@mail.com,6
+TXN-00204,Globex,M-4,United States,218,USD,Credit Card,2026-04-21,false,,,422084,United States,United States,D-818,C-761,user151@mail.com,6
+TXN-00205,Globex,M-0,United States,228,USD,Credit Card,2026-04-13,false,,,434399,United States,United States,D-492,C-566,user379@mail.com,6
+TXN-00206,Globex,M-1,United States,161,USD,Credit Card,2026-04-24,false,,,424222,United States,United States,D-534,C-476,user699@mail.com,5
+TXN-00207,Initech,M-2,United States,159,USD,Credit Card,2026-04-28,false,,,434665,United States,United States,D-265,C-15,user26@mail.com,3
+TXN-00208,Umbrella,M-3,United States,190,USD,Credit Card,2026-04-04,false,,,468429,United States,United States,D-436,C-411,user711@mail.com,2
+TXN-00209,Globex,M-4,United States,189,USD,Credit Card,2026-04-07,false,,,464809,United States,United States,D-302,C-517,user895@mail.com,4
+TXN-00210,Initech,M-0,United States,200,USD,Credit Card,2026-04-02,false,,,446207,United States,United States,D-92,C-236,user276@mail.com,5
+TXN-00211,Hooli,M-1,United States,216,USD,Credit Card,2026-04-07,false,,,492769,United States,United States,D-177,C-118,user622@mail.com,6
+TXN-00212,Acme,M-2,United States,238,USD,Credit Card,2026-04-15,false,,,433977,United States,US,D-193,C-521,user210@mail.com,5
+TXN-00213,Hooli,M-3,United States,177,USD,Credit Card,2026-04-15,false,,,498833,United States,United States,D-215,C-89,user277@mail.com,2
+TXN-00214,Hooli,M-4,United States,223,USD,Credit Card,2026-04-27,false,,,473179,United States,United States,D-497,C-749,user819@mail.com,1
+TXN-00215,Hooli,M-0,United States,202,USD,Credit Card,2026-04-24,false,,,404638,United States,United States,D-369,C-699,user82@mail.com,2
+TXN-00216,Umbrella,M-1,United States,128,USD,Credit Card,2026-04-11,false,,,492760,United States,United States,D-348,C-358,user129@mail.com,2
+TXN-00217,Acme,M-2,United States,154,USD,Credit Card,2026-04-07,false,,,422877,United States,United States,D-642,C-244,user765@mail.com,5
+TXN-00218,Hooli,M-3,United States,173,USD,Credit Card,2026-04-13,false,,,471983,United States,US,D-64,C-287,user464@mail.com,5
+TXN-00219,Initech,M-4,United States,183,USD,Credit Card,2026-04-14,false,,,466519,United States,United States,D-867,C-474,user820@mail.com,5
+TXN-00220,Hooli,M-0,United States,126,USD,Credit Card,2026-04-13,false,,,407833,United States,United States,D-463,C-598,user851@mail.com,2
+TXN-00221,Umbrella,M-1,United States,125,USD,Credit Card,2026-04-07,false,,,412460,United States,United States,D-607,C-535,user419@mail.com,6
+TXN-00222,Globex,M-2,United States,185,USD,Credit Card,2026-04-01,false,,,431908,United States,United States,D-784,C-13,user588@mail.com,1
+TXN-00223,Umbrella,M-3,United States,221,USD,Credit Card,2026-04-03,false,,,409041,United States,United States,D-612,C-279,user62@mail.com,3
+TXN-00224,Umbrella,M-4,United States,143,USD,Credit Card,2026-04-17,false,,,488975,United States,US,D-92,C-638,user721@mail.com,3
+TXN-00225,Umbrella,M-0,United States,188,USD,Credit Card,2026-04-20,false,,,410195,United States,US,D-379,C-147,user468@mail.com,2
+TXN-00226,Umbrella,M-1,United States,142,USD,Credit Card,2026-04-05,false,,,498330,United States,United States,D-648,C-50,user886@mail.com,6
+TXN-00227,Hooli,M-2,United States,196,USD,Credit Card,2026-04-06,false,,,472391,United States,United States,D-306,C-193,user230@mail.com,6
+TXN-00228,Acme,M-3,United States,169,USD,Credit Card,2026-04-22,false,,,432972,United States,US,D-539,C-93,user809@mail.com,6
+TXN-00229,Initech,M-4,United States,123,USD,Credit Card,2026-04-12,false,,,467792,United States,United States,D-715,C-373,user556@mail.com,1
+TXN-00230,Hooli,M-0,United States,162,USD,Credit Card,2026-04-02,false,,,432175,United States,United States,D-512,C-370,user297@mail.com,3
+TXN-00231,Globex,M-1,United States,158,USD,Credit Card,2026-04-13,false,,,448387,United States,United States,D-290,C-326,user210@mail.com,4
+TXN-00232,Umbrella,M-2,United States,207,USD,Credit Card,2026-04-20,false,,,400333,United States,United States,D-191,C-176,user66@mail.com,5
+TXN-00233,Hooli,M-3,United States,192,USD,Credit Card,2026-04-15,false,,,413309,United States,United States,D-726,C-513,user841@mail.com,2
+TXN-00234,Acme,M-4,United States,122,USD,Credit Card,2026-04-02,false,,,487863,United States,United States,D-130,C-25,user778@mail.com,2
+TXN-00235,Globex,M-0,United States,236,USD,Credit Card,2026-04-18,false,,,485897,United States,United States,D-604,C-821,user721@mail.com,6
+TXN-00236,Umbrella,M-1,United States,178,USD,Credit Card,2026-04-20,false,,,436505,United States,United States,D-758,C-710,user793@mail.com,2
+TXN-00237,Acme,M-2,United States,159,USD,Credit Card,2026-04-19,false,,,446522,United States,US,D-223,C-187,user266@mail.com,3
+TXN-00238,Umbrella,M-3,United States,176,USD,Credit Card,2026-04-11,false,,,449058,United States,United States,D-411,C-347,user766@mail.com,1
+TXN-00239,Acme,M-4,United States,224,USD,Credit Card,2026-04-24,false,,,434367,United States,United States,D-115,C-686,user421@mail.com,1
+TXN-00240,Initech,M-0,United States,198,USD,Credit Card,2026-04-03,false,,,448536,United States,US,D-606,C-703,user478@mail.com,4
+TXN-00241,Acme,M-1,United States,133,USD,Credit Card,2026-04-04,false,,,492773,United States,United States,D-501,C-396,user13@mail.com,6
+TXN-00242,Umbrella,M-2,United States,148,USD,Credit Card,2026-04-19,false,,,496840,United States,United States,D-671,C-591,user431@mail.com,3
+TXN-00243,Hooli,M-3,United States,214,USD,Credit Card,2026-04-11,false,,,437416,United States,United States,D-60,C-88,user402@mail.com,3
+TXN-00244,Umbrella,M-4,United States,218,USD,Credit Card,2026-04-22,false,,,493851,United States,United States,D-768,C-640,user825@mail.com,1
+TXN-00245,Globex,M-0,United States,150,USD,Credit Card,2026-04-03,false,,,436895,United States,United States,D-501,C-177,user680@mail.com,6
+TXN-00246,Umbrella,M-1,United States,173,USD,Credit Card,2026-04-22,false,,,410525,United States,US,D-347,C-63,user298@mail.com,5
+TXN-00247,Acme,M-2,United States,170,USD,Credit Card,2026-04-18,false,,,446900,United States,United States,D-100,C-23,user575@mail.com,4
+TXN-00248,Hooli,M-3,United States,231,USD,Credit Card,2026-04-11,false,,,461393,United States,US,D-20,C-48,user822@mail.com,1
+TXN-00249,Initech,M-4,United States,126,USD,Credit Card,2026-04-11,false,,,406861,United States,United States,D-219,C-799,user341@mail.com,1
+TXN-00250,Acme,M-0,United States,219,USD,Credit Card,2026-04-02,false,,,487966,United States,United States,D-24,C-745,user770@mail.com,6
+TXN-00251,Hooli,M-1,United States,187,USD,Credit Card,2026-04-12,false,,,468042,United States,United States,D-221,C-190,user742@mail.com,1
+TXN-00252,Acme,M-2,United States,236,USD,Credit Card,2026-04-08,false,,,447791,United States,United States,D-285,C-369,user880@mail.com,1
+TXN-00253,Umbrella,M-3,United States,203,USD,Credit Card,2026-04-19,false,,,402695,United States,United States,D-610,C-622,user419@mail.com,3
+TXN-00254,Initech,M-4,United States,222,USD,Credit Card,2026-04-25,false,,,406909,United States,United States,D-791,C-811,user870@mail.com,5
+TXN-00255,Hooli,M-0,United States,149,USD,Credit Card,2026-04-02,false,,,485690,United States,United States,D-42,C-861,user860@mail.com,4
+TXN-00256,Globex,M-1,United States,201,USD,Credit Card,2026-04-18,false,,,435704,United States,United States,D-452,C-109,user482@mail.com,2
+TXN-00257,Umbrella,M-2,United States,227,USD,Credit Card,2026-04-18,false,,,411828,United States,United States,D-53,C-276,user199@mail.com,4
+TXN-00258,Umbrella,M-3,United States,124,USD,Credit Card,2026-04-08,false,,,413764,United States,United States,D-411,C-824,user565@mail.com,2
+TXN-00259,Globex,M-4,United States,170,USD,Credit Card,2026-04-06,false,,,412819,United States,United States,D-708,C-477,user566@mail.com,2
+TXN-00260,Initech,M-0,United States,172,USD,Credit Card,2026-04-16,false,,,441097,United States,United States,D-154,C-635,user312@mail.com,4
+TXN-00261,Umbrella,M-6,Germany,135,EUR,PayPal,2026-04-14,false,,,463840,Germany,Germany,D-732,C-23,user372@mail.com,5
+TXN-00262,Initech,M-7,Germany,98,EUR,PayPal,2026-04-21,false,,,493811,Germany,Germany,D-696,C-52,user615@mail.com,1
+TXN-00263,Acme,M-8,Germany,179,EUR,PayPal,2026-04-26,false,,,472940,Germany,Germany,D-343,C-345,user539@mail.com,6
+TXN-00264,Globex,M-9,Germany,90,EUR,PayPal,2026-04-02,false,,,414638,Germany,Germany,D-701,C-3,user775@mail.com,1
+TXN-00265,Globex,M-5,Germany,131,EUR,PayPal,2026-04-01,false,,,446358,Germany,Germany,D-722,C-394,user700@mail.com,6
+TXN-00266,Hooli,M-6,Germany,106,EUR,PayPal,2026-04-07,false,,,412521,Germany,Germany,D-344,C-91,user294@mail.com,4
+TXN-00267,Globex,M-7,Germany,142,EUR,PayPal,2026-04-09,false,,,453703,Germany,Germany,D-830,C-415,user518@mail.com,6
+TXN-00268,Acme,M-8,Germany,139,EUR,PayPal,2026-04-27,false,,,475976,Germany,Germany,D-787,C-704,user29@mail.com,2
+TXN-00269,Umbrella,M-9,Germany,125,EUR,PayPal,2026-04-04,false,,,481467,Germany,US,D-689,C-109,user795@mail.com,3
+TXN-00270,Globex,M-5,Germany,119,EUR,PayPal,2026-04-07,false,,,442248,Germany,US,D-889,C-278,user280@mail.com,6
+TXN-00271,Globex,M-6,Germany,126,EUR,PayPal,2026-04-10,false,,,430881,Germany,Germany,D-509,C-580,user71@mail.com,1
+TXN-00272,Acme,M-7,Germany,96,EUR,PayPal,2026-04-12,false,,,413117,Germany,Germany,D-524,C-388,user552@mail.com,3
+TXN-00273,Umbrella,M-8,Germany,158,EUR,PayPal,2026-04-13,false,,,419624,Germany,Germany,D-694,C-728,user210@mail.com,3
+TXN-00274,Hooli,M-9,Germany,167,EUR,PayPal,2026-04-28,false,,,406907,Germany,Germany,D-284,C-687,user216@mail.com,4
+TXN-00275,Initech,M-5,Germany,119,EUR,PayPal,2026-04-14,false,,,416161,Germany,Germany,D-128,C-441,user603@mail.com,2
+TXN-00276,Hooli,M-6,Germany,103,EUR,PayPal,2026-04-19,false,,,481941,Germany,Germany,D-235,C-85,user763@mail.com,2
+TXN-00277,Globex,M-7,Germany,165,EUR,PayPal,2026-04-13,false,,,465369,Germany,Germany,D-593,C-734,user257@mail.com,3
+TXN-00278,Acme,M-8,Germany,120,EUR,PayPal,2026-04-15,false,,,459198,Germany,Germany,D-55,C-39,user432@mail.com,6
+TXN-00279,Initech,M-9,Germany,106,EUR,PayPal,2026-04-10,false,,,428854,Germany,Germany,D-50,C-256,user679@mail.com,6
+TXN-00280,Initech,M-5,Germany,98,EUR,PayPal,2026-04-19,false,,,405025,Germany,US,D-498,C-434,user832@mail.com,3
+TXN-00281,Initech,M-6,Germany,93,EUR,PayPal,2026-04-07,false,,,482944,Germany,Germany,D-438,C-359,user574@mail.com,2
+TXN-00282,Hooli,M-7,Germany,102,EUR,PayPal,2026-04-28,false,,,439955,Germany,Germany,D-401,C-725,user177@mail.com,4
+TXN-00283,Globex,M-8,Germany,144,EUR,PayPal,2026-04-25,false,,,419070,Germany,Germany,D-664,C-764,user610@mail.com,3
+TXN-00284,Acme,M-9,Germany,119,EUR,PayPal,2026-04-14,false,,,416810,Germany,Germany,D-100,C-746,user430@mail.com,4
+TXN-00285,Initech,M-5,Germany,113,EUR,PayPal,2026-04-06,false,,,436184,Germany,Germany,D-325,C-389,user799@mail.com,2
+TXN-00286,Globex,M-6,Germany,160,EUR,PayPal,2026-04-06,false,,,425536,Germany,Germany,D-469,C-631,user797@mail.com,4
+TXN-00287,Acme,M-7,Germany,122,EUR,PayPal,2026-04-26,false,,,449216,Germany,Germany,D-815,C-827,user347@mail.com,1
+TXN-00288,Globex,M-8,Germany,124,EUR,PayPal,2026-04-23,false,,,432228,Germany,Germany,D-189,C-204,user193@mail.com,3
+TXN-00289,Hooli,M-9,Germany,140,EUR,PayPal,2026-04-23,false,,,493518,Germany,Germany,D-721,C-498,user92@mail.com,5
+TXN-00290,Initech,M-5,Germany,175,EUR,PayPal,2026-04-11,false,,,400995,Germany,Germany,D-421,C-463,user883@mail.com,1
+TXN-00291,Hooli,M-6,Germany,120,EUR,PayPal,2026-04-02,false,,,414193,Germany,Germany,D-486,C-187,user569@mail.com,3
+TXN-00292,Umbrella,M-7,Germany,158,EUR,PayPal,2026-04-04,false,,,426146,Germany,Germany,D-41,C-210,user50@mail.com,6
+TXN-00293,Umbrella,M-8,Germany,156,EUR,PayPal,2026-04-22,false,,,491450,Germany,Germany,D-785,C-544,user445@mail.com,5
+TXN-00294,Acme,M-9,Germany,125,EUR,PayPal,2026-04-05,false,,,426651,Germany,Germany,D-1,C-649,user821@mail.com,2
+TXN-00295,Globex,M-5,Germany,137,EUR,PayPal,2026-04-10,false,,,459130,Germany,Germany,D-258,C-305,user866@mail.com,3
+TXN-00296,Globex,M-6,Germany,168,EUR,PayPal,2026-04-05,false,,,446732,Germany,Germany,D-367,C-605,user414@mail.com,5
+TXN-00297,Initech,M-7,Germany,131,EUR,PayPal,2026-04-27,false,,,427383,Germany,US,D-719,C-667,user425@mail.com,3
+TXN-00298,Hooli,M-8,Germany,102,EUR,PayPal,2026-04-06,false,,,410909,Germany,Germany,D-611,C-125,user177@mail.com,3
+TXN-00299,Hooli,M-9,Germany,171,EUR,PayPal,2026-04-13,false,,,451305,Germany,US,D-185,C-489,user760@mail.com,4
+TXN-00300,Acme,M-5,Germany,162,EUR,PayPal,2026-04-09,false,,,400687,Germany,Germany,D-26,C-837,user770@mail.com,6
+TXN-00301,Acme,M-6,Germany,159,EUR,PayPal,2026-04-27,false,,,421593,Germany,Germany,D-481,C-277,user96@mail.com,6
+TXN-00302,Umbrella,M-7,Germany,168,EUR,PayPal,2026-04-08,false,,,440882,Germany,Germany,D-502,C-1,user338@mail.com,5
+TXN-00303,Hooli,M-8,Germany,173,EUR,PayPal,2026-04-22,false,,,431650,Germany,Germany,D-97,C-40,user673@mail.com,6
+TXN-00304,Initech,M-9,Germany,138,EUR,PayPal,2026-04-15,false,,,476687,Germany,Germany,D-437,C-185,user200@mail.com,4
+TXN-00305,Hooli,M-5,Germany,150,EUR,PayPal,2026-04-09,false,,,478280,Germany,US,D-4,C-698,user501@mail.com,2
+TXN-00306,Umbrella,M-6,Germany,102,EUR,PayPal,2026-04-05,false,,,418037,Germany,Germany,D-837,C-374,user628@mail.com,2
+TXN-00307,Initech,M-7,Germany,141,EUR,PayPal,2026-04-28,false,,,421203,Germany,Germany,D-86,C-213,user429@mail.com,3
+TXN-00308,Hooli,M-8,Germany,112,EUR,PayPal,2026-04-14,false,,,421225,Germany,US,D-820,C-204,user530@mail.com,6
+TXN-00309,Umbrella,M-9,Germany,135,EUR,PayPal,2026-04-17,false,,,463682,Germany,Germany,D-309,C-98,user31@mail.com,6
+TXN-00310,Globex,M-5,Germany,97,EUR,PayPal,2026-04-24,false,,,483498,Germany,Germany,D-15,C-745,user581@mail.com,6
+TXN-00311,Acme,M-6,Germany,98,EUR,PayPal,2026-04-03,false,,,483348,Germany,Germany,D-647,C-855,user374@mail.com,2
+TXN-00312,Umbrella,M-7,Germany,143,EUR,PayPal,2026-04-09,false,,,430175,Germany,US,D-446,C-6,user177@mail.com,2
+TXN-00313,Acme,M-8,Germany,139,EUR,PayPal,2026-04-24,false,,,454654,Germany,US,D-102,C-785,user888@mail.com,2
+TXN-00314,Hooli,M-9,Germany,92,EUR,PayPal,2026-04-05,false,,,419429,Germany,Germany,D-492,C-806,user745@mail.com,1
+TXN-00315,Umbrella,M-5,Germany,105,EUR,PayPal,2026-04-15,false,,,499314,Germany,Germany,D-424,C-279,user148@mail.com,4
+TXN-00316,Umbrella,M-6,Germany,169,EUR,PayPal,2026-04-27,false,,,413907,Germany,Germany,D-724,C-471,user786@mail.com,2
+TXN-00317,Initech,M-7,Germany,108,EUR,PayPal,2026-04-10,false,,,493123,Germany,Germany,D-683,C-770,user312@mail.com,2
+TXN-00318,Umbrella,M-8,Germany,129,EUR,PayPal,2026-04-04,false,,,414909,Germany,Germany,D-114,C-820,user455@mail.com,4
+TXN-00319,Umbrella,M-9,Germany,143,EUR,PayPal,2026-04-07,false,,,420019,Germany,Germany,D-273,C-501,user145@mail.com,4
+TXN-00320,Umbrella,M-5,Germany,144,EUR,PayPal,2026-04-03,false,,,404203,Germany,Germany,D-105,C-69,user344@mail.com,6
+TXN-00321,Initech,M-6,Germany,178,EUR,PayPal,2026-04-28,false,,,446947,Germany,Germany,D-774,C-268,user425@mail.com,3
+TXN-00322,Hooli,M-7,Germany,103,EUR,PayPal,2026-04-09,false,,,401040,Germany,Germany,D-343,C-52,user56@mail.com,4
+TXN-00323,Acme,M-8,Germany,171,EUR,PayPal,2026-04-28,false,,,419873,Germany,Germany,D-841,C-544,user747@mail.com,6
+TXN-00324,Acme,M-9,Germany,171,EUR,PayPal,2026-04-10,false,,,451399,Germany,Germany,D-290,C-639,user792@mail.com,5
+TXN-00325,Acme,M-5,Germany,124,EUR,PayPal,2026-04-18,false,,,451634,Germany,US,D-897,C-119,user372@mail.com,3
+TXN-00326,Globex,M-6,Germany,138,EUR,PayPal,2026-04-28,false,,,403367,Germany,Germany,D-319,C-507,user64@mail.com,5
+TXN-00327,Hooli,M-7,Germany,142,EUR,PayPal,2026-04-12,false,,,459011,Germany,Germany,D-405,C-74,user697@mail.com,6
+TXN-00328,Umbrella,M-8,Germany,114,EUR,PayPal,2026-04-10,false,,,426243,Germany,Germany,D-145,C-184,user257@mail.com,6
+TXN-00329,Globex,M-9,Germany,151,EUR,PayPal,2026-04-21,false,,,480113,Germany,US,D-225,C-49,user541@mail.com,6
+TXN-00330,Umbrella,M-5,Germany,173,EUR,PayPal,2026-04-18,false,,,435208,Germany,Germany,D-594,C-686,user167@mail.com,5
+TXN-00331,Hooli,M-6,Germany,176,EUR,PayPal,2026-04-20,false,,,439265,Germany,Germany,D-134,C-877,user899@mail.com,5
+TXN-00332,Umbrella,M-7,Germany,112,EUR,PayPal,2026-04-23,false,,,483191,Germany,US,D-668,C-288,user612@mail.com,5
+TXN-00333,Initech,M-8,Germany,140,EUR,PayPal,2026-04-11,false,,,421539,Germany,Germany,D-744,C-297,user634@mail.com,2
+TXN-00334,Hooli,M-9,Germany,147,EUR,PayPal,2026-04-16,false,,,429300,Germany,Germany,D-739,C-526,user454@mail.com,2
+TXN-00335,Globex,M-5,Germany,102,EUR,PayPal,2026-04-04,false,,,459916,Germany,Germany,D-68,C-637,user648@mail.com,2
+TXN-00336,Globex,M-6,Germany,107,EUR,PayPal,2026-04-19,false,,,468457,Germany,Germany,D-584,C-334,user219@mail.com,6
+TXN-00337,Initech,M-7,Germany,132,EUR,PayPal,2026-04-06,false,,,452044,Germany,Germany,D-605,C-74,user387@mail.com,1
+TXN-00338,Globex,M-8,Germany,104,EUR,PayPal,2026-04-01,false,,,480275,Germany,Germany,D-33,C-361,user116@mail.com,5
+TXN-00339,Hooli,M-9,Germany,125,EUR,PayPal,2026-04-17,false,,,446756,Germany,Germany,D-752,C-760,user33@mail.com,1
+TXN-00340,Umbrella,M-5,Germany,99,EUR,PayPal,2026-04-22,false,,,407843,Germany,US,D-558,C-12,user607@mail.com,3
+TXN-00341,Initech,M-6,Germany,141,EUR,PayPal,2026-04-25,false,,,429323,Germany,Germany,D-40,C-200,user168@mail.com,3
+TXN-00342,Globex,M-7,Germany,149,EUR,PayPal,2026-04-28,false,,,407990,Germany,Germany,D-572,C-431,user531@mail.com,6
+TXN-00343,Acme,M-8,Germany,92,EUR,PayPal,2026-04-15,false,,,423069,Germany,Germany,D-130,C-130,user478@mail.com,5
+TXN-00344,Hooli,M-9,Germany,92,EUR,PayPal,2026-04-14,false,,,434667,Germany,Germany,D-32,C-276,user47@mail.com,6
+TXN-00345,Acme,M-5,Germany,152,EUR,PayPal,2026-04-28,false,,,432540,Germany,Germany,D-597,C-121,user726@mail.com,5
+TXN-00346,Globex,M-6,Germany,117,EUR,PayPal,2026-04-11,false,,,421767,Germany,Germany,D-487,C-377,user887@mail.com,1
+TXN-00347,Globex,M-7,Germany,152,EUR,PayPal,2026-04-26,false,,,438297,Germany,Germany,D-678,C-861,user896@mail.com,4
+TXN-00348,Acme,M-8,Germany,177,EUR,PayPal,2026-04-07,false,,,495588,Germany,Germany,D-525,C-794,user288@mail.com,4
+TXN-00349,Acme,M-9,Germany,172,EUR,PayPal,2026-04-19,false,,,438960,Germany,Germany,D-446,C-695,user896@mail.com,2
+TXN-00350,Umbrella,M-5,Germany,177,EUR,PayPal,2026-04-11,false,,,486007,Germany,Germany,D-628,C-55,user843@mail.com,1
+TXN-00351,Globex,M-6,Germany,112,EUR,PayPal,2026-04-21,false,,,467072,Germany,Germany,D-404,C-367,user557@mail.com,4
+TXN-00352,Hooli,M-7,Germany,130,EUR,PayPal,2026-04-08,false,,,489749,Germany,Germany,D-419,C-329,user653@mail.com,2
+TXN-00353,Hooli,M-8,Germany,109,EUR,PayPal,2026-04-07,false,,,409658,Germany,Germany,D-213,C-96,user116@mail.com,3
+TXN-00354,Hooli,M-9,Germany,139,EUR,PayPal,2026-04-01,false,,,428395,Germany,Germany,D-509,C-123,user546@mail.com,2
+TXN-00355,Initech,M-5,Germany,112,EUR,PayPal,2026-04-12,false,,,451396,Germany,Germany,D-211,C-870,user50@mail.com,2
+TXN-00356,Hooli,M-6,Germany,159,EUR,PayPal,2026-04-19,false,,,417501,Germany,Germany,D-341,C-399,user783@mail.com,4
+TXN-00357,Initech,M-7,Germany,168,EUR,PayPal,2026-04-02,false,,,499195,Germany,Germany,D-356,C-618,user6@mail.com,5
+TXN-00358,Hooli,M-8,Germany,146,EUR,PayPal,2026-04-22,false,,,489728,Germany,Germany,D-538,C-524,user718@mail.com,1
+TXN-00359,Umbrella,M-9,Germany,99,EUR,PayPal,2026-04-02,false,,,495136,Germany,Germany,D-552,C-871,user888@mail.com,2
+TXN-00360,Umbrella,M-5,Germany,94,EUR,PayPal,2026-04-07,false,,,461734,Germany,US,D-623,C-498,user636@mail.com,1
+TXN-00361,Hooli,M-6,Germany,145,EUR,PayPal,2026-04-18,false,,,409864,Germany,Germany,D-404,C-704,user623@mail.com,6
+TXN-00362,Initech,M-7,Germany,174,EUR,PayPal,2026-04-27,true,duplicate,first_party_misuse,481108,Germany,Germany,D-496,C-252,user404@mail.com,1
+TXN-00363,Initech,M-8,Germany,93,EUR,PayPal,2026-04-10,false,,,431211,Germany,Germany,D-388,C-426,user230@mail.com,4
+TXN-00364,Initech,M-9,Germany,119,EUR,PayPal,2026-04-26,false,,,484776,Germany,Germany,D-644,C-238,user486@mail.com,5
+TXN-00365,Hooli,M-5,Germany,164,EUR,PayPal,2026-04-13,false,,,477616,Germany,Germany,D-780,C-510,user377@mail.com,6
+TXN-00366,Umbrella,M-6,Germany,93,EUR,PayPal,2026-04-26,false,,,449666,Germany,Germany,D-362,C-547,user789@mail.com,1
+TXN-00367,Acme,M-7,Germany,117,EUR,PayPal,2026-04-05,false,,,493651,Germany,Germany,D-272,C-81,user505@mail.com,1
+TXN-00368,Hooli,M-8,Germany,139,EUR,PayPal,2026-04-21,false,,,414854,Germany,Germany,D-857,C-660,user662@mail.com,5
+TXN-00369,Globex,M-9,Germany,167,EUR,PayPal,2026-04-16,false,,,470846,Germany,Germany,D-824,C-650,user469@mail.com,4
+TXN-00370,Initech,M-5,Germany,104,EUR,PayPal,2026-04-18,false,,,496067,Germany,Germany,D-9,C-477,user734@mail.com,1
+TXN-00371,Acme,M-6,Germany,178,EUR,PayPal,2026-04-03,false,,,492716,Germany,Germany,D-531,C-240,user329@mail.com,3
+TXN-00372,Hooli,M-7,Germany,128,EUR,PayPal,2026-04-21,false,,,465256,Germany,Germany,D-318,C-191,user740@mail.com,3
+TXN-00373,Initech,M-8,Germany,120,EUR,PayPal,2026-04-03,false,,,479226,Germany,Germany,D-843,C-836,user608@mail.com,2
+TXN-00374,Globex,M-9,Germany,111,EUR,PayPal,2026-04-11,false,,,492794,Germany,Germany,D-425,C-319,user774@mail.com,2
+TXN-00375,Umbrella,M-5,Germany,164,EUR,PayPal,2026-04-23,false,,,426889,Germany,Germany,D-276,C-594,user720@mail.com,6
+TXN-00376,Acme,M-6,Germany,121,EUR,PayPal,2026-04-09,false,,,481567,Germany,US,D-162,C-683,user206@mail.com,4
+TXN-00377,Acme,M-7,Germany,138,EUR,PayPal,2026-04-02,false,,,414676,Germany,Germany,D-623,C-722,user251@mail.com,4
+TXN-00378,Globex,M-8,Germany,109,EUR,PayPal,2026-04-15,false,,,425242,Germany,Germany,D-25,C-386,user366@mail.com,6
+TXN-00379,Umbrella,M-9,Germany,143,EUR,PayPal,2026-04-27,false,,,434345,Germany,Germany,D-73,C-437,user197@mail.com,4
+TXN-00380,Acme,M-5,Germany,113,EUR,PayPal,2026-04-28,false,,,432637,Germany,Germany,D-520,C-572,user325@mail.com,1
+TXN-00381,Globex,M-6,Germany,101,EUR,PayPal,2026-04-02,false,,,479688,Germany,Germany,D-742,C-846,user413@mail.com,1
+TXN-00382,Hooli,M-7,Germany,153,EUR,PayPal,2026-04-05,false,,,425227,Germany,Germany,D-839,C-512,user587@mail.com,2
+TXN-00383,Initech,M-8,Germany,139,EUR,PayPal,2026-04-03,false,,,497586,Germany,Germany,D-281,C-118,user378@mail.com,5
+TXN-00384,Hooli,M-9,Germany,177,EUR,PayPal,2026-04-22,false,,,478767,Germany,US,D-860,C-830,user129@mail.com,3
+TXN-00385,Initech,M-5,Germany,175,EUR,PayPal,2026-04-18,false,,,432447,Germany,Germany,D-366,C-341,user779@mail.com,3
+TXN-00386,Acme,M-6,Germany,94,EUR,PayPal,2026-04-20,false,,,412606,Germany,Germany,D-128,C-593,user823@mail.com,4
+TXN-00387,Umbrella,M-7,Germany,119,EUR,PayPal,2026-04-24,false,,,483805,Germany,Germany,D-305,C-808,user274@mail.com,3
+TXN-00388,Initech,M-8,Germany,90,EUR,PayPal,2026-04-21,false,,,419190,Germany,Germany,D-869,C-685,user308@mail.com,2
+TXN-00389,Acme,M-9,Germany,106,EUR,PayPal,2026-04-20,false,,,425737,Germany,US,D-559,C-396,user681@mail.com,4
+TXN-00390,Initech,M-5,Germany,174,EUR,PayPal,2026-04-06,false,,,415820,Germany,Germany,D-555,C-770,user271@mail.com,4
+TXN-00391,Hooli,M-6,Germany,163,EUR,PayPal,2026-04-13,false,,,435712,Germany,Germany,D-42,C-713,user325@mail.com,6
+TXN-00392,Acme,M-7,Germany,159,EUR,PayPal,2026-04-21,false,,,436482,Germany,Germany,D-203,C-286,user292@mail.com,2
+TXN-00393,Hooli,M-8,Germany,140,EUR,PayPal,2026-04-09,false,,,407618,Germany,Germany,D-703,C-302,user633@mail.com,3
+TXN-00394,Globex,M-9,Germany,138,EUR,PayPal,2026-04-20,false,,,478362,Germany,Germany,D-140,C-399,user367@mail.com,4
+TXN-00395,Globex,M-5,Germany,105,EUR,PayPal,2026-04-10,false,,,468399,Germany,Germany,D-507,C-424,user712@mail.com,3
+TXN-00396,Umbrella,M-6,Germany,132,EUR,PayPal,2026-04-01,false,,,465705,Germany,Germany,D-92,C-607,user772@mail.com,6
+TXN-00397,Initech,M-7,Germany,145,EUR,PayPal,2026-04-04,false,,,425668,Germany,Germany,D-377,C-881,user484@mail.com,2
+TXN-00398,Hooli,M-8,Germany,141,EUR,PayPal,2026-04-10,false,,,487679,Germany,Germany,D-832,C-693,user339@mail.com,2
+TXN-00399,Hooli,M-9,Germany,114,EUR,PayPal,2026-04-10,false,,,448437,Germany,Germany,D-209,C-726,user432@mail.com,4
+TXN-00400,Acme,M-5,Germany,142,EUR,PayPal,2026-04-21,false,,,419364,Germany,Germany,D-583,C-687,user686@mail.com,6
+TXN-00401,Acme,M-11,Brazil,125,BRL,Credit Card,2026-04-26,false,,,489986,Brazil,Brazil,D-384,C-419,user706@mail.com,5
+TXN-00402,Globex,M-12,Brazil,72,BRL,Credit Card,2026-04-16,false,,,449828,Brazil,US,D-584,C-315,user480@mail.com,4
+TXN-00403,Initech,M-13,Brazil,111,BRL,Credit Card,2026-04-17,false,,,499432,Brazil,Brazil,D-631,C-776,user276@mail.com,3
+TXN-00404,Initech,M-14,Brazil,75,BRL,Credit Card,2026-04-03,false,,,468397,Brazil,Brazil,D-461,C-397,user214@mail.com,5
+TXN-00405,Umbrella,M-10,Brazil,123,BRL,Credit Card,2026-04-15,false,,,492701,Brazil,Brazil,D-753,C-553,user668@mail.com,5
+TXN-00406,Acme,M-11,Brazil,94,BRL,Credit Card,2026-04-10,false,,,441694,Brazil,Brazil,D-0,C-210,user196@mail.com,3
+TXN-00407,Initech,M-12,Brazil,99,BRL,Credit Card,2026-04-15,true,fraud,card_testing,464483,Brazil,Brazil,D-502,C-565,user416@mail.com,4
+TXN-00408,Umbrella,M-13,Brazil,99,BRL,Credit Card,2026-04-11,false,,,473759,Brazil,Brazil,D-108,C-338,user161@mail.com,3
+TXN-00409,Hooli,M-14,Brazil,70,BRL,Credit Card,2026-04-22,false,,,482650,Brazil,Brazil,D-183,C-858,user542@mail.com,1
+TXN-00410,Acme,M-10,Brazil,105,BRL,Credit Card,2026-04-15,false,,,484702,Brazil,Brazil,D-527,C-423,user668@mail.com,4
+TXN-00411,Hooli,M-11,Brazil,124,BRL,Credit Card,2026-04-15,false,,,443571,Brazil,Brazil,D-858,C-652,user152@mail.com,6
+TXN-00412,Hooli,M-12,Brazil,108,BRL,Credit Card,2026-04-17,false,,,455436,Brazil,Brazil,D-336,C-287,user326@mail.com,5
+TXN-00413,Initech,M-13,Brazil,89,BRL,Credit Card,2026-04-20,true,not received,card_testing,492247,Brazil,Brazil,D-726,C-608,user813@mail.com,2
+TXN-00414,Initech,M-14,Brazil,99,BRL,Credit Card,2026-04-19,false,,,487632,Brazil,Brazil,D-338,C-266,user623@mail.com,2
+TXN-00415,Initech,M-10,Brazil,118,BRL,Credit Card,2026-04-17,false,,,498787,Brazil,Brazil,D-202,C-59,user8@mail.com,1
+TXN-00416,Acme,M-11,Brazil,134,BRL,Credit Card,2026-04-17,false,,,440589,Brazil,Brazil,D-349,C-715,user812@mail.com,2
+TXN-00417,Globex,M-12,Brazil,126,BRL,Credit Card,2026-04-24,false,,,453071,Brazil,Brazil,D-795,C-157,user399@mail.com,3
+TXN-00418,Umbrella,M-13,Brazil,137,BRL,Credit Card,2026-04-26,false,,,497551,Brazil,Brazil,D-897,C-337,user477@mail.com,2
+TXN-00419,Umbrella,M-14,Brazil,123,BRL,Credit Card,2026-04-16,false,,,444733,Brazil,Brazil,D-777,C-205,user93@mail.com,1
+TXN-00420,Acme,M-10,Brazil,75,BRL,Credit Card,2026-04-01,false,,,451487,Brazil,Brazil,D-737,C-12,user682@mail.com,5
+TXN-00421,Umbrella,M-11,Brazil,119,BRL,Credit Card,2026-04-22,false,,,493051,Brazil,Brazil,D-495,C-384,user510@mail.com,4
+TXN-00422,Globex,M-12,Brazil,95,BRL,Credit Card,2026-04-01,false,,,493002,Brazil,US,D-499,C-215,user290@mail.com,1
+TXN-00423,Initech,M-13,Brazil,73,BRL,Credit Card,2026-04-27,false,,,416883,Brazil,Brazil,D-81,C-74,user397@mail.com,5
+TXN-00424,Hooli,M-14,Brazil,96,BRL,Credit Card,2026-04-22,false,,,499008,Brazil,Brazil,D-609,C-746,user403@mail.com,3
+TXN-00425,Acme,M-10,Brazil,90,BRL,Credit Card,2026-04-12,false,,,451293,Brazil,Brazil,D-14,C-290,user786@mail.com,5
+TXN-00426,Globex,M-11,Brazil,100,BRL,Credit Card,2026-04-21,true,duplicate,card_testing,424155,Brazil,Brazil,D-828,C-380,user801@mail.com,5
+TXN-00427,Acme,M-12,Brazil,132,BRL,Credit Card,2026-04-10,false,,,400178,Brazil,Brazil,D-244,C-153,user42@mail.com,3
+TXN-00428,Globex,M-13,Brazil,112,BRL,Credit Card,2026-04-15,false,,,467743,Brazil,Brazil,D-266,C-227,user371@mail.com,1
+TXN-00429,Hooli,M-14,Brazil,123,BRL,Credit Card,2026-04-28,false,,,434452,Brazil,Brazil,D-313,C-652,user603@mail.com,4
+TXN-00430,Globex,M-10,Brazil,131,BRL,Credit Card,2026-04-08,false,,,410657,Brazil,US,D-353,C-269,user40@mail.com,2
+TXN-00431,Umbrella,M-11,Brazil,113,BRL,Credit Card,2026-04-02,false,,,402010,Brazil,Brazil,D-803,C-166,user248@mail.com,6
+TXN-00432,Globex,M-12,Brazil,130,BRL,Credit Card,2026-04-19,false,,,464032,Brazil,Brazil,D-117,C-170,user193@mail.com,1
+TXN-00433,Initech,M-13,Brazil,73,BRL,Credit Card,2026-04-05,false,,,412227,Brazil,Brazil,D-171,C-739,user687@mail.com,6
+TXN-00434,Initech,M-14,Brazil,71,BRL,Credit Card,2026-04-23,false,,,476437,Brazil,Brazil,D-527,C-648,user686@mail.com,6
+TXN-00435,Globex,M-10,Brazil,88,BRL,Credit Card,2026-04-19,false,,,428954,Brazil,Brazil,D-237,C-97,user441@mail.com,2
+TXN-00436,Initech,M-11,Brazil,106,BRL,Credit Card,2026-04-25,false,,,417448,Brazil,Brazil,D-622,C-683,user698@mail.com,6
+TXN-00437,Hooli,M-12,Brazil,113,BRL,Credit Card,2026-04-24,false,,,412248,Brazil,US,D-494,C-586,user688@mail.com,1
+TXN-00438,Initech,M-13,Brazil,124,BRL,Credit Card,2026-04-27,false,,,465925,Brazil,Brazil,D-877,C-582,user396@mail.com,3
+TXN-00439,Initech,M-14,Brazil,80,BRL,Credit Card,2026-04-05,false,,,446692,Brazil,Brazil,D-43,C-490,user840@mail.com,2
+TXN-00440,Initech,M-10,Brazil,113,BRL,Credit Card,2026-04-15,false,,,490847,Brazil,Brazil,D-557,C-48,user470@mail.com,1
+TXN-00441,Initech,M-11,Brazil,100,BRL,Credit Card,2026-04-12,false,,,424234,Brazil,Brazil,D-596,C-126,user758@mail.com,1
+TXN-00442,Umbrella,M-12,Brazil,124,BRL,Credit Card,2026-04-25,false,,,419822,Brazil,Brazil,D-474,C-164,user753@mail.com,6
+TXN-00443,Globex,M-13,Brazil,109,BRL,Credit Card,2026-04-28,false,,,436275,Brazil,US,D-92,C-479,user819@mail.com,3
+TXN-00444,Initech,M-14,Brazil,135,BRL,Credit Card,2026-04-22,false,,,425975,Brazil,US,D-570,C-718,user436@mail.com,3
+TXN-00445,Umbrella,M-10,Brazil,76,BRL,Credit Card,2026-04-05,false,,,448136,Brazil,Brazil,D-50,C-292,user31@mail.com,2
+TXN-00446,Acme,M-11,Brazil,78,BRL,Credit Card,2026-04-23,false,,,490611,Brazil,Brazil,D-591,C-406,user616@mail.com,5
+TXN-00447,Hooli,M-12,Brazil,100,BRL,Credit Card,2026-04-19,false,,,428433,Brazil,US,D-641,C-809,user30@mail.com,6
+TXN-00448,Acme,M-13,Brazil,111,BRL,Credit Card,2026-04-14,false,,,436052,Brazil,Brazil,D-721,C-487,user321@mail.com,1
+TXN-00449,Acme,M-14,Brazil,139,BRL,Credit Card,2026-04-24,false,,,437067,Brazil,Brazil,D-520,C-626,user89@mail.com,2
+TXN-00450,Initech,M-10,Brazil,121,BRL,Credit Card,2026-04-16,false,,,452370,Brazil,Brazil,D-239,C-876,user63@mail.com,2
+TXN-00451,Globex,M-11,Brazil,74,BRL,Credit Card,2026-04-24,false,,,435687,Brazil,Brazil,D-829,C-472,user320@mail.com,6
+TXN-00452,Umbrella,M-12,Brazil,111,BRL,Credit Card,2026-04-22,false,,,452229,Brazil,Brazil,D-152,C-263,user445@mail.com,3
+TXN-00453,Hooli,M-13,Brazil,103,BRL,Credit Card,2026-04-13,false,,,451443,Brazil,Brazil,D-278,C-562,user79@mail.com,3
+TXN-00454,Acme,M-14,Brazil,128,BRL,Credit Card,2026-04-12,false,,,412671,Brazil,Brazil,D-42,C-724,user588@mail.com,2
+TXN-00455,Globex,M-10,Brazil,91,BRL,Credit Card,2026-04-16,true,fraud,card_testing,495380,Brazil,Brazil,D-481,C-634,user215@mail.com,6
+TXN-00456,Hooli,M-11,Brazil,126,BRL,Credit Card,2026-04-18,false,,,446028,Brazil,Brazil,D-41,C-301,user761@mail.com,2
+TXN-00457,Globex,M-12,Brazil,121,BRL,Credit Card,2026-04-28,true,unauthorized,card_testing,444877,Brazil,Brazil,D-859,C-327,user14@mail.com,5
+TXN-00458,Umbrella,M-13,Brazil,91,BRL,Credit Card,2026-04-04,false,,,446812,Brazil,Brazil,D-167,C-261,user338@mail.com,5
+TXN-00459,Globex,M-14,Brazil,108,BRL,Credit Card,2026-04-05,false,,,496532,Brazil,Brazil,D-331,C-476,user347@mail.com,2
+TXN-00460,Globex,M-10,Brazil,92,BRL,Credit Card,2026-04-24,true,duplicate,card_testing,486025,Brazil,Brazil,D-206,C-282,user82@mail.com,4
+TXN-00461,Acme,M-11,Brazil,75,BRL,Credit Card,2026-04-02,false,,,406654,Brazil,Brazil,D-567,C-715,user386@mail.com,1
+TXN-00462,Acme,M-12,Brazil,77,BRL,Credit Card,2026-04-27,false,,,409163,Brazil,Brazil,D-94,C-230,user767@mail.com,2
+TXN-00463,Hooli,M-13,Brazil,107,BRL,Credit Card,2026-04-03,false,,,432176,Brazil,Brazil,D-167,C-688,user768@mail.com,5
+TXN-00464,Globex,M-14,Brazil,111,BRL,Credit Card,2026-04-28,false,,,478114,Brazil,Brazil,D-295,C-380,user580@mail.com,6
+TXN-00465,Globex,M-10,Brazil,81,BRL,Credit Card,2026-04-07,false,,,405274,Brazil,Brazil,D-788,C-12,user739@mail.com,1
+TXN-00466,Initech,M-11,Brazil,87,BRL,Credit Card,2026-04-16,false,,,488975,Brazil,Brazil,D-31,C-254,user473@mail.com,1
+TXN-00467,Globex,M-12,Brazil,97,BRL,Credit Card,2026-04-17,false,,,461006,Brazil,Brazil,D-464,C-443,user730@mail.com,4
+TXN-00468,Umbrella,M-13,Brazil,120,BRL,Credit Card,2026-04-03,false,,,445231,Brazil,Brazil,D-314,C-888,user437@mail.com,6
+TXN-00469,Acme,M-14,Brazil,98,BRL,Credit Card,2026-04-16,false,,,401791,Brazil,Brazil,D-56,C-528,user298@mail.com,1
+TXN-00470,Umbrella,M-10,Brazil,138,BRL,Credit Card,2026-04-18,false,,,427581,Brazil,Brazil,D-93,C-1,user261@mail.com,2
+TXN-00471,Acme,M-11,Brazil,107,BRL,Credit Card,2026-04-19,false,,,403128,Brazil,US,D-631,C-770,user214@mail.com,5
+TXN-00472,Initech,M-12,Brazil,88,BRL,Credit Card,2026-04-05,false,,,449507,Brazil,Brazil,D-432,C-729,user115@mail.com,2
+TXN-00473,Globex,M-13,Brazil,78,BRL,Credit Card,2026-04-04,false,,,482049,Brazil,Brazil,D-542,C-674,user639@mail.com,2
+TXN-00474,Acme,M-14,Brazil,87,BRL,Credit Card,2026-04-03,false,,,403448,Brazil,Brazil,D-254,C-791,user261@mail.com,2
+TXN-00475,Initech,M-10,Brazil,124,BRL,Credit Card,2026-04-04,false,,,472970,Brazil,Brazil,D-381,C-557,user209@mail.com,2
+TXN-00476,Umbrella,M-11,Brazil,134,BRL,Credit Card,2026-04-15,true,fraud,card_testing,404637,Brazil,Brazil,D-355,C-693,user700@mail.com,4
+TXN-00477,Hooli,M-12,Brazil,122,BRL,Credit Card,2026-04-19,false,,,444203,Brazil,Brazil,D-31,C-172,user57@mail.com,5
+TXN-00478,Initech,M-13,Brazil,107,BRL,Credit Card,2026-04-28,false,,,476374,Brazil,Brazil,D-364,C-465,user790@mail.com,6
+TXN-00479,Umbrella,M-14,Brazil,74,BRL,Credit Card,2026-04-25,false,,,438018,Brazil,Brazil,D-25,C-64,user150@mail.com,6
+TXN-00480,Acme,M-10,Brazil,90,BRL,Credit Card,2026-04-24,false,,,483735,Brazil,Brazil,D-395,C-83,user72@mail.com,3
+TXN-00481,Umbrella,M-11,Brazil,122,BRL,Credit Card,2026-04-25,false,,,452176,Brazil,Brazil,D-69,C-892,user661@mail.com,1
+TXN-00482,Initech,M-12,Brazil,85,BRL,Credit Card,2026-04-26,false,,,402190,Brazil,Brazil,D-436,C-402,user140@mail.com,4
+TXN-00483,Hooli,M-13,Brazil,120,BRL,Credit Card,2026-04-22,false,,,471102,Brazil,Brazil,D-779,C-705,user802@mail.com,5
+TXN-00484,Hooli,M-14,Brazil,90,BRL,Credit Card,2026-04-09,false,,,454684,Brazil,Brazil,D-483,C-306,user610@mail.com,6
+TXN-00485,Umbrella,M-10,Brazil,104,BRL,Credit Card,2026-04-12,false,,,449128,Brazil,Brazil,D-865,C-431,user631@mail.com,1
+TXN-00486,Globex,M-11,Brazil,106,BRL,Credit Card,2026-04-24,false,,,458765,Brazil,Brazil,D-152,C-17,user426@mail.com,6
+TXN-00487,Hooli,M-12,Brazil,74,BRL,Credit Card,2026-04-03,false,,,415909,Brazil,Brazil,D-635,C-662,user303@mail.com,6
+TXN-00488,Globex,M-13,Brazil,112,BRL,Credit Card,2026-04-11,false,,,427959,Brazil,Brazil,D-499,C-851,user847@mail.com,1
+TXN-00489,Initech,M-14,Brazil,106,BRL,Credit Card,2026-04-25,false,,,440323,Brazil,Brazil,D-391,C-27,user688@mail.com,6
+TXN-00490,Acme,M-10,Brazil,139,BRL,Credit Card,2026-04-10,false,,,407267,Brazil,Brazil,D-822,C-18,user60@mail.com,4
+TXN-00491,Initech,M-11,Brazil,138,BRL,Credit Card,2026-04-26,false,,,423856,Brazil,Brazil,D-434,C-583,user107@mail.com,6
+TXN-00492,Acme,M-12,Brazil,98,BRL,Credit Card,2026-04-23,false,,,420332,Brazil,US,D-279,C-61,user887@mail.com,3
+TXN-00493,Hooli,M-13,Brazil,76,BRL,Credit Card,2026-04-01,false,,,442912,Brazil,Brazil,D-325,C-766,user626@mail.com,4
+TXN-00494,Globex,M-14,Brazil,70,BRL,Credit Card,2026-04-23,false,,,414883,Brazil,Brazil,D-688,C-840,user459@mail.com,6
+TXN-00495,Umbrella,M-10,Brazil,124,BRL,Credit Card,2026-04-21,false,,,436496,Brazil,Brazil,D-702,C-804,user434@mail.com,3
+TXN-00496,Umbrella,M-11,Brazil,124,BRL,Credit Card,2026-04-28,false,,,477716,Brazil,Brazil,D-580,C-101,user203@mail.com,6
+TXN-00497,Umbrella,M-12,Brazil,114,BRL,Credit Card,2026-04-02,false,,,424283,Brazil,Brazil,D-294,C-789,user430@mail.com,6
+TXN-00498,Umbrella,M-13,Brazil,79,BRL,Credit Card,2026-04-17,false,,,491032,Brazil,Brazil,D-898,C-563,user622@mail.com,5
+TXN-00499,Hooli,M-14,Brazil,77,BRL,Credit Card,2026-04-19,false,,,488523,Brazil,Brazil,D-701,C-494,user75@mail.com,3
+TXN-00500,Globex,M-10,Brazil,133,BRL,Credit Card,2026-04-13,false,,,471230,Brazil,Brazil,D-136,C-146,user99@mail.com,2
+TXN-00501,Hooli,M-11,Brazil,76,BRL,Credit Card,2026-04-18,false,,,498507,Brazil,Brazil,D-525,C-272,user680@mail.com,5
+TXN-00502,Globex,M-12,Brazil,71,BRL,Credit Card,2026-04-07,false,,,450411,Brazil,Brazil,D-854,C-811,user489@mail.com,4
+TXN-00503,Globex,M-13,Brazil,126,BRL,Credit Card,2026-04-04,false,,,497504,Brazil,US,D-132,C-824,user532@mail.com,1
+TXN-00504,Hooli,M-14,Brazil,78,BRL,Credit Card,2026-04-26,false,,,458150,Brazil,Brazil,D-198,C-285,user217@mail.com,5
+TXN-00505,Globex,M-10,Brazil,100,BRL,Credit Card,2026-04-13,false,,,439099,Brazil,Brazil,D-809,C-747,user744@mail.com,4
+TXN-00506,Umbrella,M-11,Brazil,101,BRL,Credit Card,2026-04-15,false,,,411200,Brazil,Brazil,D-14,C-671,user373@mail.com,5
+TXN-00507,Globex,M-12,Brazil,82,BRL,Credit Card,2026-04-03,false,,,431865,Brazil,Brazil,D-243,C-676,user396@mail.com,6
+TXN-00508,Initech,M-13,Brazil,100,BRL,Credit Card,2026-04-27,false,,,428645,Brazil,Brazil,D-381,C-107,user525@mail.com,5
+TXN-00509,Acme,M-14,Brazil,112,BRL,Credit Card,2026-04-12,false,,,444802,Brazil,Brazil,D-422,C-480,user204@mail.com,1
+TXN-00510,Acme,M-10,Brazil,75,BRL,Credit Card,2026-04-23,false,,,459791,Brazil,Brazil,D-336,C-895,user448@mail.com,6
+TXN-00511,Acme,M-11,Brazil,82,BRL,Credit Card,2026-04-21,false,,,407589,Brazil,Brazil,D-606,C-30,user436@mail.com,3
+TXN-00512,Acme,M-12,Brazil,101,BRL,Credit Card,2026-04-25,false,,,489534,Brazil,Brazil,D-156,C-75,user663@mail.com,1
+TXN-00513,Globex,M-13,Brazil,120,BRL,Credit Card,2026-04-14,false,,,461371,Brazil,Brazil,D-880,C-604,user725@mail.com,2
+TXN-00514,Initech,M-14,Brazil,90,BRL,Credit Card,2026-04-26,false,,,481537,Brazil,Brazil,D-39,C-151,user737@mail.com,2
+TXN-00515,Globex,M-10,Brazil,81,BRL,Credit Card,2026-04-23,true,unauthorized,card_testing,446515,Brazil,Brazil,D-696,C-591,user877@mail.com,6
+TXN-00516,Hooli,M-11,Brazil,119,BRL,Credit Card,2026-04-04,false,,,433621,Brazil,US,D-218,C-522,user435@mail.com,6
+TXN-00517,Hooli,M-12,Brazil,118,BRL,Credit Card,2026-04-17,false,,,428567,Brazil,Brazil,D-129,C-211,user154@mail.com,2
+TXN-00518,Umbrella,M-13,Brazil,127,BRL,Credit Card,2026-04-14,true,not received,card_testing,461692,Brazil,Brazil,D-296,C-524,user267@mail.com,1
+TXN-00519,Hooli,M-14,Brazil,121,BRL,Credit Card,2026-04-21,false,,,417727,Brazil,Brazil,D-411,C-533,user441@mail.com,3
+TXN-00520,Hooli,M-10,Brazil,81,BRL,Credit Card,2026-04-08,true,unauthorized,card_testing,475340,Brazil,Brazil,D-619,C-642,user638@mail.com,4
+TXN-00521,Globex,M-11,Brazil,93,BRL,Credit Card,2026-04-03,true,duplicate,card_testing,405758,Brazil,Brazil,D-436,C-532,user65@mail.com,5
+TXN-00522,Hooli,M-12,Brazil,136,BRL,Credit Card,2026-04-15,false,,,414025,Brazil,Brazil,D-3,C-892,user71@mail.com,3
+TXN-00523,Hooli,M-13,Brazil,108,BRL,Credit Card,2026-04-19,false,,,467564,Brazil,Brazil,D-651,C-569,user843@mail.com,6
+TXN-00524,Umbrella,M-14,Brazil,122,BRL,Credit Card,2026-04-04,false,,,492929,Brazil,Brazil,D-153,C-773,user564@mail.com,2
+TXN-00525,Globex,M-10,Brazil,81,BRL,Credit Card,2026-04-13,false,,,458555,Brazil,US,D-529,C-125,user565@mail.com,3
+TXN-00526,Umbrella,M-11,Brazil,94,BRL,Credit Card,2026-04-18,false,,,400887,Brazil,Brazil,D-407,C-872,user76@mail.com,2
+TXN-00527,Globex,M-12,Brazil,139,BRL,Credit Card,2026-04-24,false,,,422048,Brazil,Brazil,D-338,C-342,user50@mail.com,4
+TXN-00528,Globex,M-13,Brazil,122,BRL,Credit Card,2026-04-01,false,,,488532,Brazil,Brazil,D-782,C-299,user396@mail.com,6
+TXN-00529,Initech,M-14,Brazil,114,BRL,Credit Card,2026-04-13,false,,,456074,Brazil,Brazil,D-210,C-605,user675@mail.com,3
+TXN-00530,Umbrella,M-10,Brazil,87,BRL,Credit Card,2026-04-04,false,,,453794,Brazil,Brazil,D-590,C-247,user617@mail.com,4
+TXN-00531,Globex,M-11,Brazil,127,BRL,Credit Card,2026-04-25,false,,,477577,Brazil,Brazil,D-246,C-244,user876@mail.com,4
+TXN-00532,Acme,M-12,Brazil,91,BRL,Credit Card,2026-04-04,false,,,462484,Brazil,Brazil,D-284,C-419,user814@mail.com,6
+TXN-00533,Hooli,M-13,Brazil,74,BRL,Credit Card,2026-04-24,false,,,469691,Brazil,Brazil,D-255,C-781,user613@mail.com,4
+TXN-00534,Umbrella,M-14,Brazil,104,BRL,Credit Card,2026-04-08,false,,,448350,Brazil,Brazil,D-744,C-328,user768@mail.com,1
+TXN-00535,Acme,M-10,Brazil,91,BRL,Credit Card,2026-04-18,false,,,409871,Brazil,Brazil,D-676,C-636,user668@mail.com,3
+TXN-00536,Umbrella,M-11,Brazil,110,BRL,Credit Card,2026-04-07,false,,,466087,Brazil,Brazil,D-690,C-98,user507@mail.com,5
+TXN-00537,Hooli,M-12,Brazil,97,BRL,Credit Card,2026-04-21,false,,,457009,Brazil,Brazil,D-281,C-349,user279@mail.com,2
+TXN-00538,Umbrella,M-13,Brazil,108,BRL,Credit Card,2026-04-17,false,,,470703,Brazil,Brazil,D-691,C-326,user299@mail.com,3
+TXN-00539,Umbrella,M-14,Brazil,113,BRL,Credit Card,2026-04-03,false,,,495984,Brazil,Brazil,D-335,C-882,user75@mail.com,5
+TXN-00540,Umbrella,M-10,Brazil,81,BRL,Credit Card,2026-04-20,false,,,495103,Brazil,Brazil,D-84,C-16,user700@mail.com,2
+TXN-00541,Acme,M-11,Brazil,83,BRL,Credit Card,2026-04-20,false,,,495972,Brazil,Brazil,D-295,C-576,user491@mail.com,2
+TXN-00542,Initech,M-12,Brazil,105,BRL,Credit Card,2026-04-28,false,,,482180,Brazil,Brazil,D-312,C-208,user751@mail.com,1
+TXN-00543,Acme,M-13,Brazil,89,BRL,Credit Card,2026-04-04,false,,,464714,Brazil,Brazil,D-862,C-702,user101@mail.com,3
+TXN-00544,Hooli,M-14,Brazil,118,BRL,Credit Card,2026-04-18,false,,,405142,Brazil,US,D-661,C-686,user846@mail.com,1
+TXN-00545,Umbrella,M-10,Brazil,73,BRL,Credit Card,2026-04-05,false,,,439960,Brazil,Brazil,D-497,C-38,user484@mail.com,1
+TXN-00546,Initech,M-11,Brazil,123,BRL,Credit Card,2026-04-20,false,,,486885,Brazil,Brazil,D-835,C-493,user4@mail.com,2
+TXN-00547,Globex,M-12,Brazil,135,BRL,Credit Card,2026-04-04,false,,,494975,Brazil,Brazil,D-8,C-821,user898@mail.com,4
+TXN-00548,Hooli,M-13,Brazil,128,BRL,Credit Card,2026-04-19,false,,,457286,Brazil,US,D-305,C-515,user117@mail.com,2
+TXN-00549,Globex,M-14,Brazil,94,BRL,Credit Card,2026-04-08,false,,,414648,Brazil,Brazil,D-124,C-289,user266@mail.com,1
+TXN-00550,Umbrella,M-10,Brazil,80,BRL,Credit Card,2026-04-08,false,,,472027,Brazil,Brazil,D-480,C-11,user351@mail.com,3
+TXN-00551,Initech,M-11,Brazil,94,BRL,Credit Card,2026-04-09,false,,,483148,Brazil,US,D-878,C-648,user26@mail.com,3
+TXN-00552,Acme,M-12,Brazil,92,BRL,Credit Card,2026-04-14,false,,,420848,Brazil,Brazil,D-840,C-302,user98@mail.com,4
+TXN-00553,Acme,M-13,Brazil,72,BRL,Credit Card,2026-04-21,false,,,494018,Brazil,Brazil,D-356,C-691,user435@mail.com,2
+TXN-00554,Globex,M-14,Brazil,93,BRL,Credit Card,2026-04-19,false,,,418303,Brazil,Brazil,D-492,C-456,user94@mail.com,5
+TXN-00555,Umbrella,M-10,Brazil,107,BRL,Credit Card,2026-04-26,false,,,439868,Brazil,Brazil,D-422,C-144,user205@mail.com,4
+TXN-00556,Globex,M-11,Brazil,130,BRL,Credit Card,2026-04-16,true,duplicate,card_testing,441101,Brazil,Brazil,D-825,C-357,user181@mail.com,1
+TXN-00557,Umbrella,M-12,Brazil,139,BRL,Credit Card,2026-04-10,false,,,493664,Brazil,Brazil,D-417,C-632,user134@mail.com,3
+TXN-00558,Acme,M-13,Brazil,121,BRL,Credit Card,2026-04-06,false,,,465238,Brazil,Brazil,D-19,C-249,user79@mail.com,5
+TXN-00559,Hooli,M-14,Brazil,114,BRL,Credit Card,2026-04-08,false,,,483365,Brazil,Brazil,D-118,C-228,user517@mail.com,1
+TXN-00560,Hooli,M-10,Brazil,72,BRL,Credit Card,2026-04-12,false,,,471114,Brazil,Brazil,D-231,C-213,user847@mail.com,6
+TXN-00561,Globex,M-11,Brazil,75,BRL,Credit Card,2026-04-21,false,,,421547,Brazil,US,D-125,C-94,user314@mail.com,3
+TXN-00562,Globex,M-12,Brazil,87,BRL,Credit Card,2026-04-13,false,,,411987,Brazil,Brazil,D-250,C-178,user240@mail.com,2
+TXN-00563,Hooli,M-13,Brazil,105,BRL,Credit Card,2026-04-12,false,,,401093,Brazil,Brazil,D-335,C-0,user173@mail.com,5
+TXN-00564,Globex,M-14,Brazil,85,BRL,Credit Card,2026-04-23,false,,,463793,Brazil,Brazil,D-96,C-573,user341@mail.com,2
+TXN-00565,Globex,M-10,Brazil,119,BRL,Credit Card,2026-04-18,false,,,404771,Brazil,Brazil,D-134,C-124,user737@mail.com,3
+TXN-00566,Acme,M-11,Brazil,80,BRL,Credit Card,2026-04-23,true,not received,card_testing,430190,Brazil,Brazil,D-678,C-813,user577@mail.com,3
+TXN-00567,Acme,M-12,Brazil,82,BRL,Credit Card,2026-04-14,false,,,476152,Brazil,Brazil,D-391,C-863,user222@mail.com,4
+TXN-00568,Umbrella,M-13,Brazil,110,BRL,Credit Card,2026-04-10,false,,,452987,Brazil,Brazil,D-644,C-589,user860@mail.com,5
+TXN-00569,Acme,M-14,Brazil,70,BRL,Credit Card,2026-04-13,false,,,464570,Brazil,Brazil,D-819,C-220,user287@mail.com,3
+TXN-00570,Umbrella,M-10,Brazil,124,BRL,Credit Card,2026-04-10,false,,,418569,Brazil,Brazil,D-459,C-456,user416@mail.com,5
+TXN-00571,Umbrella,M-11,Brazil,105,BRL,Credit Card,2026-04-28,false,,,410280,Brazil,Brazil,D-229,C-138,user294@mail.com,2
+TXN-00572,Umbrella,M-12,Brazil,136,BRL,Credit Card,2026-04-18,true,unauthorized,card_testing,482750,Brazil,Brazil,D-766,C-203,user416@mail.com,4
+TXN-00573,Hooli,M-13,Brazil,121,BRL,Credit Card,2026-04-13,false,,,479737,Brazil,Brazil,D-804,C-836,user47@mail.com,4
+TXN-00574,Acme,M-14,Brazil,88,BRL,Credit Card,2026-04-25,true,not received,card_testing,486583,Brazil,Brazil,D-659,C-37,user575@mail.com,1
+TXN-00575,Acme,M-10,Brazil,71,BRL,Credit Card,2026-04-27,false,,,413264,Brazil,US,D-206,C-139,user381@mail.com,4
+TXN-00576,Initech,M-11,Brazil,138,BRL,Credit Card,2026-04-03,false,,,440791,Brazil,Brazil,D-706,C-419,user846@mail.com,4
+TXN-00577,Acme,M-12,Brazil,135,BRL,Credit Card,2026-04-18,false,,,488392,Brazil,Brazil,D-55,C-162,user656@mail.com,3
+TXN-00578,Umbrella,M-13,Brazil,80,BRL,Credit Card,2026-04-03,false,,,435442,Brazil,Brazil,D-375,C-272,user624@mail.com,2
+TXN-00579,Globex,M-14,Brazil,94,BRL,Credit Card,2026-04-25,false,,,498035,Brazil,Brazil,D-463,C-233,user567@mail.com,4
+TXN-00580,Umbrella,M-10,Brazil,132,BRL,Credit Card,2026-04-13,false,,,406304,Brazil,US,D-494,C-400,user792@mail.com,3
+TXN-00581,Globex,M-11,Brazil,78,BRL,Credit Card,2026-04-16,false,,,428285,Brazil,Brazil,D-251,C-795,user585@mail.com,6
+TXN-00582,Globex,M-12,Brazil,116,BRL,Credit Card,2026-04-23,false,,,474435,Brazil,Brazil,D-329,C-891,user627@mail.com,4
+TXN-00583,Acme,M-13,Brazil,115,BRL,Credit Card,2026-04-28,false,,,418116,Brazil,Brazil,D-607,C-474,user505@mail.com,6
+TXN-00584,Acme,M-14,Brazil,98,BRL,Credit Card,2026-04-10,false,,,482617,Brazil,Brazil,D-143,C-614,user795@mail.com,2
+TXN-00585,Acme,M-10,Brazil,103,BRL,Credit Card,2026-04-25,false,,,438581,Brazil,Brazil,D-604,C-210,user633@mail.com,1
+TXN-00586,Initech,M-11,Brazil,76,BRL,Credit Card,2026-04-08,false,,,410326,Brazil,Brazil,D-837,C-893,user869@mail.com,4
+TXN-00587,Hooli,M-12,Brazil,135,BRL,Credit Card,2026-04-23,true,unauthorized,card_testing,451433,Brazil,Brazil,D-332,C-309,user726@mail.com,3
+TXN-00588,Globex,M-13,Brazil,131,BRL,Credit Card,2026-04-23,false,,,441285,Brazil,Brazil,D-294,C-359,user673@mail.com,6
+TXN-00589,Hooli,M-14,Brazil,139,BRL,Credit Card,2026-04-23,false,,,486663,Brazil,Brazil,D-703,C-502,user710@mail.com,4
+TXN-00590,Initech,M-10,Brazil,74,BRL,Credit Card,2026-04-08,false,,,420390,Brazil,Brazil,D-530,C-18,user129@mail.com,4
+TXN-00591,Umbrella,M-11,Brazil,79,BRL,Credit Card,2026-04-06,false,,,485356,Brazil,Brazil,D-520,C-57,user406@mail.com,1
+TXN-00592,Umbrella,M-12,Brazil,110,BRL,Credit Card,2026-04-18,false,,,435648,Brazil,Brazil,D-414,C-421,user398@mail.com,1
+TXN-00593,Initech,M-13,Brazil,131,BRL,Credit Card,2026-04-11,false,,,452610,Brazil,Brazil,D-372,C-0,user355@mail.com,5
+TXN-00594,Initech,M-14,Brazil,86,BRL,Credit Card,2026-04-17,false,,,464557,Brazil,Brazil,D-326,C-599,user83@mail.com,4
+TXN-00595,Globex,M-10,Brazil,103,BRL,Credit Card,2026-04-12,false,,,472367,Brazil,Brazil,D-352,C-244,user439@mail.com,2
+TXN-00596,Umbrella,M-11,Brazil,109,BRL,Credit Card,2026-04-23,false,,,453164,Brazil,Brazil,D-554,C-148,user871@mail.com,1
+TXN-00597,Hooli,M-12,Brazil,108,BRL,Credit Card,2026-04-21,false,,,449534,Brazil,Brazil,D-125,C-74,user456@mail.com,2
+TXN-00598,Globex,M-13,Brazil,82,BRL,Credit Card,2026-04-23,false,,,416518,Brazil,Brazil,D-269,C-630,user76@mail.com,1
+TXN-00599,Acme,M-14,Brazil,94,BRL,Credit Card,2026-04-01,false,,,446721,Brazil,Brazil,D-620,C-460,user504@mail.com,1
+TXN-00600,Initech,M-10,Brazil,126,BRL,Credit Card,2026-04-11,false,,,416447,Brazil,Brazil,D-551,C-0,user97@mail.com,1
+TXN-00601,Acme,M-11,Brazil,133,BRL,Credit Card,2026-04-08,false,,,439211,Brazil,US,D-248,C-498,user773@mail.com,1
+TXN-00602,Globex,M-12,Brazil,115,BRL,Credit Card,2026-04-01,true,fraud,card_testing,445742,Brazil,Brazil,D-209,C-252,user249@mail.com,2
+TXN-00603,Acme,M-13,Brazil,98,BRL,Credit Card,2026-04-14,false,,,430341,Brazil,Brazil,D-50,C-42,user603@mail.com,4
+TXN-00604,Hooli,M-14,Brazil,115,BRL,Credit Card,2026-04-03,false,,,471981,Brazil,Brazil,D-481,C-438,user750@mail.com,5
+TXN-00605,Hooli,M-10,Brazil,71,BRL,Credit Card,2026-04-13,true,fraud,card_testing,488628,Brazil,Brazil,D-875,C-732,user181@mail.com,5
+TXN-00606,Umbrella,M-11,Brazil,134,BRL,Credit Card,2026-04-11,false,,,455559,Brazil,Brazil,D-353,C-187,user184@mail.com,1
+TXN-00607,Umbrella,M-12,Brazil,113,BRL,Credit Card,2026-04-20,false,,,443465,Brazil,Brazil,D-130,C-27,user667@mail.com,1
+TXN-00608,Umbrella,M-13,Brazil,119,BRL,Credit Card,2026-04-26,false,,,447420,Brazil,Brazil,D-619,C-286,user563@mail.com,1
+TXN-00609,Hooli,M-14,Brazil,129,BRL,Credit Card,2026-04-18,false,,,454621,Brazil,Brazil,D-175,C-504,user556@mail.com,3
+TXN-00610,Globex,M-10,Brazil,77,BRL,Credit Card,2026-04-02,false,,,448956,Brazil,Brazil,D-701,C-441,user329@mail.com,4
+TXN-00611,Hooli,M-11,Brazil,119,BRL,Credit Card,2026-04-25,false,,,433553,Brazil,Brazil,D-893,C-321,user42@mail.com,5
+TXN-00612,Umbrella,M-12,Brazil,88,BRL,Credit Card,2026-04-23,false,,,436178,Brazil,Brazil,D-547,C-567,user239@mail.com,3
+TXN-00613,Initech,M-13,Brazil,125,BRL,Credit Card,2026-04-16,false,,,479731,Brazil,Brazil,D-42,C-117,user847@mail.com,5
+TXN-00614,Globex,M-14,Brazil,117,BRL,Credit Card,2026-04-26,false,,,485946,Brazil,Brazil,D-768,C-189,user881@mail.com,3
+TXN-00615,Umbrella,M-10,Brazil,121,BRL,Credit Card,2026-04-08,false,,,457129,Brazil,Brazil,D-242,C-825,user514@mail.com,1
+TXN-00616,Initech,M-11,Brazil,107,BRL,Credit Card,2026-04-15,false,,,418772,Brazil,Brazil,D-267,C-616,user558@mail.com,6
+TXN-00617,Umbrella,M-12,Brazil,81,BRL,Credit Card,2026-04-14,true,duplicate,card_testing,435633,Brazil,Brazil,D-107,C-723,user616@mail.com,6
+TXN-00618,Initech,M-13,Brazil,111,BRL,Credit Card,2026-04-10,false,,,472292,Brazil,US,D-686,C-85,user355@mail.com,4
+TXN-00619,Umbrella,M-14,Brazil,102,BRL,Credit Card,2026-04-18,false,,,466058,Brazil,Brazil,D-877,C-839,user448@mail.com,4
+TXN-00620,Acme,M-10,Brazil,102,BRL,Credit Card,2026-04-26,true,unauthorized,card_testing,428398,Brazil,Brazil,D-898,C-631,user53@mail.com,1
+TXN-00621,Initech,M-11,Brazil,125,BRL,Credit Card,2026-04-22,false,,,434879,Brazil,Brazil,D-288,C-565,user66@mail.com,2
+TXN-00622,Globex,M-12,Brazil,117,BRL,Credit Card,2026-04-09,false,,,493229,Brazil,US,D-465,C-842,user178@mail.com,6
+TXN-00623,Acme,M-13,Brazil,110,BRL,Credit Card,2026-04-20,false,,,458388,Brazil,Brazil,D-734,C-125,user814@mail.com,6
+TXN-00624,Umbrella,M-14,Brazil,95,BRL,Credit Card,2026-04-22,false,,,438992,Brazil,Brazil,D-449,C-79,user876@mail.com,3
+TXN-00625,Umbrella,M-10,Brazil,80,BRL,Credit Card,2026-04-14,false,,,478888,Brazil,Brazil,D-548,C-274,user234@mail.com,4
+TXN-00626,Hooli,M-11,Brazil,127,BRL,Credit Card,2026-04-28,false,,,413687,Brazil,Brazil,D-413,C-865,user62@mail.com,6
+TXN-00627,Hooli,M-12,Brazil,116,BRL,Credit Card,2026-04-22,false,,,478518,Brazil,Brazil,D-415,C-666,user650@mail.com,3
+TXN-00628,Initech,M-13,Brazil,127,BRL,Credit Card,2026-04-04,false,,,431187,Brazil,Brazil,D-793,C-137,user327@mail.com,3
+TXN-00629,Hooli,M-14,Brazil,82,BRL,Credit Card,2026-04-02,false,,,495968,Brazil,Brazil,D-815,C-809,user737@mail.com,1
+TXN-00630,Initech,M-10,Brazil,94,BRL,Credit Card,2026-04-08,false,,,427009,Brazil,Brazil,D-264,C-656,user717@mail.com,2
+TXN-00631,Umbrella,M-11,Brazil,135,BRL,Credit Card,2026-04-21,false,,,402335,Brazil,Brazil,D-269,C-469,user522@mail.com,5
+TXN-00632,Acme,M-12,Brazil,123,BRL,Credit Card,2026-04-13,false,,,491279,Brazil,Brazil,D-639,C-326,user689@mail.com,6
+TXN-00633,Acme,M-13,Brazil,75,BRL,Credit Card,2026-04-23,false,,,456645,Brazil,Brazil,D-807,C-530,user98@mail.com,6
+TXN-00634,Globex,M-14,Brazil,137,BRL,Credit Card,2026-04-25,false,,,402224,Brazil,Brazil,D-232,C-726,user737@mail.com,3
+TXN-00635,Hooli,M-10,Brazil,107,BRL,Credit Card,2026-04-12,false,,,462799,Brazil,Brazil,D-145,C-791,user604@mail.com,4
+TXN-00636,Globex,M-11,Brazil,79,BRL,Credit Card,2026-04-24,false,,,491132,Brazil,US,D-224,C-213,user523@mail.com,4
+TXN-00637,Acme,M-12,Brazil,103,BRL,Credit Card,2026-04-26,false,,,439961,Brazil,Brazil,D-196,C-702,user328@mail.com,5
+TXN-00638,Umbrella,M-13,Brazil,116,BRL,Credit Card,2026-04-05,false,,,427718,Brazil,Brazil,D-667,C-815,user652@mail.com,3
+TXN-00639,Hooli,M-14,Brazil,139,BRL,Credit Card,2026-04-10,false,,,480638,Brazil,Brazil,D-891,C-530,user625@mail.com,2
+TXN-00640,Acme,M-10,Brazil,110,BRL,Credit Card,2026-04-10,false,,,446478,Brazil,Brazil,D-228,C-417,user656@mail.com,3
+TXN-00641,Initech,M-11,Brazil,86,BRL,Credit Card,2026-04-03,false,,,449004,Brazil,Brazil,D-767,C-436,user720@mail.com,6
+TXN-00642,Initech,M-12,Brazil,130,BRL,Credit Card,2026-04-09,false,,,496804,Brazil,US,D-810,C-32,user604@mail.com,1
+TXN-00643,Umbrella,M-13,Brazil,136,BRL,Credit Card,2026-04-03,false,,,400778,Brazil,Brazil,D-890,C-864,user493@mail.com,1
+TXN-00644,Globex,M-14,Brazil,93,BRL,Credit Card,2026-04-19,false,,,470386,Brazil,Brazil,D-30,C-182,user502@mail.com,5
+TXN-00645,Hooli,M-10,Brazil,102,BRL,Credit Card,2026-04-04,false,,,493028,Brazil,Brazil,D-607,C-647,user185@mail.com,4
+TXN-00646,Acme,M-11,Brazil,70,BRL,Credit Card,2026-04-17,false,,,487745,Brazil,Brazil,D-22,C-742,user587@mail.com,4
+TXN-00647,Umbrella,M-12,Brazil,114,BRL,Credit Card,2026-04-17,false,,,462614,Brazil,Brazil,D-691,C-109,user621@mail.com,5
+TXN-00648,Acme,M-13,Brazil,101,BRL,Credit Card,2026-04-09,false,,,454607,Brazil,Brazil,D-83,C-317,user384@mail.com,5
+TXN-00649,Umbrella,M-14,Brazil,133,BRL,Credit Card,2026-04-19,false,,,462954,Brazil,Brazil,D-653,C-577,user805@mail.com,6
+TXN-00650,Umbrella,M-10,Brazil,76,BRL,Credit Card,2026-04-19,false,,,485271,Brazil,Brazil,D-891,C-41,user44@mail.com,3
+TXN-00651,Umbrella,M-11,Brazil,95,BRL,Credit Card,2026-04-20,false,,,453417,Brazil,Brazil,D-877,C-323,user13@mail.com,3
+TXN-00652,Umbrella,M-12,Brazil,126,BRL,Credit Card,2026-04-13,false,,,405680,Brazil,Brazil,D-826,C-277,user212@mail.com,4
+TXN-00653,Acme,M-13,Brazil,104,BRL,Credit Card,2026-04-05,false,,,483916,Brazil,US,D-810,C-737,user261@mail.com,6
+TXN-00654,Umbrella,M-14,Brazil,113,BRL,Credit Card,2026-04-20,false,,,439610,Brazil,US,D-291,C-413,user10@mail.com,6
+TXN-00655,Initech,M-10,Brazil,85,BRL,Credit Card,2026-04-11,false,,,431498,Brazil,Brazil,D-739,C-290,user692@mail.com,1
+TXN-00656,Globex,M-11,Brazil,131,BRL,Credit Card,2026-04-28,false,,,466856,Brazil,Brazil,D-4,C-5,user796@mail.com,3
+TXN-00657,Globex,M-12,Brazil,134,BRL,Credit Card,2026-04-21,false,,,404340,Brazil,Brazil,D-72,C-61,user728@mail.com,2
+TXN-00658,Initech,M-13,Brazil,134,BRL,Credit Card,2026-04-27,false,,,425074,Brazil,Brazil,D-462,C-581,user343@mail.com,2
+TXN-00659,Initech,M-14,Brazil,89,BRL,Credit Card,2026-04-21,false,,,478727,Brazil,Brazil,D-737,C-236,user812@mail.com,3
+TXN-00660,Hooli,M-10,Brazil,72,BRL,Credit Card,2026-04-14,false,,,402368,Brazil,Brazil,D-891,C-675,user830@mail.com,2
+TXN-00661,Hooli,M-11,Brazil,120,BRL,Credit Card,2026-04-28,false,,,417204,Brazil,US,D-367,C-634,user107@mail.com,6
+TXN-00662,Umbrella,M-12,Brazil,86,BRL,Credit Card,2026-04-08,false,,,476982,Brazil,Brazil,D-123,C-748,user680@mail.com,5
+TXN-00663,Acme,M-13,Brazil,104,BRL,Credit Card,2026-04-03,false,,,432157,Brazil,Brazil,D-230,C-825,user28@mail.com,2
+TXN-00664,Initech,M-14,Brazil,73,BRL,Credit Card,2026-04-22,false,,,440710,Brazil,US,D-579,C-867,user752@mail.com,1
+TXN-00665,Hooli,M-10,Brazil,82,BRL,Credit Card,2026-04-26,false,,,476743,Brazil,Brazil,D-369,C-860,user402@mail.com,3
+TXN-00666,Acme,M-11,Brazil,132,BRL,Credit Card,2026-04-02,true,duplicate,card_testing,494277,Brazil,Brazil,D-566,C-881,user570@mail.com,1
+TXN-00667,Umbrella,M-12,Brazil,122,BRL,Credit Card,2026-04-03,false,,,419114,Brazil,Brazil,D-309,C-512,user763@mail.com,1
+TXN-00668,Acme,M-13,Brazil,79,BRL,Credit Card,2026-04-27,false,,,436232,Brazil,Brazil,D-123,C-531,user789@mail.com,6
+TXN-00669,Umbrella,M-14,Brazil,126,BRL,Credit Card,2026-04-19,false,,,444540,Brazil,Brazil,D-605,C-46,user227@mail.com,6
+TXN-00670,Hooli,M-10,Brazil,100,BRL,Credit Card,2026-04-19,false,,,487642,Brazil,Brazil,D-362,C-610,user240@mail.com,4
+TXN-00671,Hooli,M-11,Brazil,91,BRL,Credit Card,2026-04-12,false,,,449040,Brazil,Brazil,D-292,C-620,user294@mail.com,4
+TXN-00672,Initech,M-12,Brazil,108,BRL,Credit Card,2026-04-14,false,,,429483,Brazil,Brazil,D-319,C-388,user600@mail.com,1
+TXN-00673,Hooli,M-13,Brazil,103,BRL,Credit Card,2026-04-22,false,,,483125,Brazil,Brazil,D-188,C-432,user885@mail.com,4
+TXN-00674,Initech,M-14,Brazil,92,BRL,Credit Card,2026-04-06,false,,,470300,Brazil,Brazil,D-480,C-773,user71@mail.com,5
+TXN-00675,Globex,M-10,Brazil,130,BRL,Credit Card,2026-04-01,true,duplicate,card_testing,429141,Brazil,Brazil,D-881,C-319,user532@mail.com,2
+TXN-00676,Umbrella,M-11,Brazil,106,BRL,Credit Card,2026-04-03,false,,,403741,Brazil,Brazil,D-424,C-193,user333@mail.com,3
+TXN-00677,Globex,M-12,Brazil,88,BRL,Credit Card,2026-04-05,true,fraud,card_testing,413725,Brazil,Brazil,D-4,C-444,user78@mail.com,4
+TXN-00678,Umbrella,M-13,Brazil,75,BRL,Credit Card,2026-04-14,false,,,409166,Brazil,Brazil,D-231,C-143,user113@mail.com,2
+TXN-00679,Initech,M-14,Brazil,137,BRL,Credit Card,2026-04-25,true,unauthorized,card_testing,422314,Brazil,Brazil,D-53,C-70,user885@mail.com,1
+TXN-00680,Globex,M-10,Brazil,75,BRL,Credit Card,2026-04-07,false,,,406260,Brazil,Brazil,D-435,C-218,user664@mail.com,2
+TXN-00681,Umbrella,M-11,Brazil,135,BRL,Credit Card,2026-04-01,false,,,411391,Brazil,Brazil,D-535,C-375,user732@mail.com,2
+TXN-00682,Globex,M-12,Brazil,107,BRL,Credit Card,2026-04-06,false,,,463510,Brazil,Brazil,D-8,C-414,user661@mail.com,4
+TXN-00683,Initech,M-13,Brazil,77,BRL,Credit Card,2026-04-17,false,,,408658,Brazil,Brazil,D-131,C-811,user372@mail.com,4
+TXN-00684,Acme,M-14,Brazil,132,BRL,Credit Card,2026-04-25,false,,,424790,Brazil,Brazil,D-841,C-534,user94@mail.com,2
+TXN-00685,Hooli,M-10,Brazil,117,BRL,Credit Card,2026-04-16,false,,,442620,Brazil,Brazil,D-588,C-588,user450@mail.com,2
+TXN-00686,Umbrella,M-11,Brazil,88,BRL,Credit Card,2026-04-25,false,,,458097,Brazil,Brazil,D-634,C-437,user230@mail.com,2
+TXN-00687,Umbrella,M-12,Brazil,120,BRL,Credit Card,2026-04-18,false,,,483840,Brazil,US,D-442,C-392,user689@mail.com,1
+TXN-00688,Acme,M-13,Brazil,129,BRL,Credit Card,2026-04-08,false,,,439190,Brazil,Brazil,D-741,C-648,user842@mail.com,5
+TXN-00689,Globex,M-14,Brazil,89,BRL,Credit Card,2026-04-26,false,,,456079,Brazil,Brazil,D-774,C-225,user423@mail.com,5
+TXN-00690,Acme,M-10,Brazil,105,BRL,Credit Card,2026-04-22,false,,,498643,Brazil,Brazil,D-130,C-556,user130@mail.com,2
+TXN-00691,Umbrella,M-11,Brazil,127,BRL,Credit Card,2026-04-27,false,,,423577,Brazil,Brazil,D-812,C-19,user621@mail.com,2
+TXN-00692,Hooli,M-12,Brazil,139,BRL,Credit Card,2026-04-10,false,,,460889,Brazil,Brazil,D-155,C-252,user740@mail.com,6
+TXN-00693,Globex,M-13,Brazil,126,BRL,Credit Card,2026-04-15,true,duplicate,card_testing,437522,Brazil,Brazil,D-144,C-378,user310@mail.com,1
+TXN-00694,Initech,M-14,Brazil,107,BRL,Credit Card,2026-04-10,false,,,445367,Brazil,Brazil,D-541,C-765,user408@mail.com,4
+TXN-00695,Acme,M-10,Brazil,91,BRL,Credit Card,2026-04-13,false,,,491998,Brazil,Brazil,D-54,C-833,user361@mail.com,2
+TXN-00696,Umbrella,M-11,Brazil,115,BRL,Credit Card,2026-04-13,false,,,454725,Brazil,Brazil,D-19,C-14,user897@mail.com,1
+TXN-00697,Initech,M-12,Brazil,84,BRL,Credit Card,2026-04-02,false,,,472337,Brazil,Brazil,D-501,C-153,user385@mail.com,3
+TXN-00698,Umbrella,M-13,Brazil,118,BRL,Credit Card,2026-04-12,false,,,400522,Brazil,Brazil,D-830,C-398,user295@mail.com,4
+TXN-00699,Acme,M-14,Brazil,106,BRL,Credit Card,2026-04-16,false,,,462138,Brazil,Brazil,D-621,C-706,user508@mail.com,6
+TXN-00700,Globex,M-10,Brazil,101,BRL,Credit Card,2026-04-13,false,,,420716,Brazil,Brazil,D-595,C-3,user711@mail.com,1
+TXN-00701,Globex,M-16,Nigeria,76,NGN,Credit Card,2026-04-12,false,,,476890,Nigeria,Nigeria,D-790,C-293,user857@mail.com,3
+TXN-00702,Hooli,M-17,Nigeria,80,NGN,Credit Card,2026-04-01,false,,,454349,Nigeria,US,D-423,C-178,user142@mail.com,6
+TXN-00703,Globex,M-18,Nigeria,99,NGN,Credit Card,2026-04-16,false,,,445614,Nigeria,Nigeria,D-2,C-711,user698@mail.com,4
+TXN-00704,Acme,M-19,Nigeria,80,NGN,Credit Card,2026-04-16,false,,,450358,Nigeria,Nigeria,D-361,C-486,user650@mail.com,4
+TXN-00705,Umbrella,M-15,Nigeria,106,NGN,Credit Card,2026-04-04,false,,,437333,Nigeria,Nigeria,D-787,C-702,user163@mail.com,6
+TXN-00706,Hooli,M-16,Nigeria,74,NGN,Credit Card,2026-04-10,false,,,486417,Nigeria,Nigeria,D-134,C-199,user314@mail.com,2
+TXN-00707,Hooli,M-17,Nigeria,78,NGN,Credit Card,2026-04-19,false,,,429341,Nigeria,Nigeria,D-225,C-438,user583@mail.com,5
+TXN-00708,Acme,M-18,Nigeria,91,NGN,Credit Card,2026-04-17,false,,,415998,Nigeria,Nigeria,D-70,C-168,user632@mail.com,5
+TXN-00709,Umbrella,M-19,Nigeria,91,NGN,Credit Card,2026-04-20,false,,,495110,Nigeria,Nigeria,D-476,C-716,user353@mail.com,4
+TXN-00710,Hooli,M-15,Nigeria,106,NGN,Credit Card,2026-04-23,false,,,405947,Nigeria,Nigeria,D-883,C-886,user445@mail.com,5
+TXN-00711,Initech,M-16,Nigeria,60,NGN,Credit Card,2026-04-27,false,,,456128,Nigeria,Nigeria,D-545,C-269,user887@mail.com,6
+TXN-00712,Globex,M-17,Nigeria,71,NGN,Credit Card,2026-04-11,false,,,407913,Nigeria,US,D-48,C-726,user453@mail.com,4
+TXN-00713,Hooli,M-18,Nigeria,63,NGN,Credit Card,2026-04-15,false,,,448393,Nigeria,Nigeria,D-899,C-894,user719@mail.com,5
+TXN-00714,Hooli,M-19,Nigeria,62,NGN,Credit Card,2026-04-02,false,,,436432,Nigeria,Nigeria,D-753,C-437,user508@mail.com,3
+TXN-00715,Initech,M-15,Nigeria,94,NGN,Credit Card,2026-04-28,false,,,413514,Nigeria,Nigeria,D-37,C-654,user214@mail.com,5
+TXN-00716,Hooli,M-16,Nigeria,63,NGN,Credit Card,2026-04-08,false,,,490433,Nigeria,Nigeria,D-872,C-7,user132@mail.com,1
+TXN-00717,Acme,M-17,Nigeria,80,NGN,Credit Card,2026-04-19,false,,,423314,Nigeria,Nigeria,D-776,C-562,user764@mail.com,2
+TXN-00718,Umbrella,M-18,Nigeria,110,NGN,Credit Card,2026-04-12,false,,,456744,Nigeria,Nigeria,D-886,C-309,user543@mail.com,2
+TXN-00719,Hooli,M-19,Nigeria,102,NGN,Credit Card,2026-04-16,false,,,400522,Nigeria,Nigeria,D-554,C-315,user358@mail.com,3
+TXN-00720,Globex,M-15,Nigeria,87,NGN,Credit Card,2026-04-08,true,not received,account_takeover,413062,Nigeria,Nigeria,D-681,C-209,user840@mail.com,2
+TXN-00721,Umbrella,M-16,Nigeria,75,NGN,Credit Card,2026-04-20,false,,,436670,Nigeria,Nigeria,D-256,C-281,user224@mail.com,3
+TXN-00722,Acme,M-17,Nigeria,89,NGN,Credit Card,2026-04-22,true,fraud,account_takeover,430801,Nigeria,Nigeria,D-565,C-357,user182@mail.com,4
+TXN-00723,Hooli,M-18,Nigeria,80,NGN,Credit Card,2026-04-01,true,duplicate,account_takeover,457356,Nigeria,Nigeria,D-830,C-272,user679@mail.com,4
+TXN-00724,Globex,M-19,Nigeria,80,NGN,Credit Card,2026-04-22,false,,,409850,Nigeria,Nigeria,D-620,C-430,user608@mail.com,5
+TXN-00725,Umbrella,M-15,Nigeria,68,NGN,Credit Card,2026-04-23,false,,,474492,Nigeria,Nigeria,D-81,C-171,user250@mail.com,2
+TXN-00726,Acme,M-16,Nigeria,88,NGN,Credit Card,2026-04-10,false,,,475894,Nigeria,Nigeria,D-245,C-279,user331@mail.com,1
+TXN-00727,Globex,M-17,Nigeria,71,NGN,Credit Card,2026-04-11,false,,,404452,Nigeria,Nigeria,D-168,C-266,user764@mail.com,4
+TXN-00728,Hooli,M-18,Nigeria,84,NGN,Credit Card,2026-04-04,false,,,491155,Nigeria,Nigeria,D-669,C-567,user107@mail.com,5
+TXN-00729,Globex,M-19,Nigeria,101,NGN,Credit Card,2026-04-08,false,,,482873,Nigeria,Nigeria,D-547,C-788,user731@mail.com,2
+TXN-00730,Globex,M-15,Nigeria,71,NGN,Credit Card,2026-04-09,false,,,441678,Nigeria,Nigeria,D-652,C-328,user511@mail.com,6
+TXN-00731,Acme,M-16,Nigeria,99,NGN,Credit Card,2026-04-07,false,,,419514,Nigeria,Nigeria,D-257,C-614,user486@mail.com,5
+TXN-00732,Umbrella,M-17,Nigeria,95,NGN,Credit Card,2026-04-04,false,,,498331,Nigeria,US,D-131,C-565,user267@mail.com,5
+TXN-00733,Umbrella,M-18,Nigeria,66,NGN,Credit Card,2026-04-25,false,,,473659,Nigeria,Nigeria,D-96,C-80,user430@mail.com,6
+TXN-00734,Umbrella,M-19,Nigeria,78,NGN,Credit Card,2026-04-01,false,,,459641,Nigeria,Nigeria,D-21,C-327,user539@mail.com,3
+TXN-00735,Globex,M-15,Nigeria,60,NGN,Credit Card,2026-04-21,false,,,414269,Nigeria,Nigeria,D-519,C-487,user560@mail.com,6
+TXN-00736,Acme,M-16,Nigeria,88,NGN,Credit Card,2026-04-17,false,,,442841,Nigeria,Nigeria,D-146,C-453,user16@mail.com,6
+TXN-00737,Globex,M-17,Nigeria,112,NGN,Credit Card,2026-04-19,false,,,475741,Nigeria,Nigeria,D-480,C-536,user820@mail.com,4
+TXN-00738,Initech,M-18,Nigeria,119,NGN,Credit Card,2026-04-28,true,duplicate,account_takeover,499085,Nigeria,Nigeria,D-200,C-106,user125@mail.com,4
+TXN-00739,Hooli,M-19,Nigeria,106,NGN,Credit Card,2026-04-24,false,,,459356,Nigeria,US,D-479,C-313,user313@mail.com,5
+TXN-00740,Umbrella,M-15,Nigeria,71,NGN,Credit Card,2026-04-21,false,,,453229,Nigeria,Nigeria,D-139,C-804,user342@mail.com,4
+TXN-00741,Acme,M-16,Nigeria,85,NGN,Credit Card,2026-04-06,true,unauthorized,account_takeover,434676,Nigeria,Nigeria,D-215,C-792,user713@mail.com,2
+TXN-00742,Initech,M-17,Nigeria,108,NGN,Credit Card,2026-04-23,false,,,408318,Nigeria,Nigeria,D-400,C-37,user382@mail.com,6
+TXN-00743,Globex,M-18,Nigeria,68,NGN,Credit Card,2026-04-20,false,,,405148,Nigeria,Nigeria,D-230,C-772,user684@mail.com,4
+TXN-00744,Umbrella,M-19,Nigeria,94,NGN,Credit Card,2026-04-14,false,,,417220,Nigeria,Nigeria,D-871,C-116,user322@mail.com,4
+TXN-00745,Globex,M-15,Nigeria,105,NGN,Credit Card,2026-04-13,false,,,481859,Nigeria,Nigeria,D-535,C-126,user825@mail.com,6
+TXN-00746,Umbrella,M-16,Nigeria,99,NGN,Credit Card,2026-04-07,false,,,478830,Nigeria,Nigeria,D-365,C-422,user657@mail.com,1
+TXN-00747,Initech,M-17,Nigeria,97,NGN,Credit Card,2026-04-02,true,duplicate,account_takeover,406269,Nigeria,Nigeria,D-598,C-400,user41@mail.com,2
+TXN-00748,Globex,M-18,Nigeria,92,NGN,Credit Card,2026-04-01,false,,,461509,Nigeria,Nigeria,D-376,C-209,user755@mail.com,5
+TXN-00749,Initech,M-19,Nigeria,90,NGN,Credit Card,2026-04-17,false,,,498472,Nigeria,Nigeria,D-697,C-191,user628@mail.com,1
+TXN-00750,Acme,M-15,Nigeria,78,NGN,Credit Card,2026-04-12,false,,,462883,Nigeria,Nigeria,D-395,C-763,user879@mail.com,3
+TXN-00751,Hooli,M-16,Nigeria,109,NGN,Credit Card,2026-04-24,false,,,471581,Nigeria,Nigeria,D-622,C-85,user291@mail.com,6
+TXN-00752,Hooli,M-17,Nigeria,111,NGN,Credit Card,2026-04-01,false,,,439545,Nigeria,Nigeria,D-97,C-69,user694@mail.com,6
+TXN-00753,Globex,M-18,Nigeria,65,NGN,Credit Card,2026-04-17,false,,,486087,Nigeria,Nigeria,D-531,C-427,user725@mail.com,6
+TXN-00754,Globex,M-19,Nigeria,113,NGN,Credit Card,2026-04-09,false,,,466931,Nigeria,Nigeria,D-739,C-557,user728@mail.com,1
+TXN-00755,Acme,M-15,Nigeria,119,NGN,Credit Card,2026-04-12,false,,,424736,Nigeria,US,D-625,C-234,user808@mail.com,1
+TXN-00756,Acme,M-16,Nigeria,118,NGN,Credit Card,2026-04-03,false,,,421454,Nigeria,Nigeria,D-728,C-267,user810@mail.com,2
+TXN-00757,Initech,M-17,Nigeria,106,NGN,Credit Card,2026-04-28,false,,,478332,Nigeria,Nigeria,D-467,C-334,user837@mail.com,1
+TXN-00758,Hooli,M-18,Nigeria,68,NGN,Credit Card,2026-04-03,false,,,424961,Nigeria,US,D-120,C-397,user129@mail.com,3
+TXN-00759,Initech,M-19,Nigeria,73,NGN,Credit Card,2026-04-11,false,,,444835,Nigeria,Nigeria,D-584,C-536,user253@mail.com,1
+TXN-00760,Acme,M-15,Nigeria,67,NGN,Credit Card,2026-04-23,false,,,494521,Nigeria,Nigeria,D-433,C-403,user259@mail.com,1
+TXN-00761,Initech,M-16,Nigeria,71,NGN,Credit Card,2026-04-21,false,,,408976,Nigeria,Nigeria,D-244,C-670,user198@mail.com,3
+TXN-00762,Globex,M-17,Nigeria,69,NGN,Credit Card,2026-04-13,false,,,496262,Nigeria,Nigeria,D-783,C-159,user355@mail.com,2
+TXN-00763,Hooli,M-18,Nigeria,102,NGN,Credit Card,2026-04-24,true,duplicate,account_takeover,489695,Nigeria,Nigeria,D-836,C-740,user720@mail.com,6
+TXN-00764,Initech,M-19,Nigeria,93,NGN,Credit Card,2026-04-06,false,,,454151,Nigeria,Nigeria,D-32,C-404,user306@mail.com,5
+TXN-00765,Hooli,M-15,Nigeria,77,NGN,Credit Card,2026-04-08,false,,,426656,Nigeria,Nigeria,D-27,C-725,user63@mail.com,1
+TXN-00766,Initech,M-16,Nigeria,109,NGN,Credit Card,2026-04-01,false,,,446032,Nigeria,US,D-198,C-748,user236@mail.com,5
+TXN-00767,Initech,M-17,Nigeria,104,NGN,Credit Card,2026-04-08,false,,,423092,Nigeria,US,D-138,C-578,user732@mail.com,1
+TXN-00768,Globex,M-18,Nigeria,76,NGN,Credit Card,2026-04-13,false,,,468354,Nigeria,Nigeria,D-389,C-149,user827@mail.com,4
+TXN-00769,Globex,M-19,Nigeria,62,NGN,Credit Card,2026-04-10,true,not received,account_takeover,469434,Nigeria,Nigeria,D-36,C-234,user679@mail.com,2
+TXN-00770,Globex,M-15,Nigeria,114,NGN,Credit Card,2026-04-17,false,,,454651,Nigeria,Nigeria,D-577,C-121,user536@mail.com,4
+TXN-00771,Acme,M-16,Nigeria,107,NGN,Credit Card,2026-04-02,true,unauthorized,account_takeover,400807,Nigeria,Nigeria,D-36,C-725,user142@mail.com,6
+TXN-00772,Initech,M-17,Nigeria,108,NGN,Credit Card,2026-04-10,false,,,491864,Nigeria,Nigeria,D-157,C-31,user1@mail.com,1
+TXN-00773,Initech,M-18,Nigeria,106,NGN,Credit Card,2026-04-20,true,fraud,account_takeover,406863,Nigeria,US,D-839,C-417,user8@mail.com,2
+TXN-00774,Hooli,M-19,Nigeria,66,NGN,Credit Card,2026-04-18,true,not received,account_takeover,418577,Nigeria,US,D-486,C-316,user122@mail.com,5
+TXN-00775,Initech,M-15,Nigeria,118,NGN,Credit Card,2026-04-06,true,unauthorized,account_takeover,443037,Nigeria,Nigeria,D-515,C-361,user896@mail.com,3
+TXN-00776,Acme,M-16,Nigeria,61,NGN,Credit Card,2026-04-06,false,,,427170,Nigeria,Nigeria,D-532,C-894,user4@mail.com,3
+TXN-00777,Hooli,M-17,Nigeria,99,NGN,Credit Card,2026-04-11,false,,,465243,Nigeria,Nigeria,D-104,C-460,user444@mail.com,4
+TXN-00778,Initech,M-18,Nigeria,83,NGN,Credit Card,2026-04-06,false,,,442981,Nigeria,Nigeria,D-882,C-752,user844@mail.com,2
+TXN-00779,Acme,M-19,Nigeria,119,NGN,Credit Card,2026-04-19,false,,,431960,Nigeria,Nigeria,D-641,C-216,user714@mail.com,5
+TXN-00780,Acme,M-15,Nigeria,70,NGN,Credit Card,2026-04-26,false,,,409207,Nigeria,Nigeria,D-214,C-438,user463@mail.com,3
+TXN-00781,Initech,M-16,Nigeria,68,NGN,Credit Card,2026-04-16,false,,,421436,Nigeria,Nigeria,D-594,C-66,user834@mail.com,2
+TXN-00782,Acme,M-17,Nigeria,105,NGN,Credit Card,2026-04-15,false,,,494100,Nigeria,Nigeria,D-253,C-543,user93@mail.com,4
+TXN-00783,Acme,M-18,Nigeria,64,NGN,Credit Card,2026-04-06,true,duplicate,account_takeover,442129,Nigeria,Nigeria,D-711,C-582,user163@mail.com,5
+TXN-00784,Acme,M-19,Nigeria,64,NGN,Credit Card,2026-04-17,false,,,424114,Nigeria,US,D-650,C-749,user504@mail.com,2
+TXN-00785,Acme,M-15,Nigeria,88,NGN,Credit Card,2026-04-05,false,,,446952,Nigeria,Nigeria,D-595,C-774,user353@mail.com,6
+TXN-00786,Acme,M-16,Nigeria,111,NGN,Credit Card,2026-04-13,false,,,408334,Nigeria,Nigeria,D-316,C-706,user249@mail.com,5
+TXN-00787,Initech,M-17,Nigeria,63,NGN,Credit Card,2026-04-14,false,,,428945,Nigeria,US,D-9,C-687,user414@mail.com,4
+TXN-00788,Initech,M-18,Nigeria,66,NGN,Credit Card,2026-04-13,false,,,401982,Nigeria,Nigeria,D-690,C-170,user343@mail.com,5
+TXN-00789,Umbrella,M-19,Nigeria,99,NGN,Credit Card,2026-04-02,false,,,485535,Nigeria,Nigeria,D-232,C-215,user858@mail.com,1
+TXN-00790,Globex,M-15,Nigeria,66,NGN,Credit Card,2026-04-17,false,,,470993,Nigeria,Nigeria,D-238,C-234,user556@mail.com,4
+TXN-00791,Acme,M-16,Nigeria,108,NGN,Credit Card,2026-04-07,false,,,471433,Nigeria,US,D-53,C-873,user115@mail.com,3
+TXN-00792,Umbrella,M-17,Nigeria,114,NGN,Credit Card,2026-04-26,false,,,431909,Nigeria,Nigeria,D-537,C-541,user279@mail.com,5
+TXN-00793,Hooli,M-18,Nigeria,60,NGN,Credit Card,2026-04-13,false,,,452062,Nigeria,US,D-451,C-809,user577@mail.com,5
+TXN-00794,Umbrella,M-19,Nigeria,89,NGN,Credit Card,2026-04-19,false,,,450618,Nigeria,Nigeria,D-73,C-876,user331@mail.com,2
+TXN-00795,Initech,M-15,Nigeria,86,NGN,Credit Card,2026-04-25,false,,,413757,Nigeria,Nigeria,D-162,C-876,user116@mail.com,3
+TXN-00796,Umbrella,M-16,Nigeria,61,NGN,Credit Card,2026-04-07,false,,,455276,Nigeria,US,D-443,C-632,user524@mail.com,6
+TXN-00797,Globex,M-17,Nigeria,110,NGN,Credit Card,2026-04-13,true,fraud,account_takeover,423191,Nigeria,Nigeria,D-829,C-334,user109@mail.com,2
+TXN-00798,Hooli,M-18,Nigeria,92,NGN,Credit Card,2026-04-12,false,,,410393,Nigeria,Nigeria,D-124,C-331,user382@mail.com,1
+TXN-00799,Initech,M-19,Nigeria,93,NGN,Credit Card,2026-04-07,false,,,406133,Nigeria,Nigeria,D-672,C-690,user529@mail.com,2
+TXN-00800,Umbrella,M-15,Nigeria,109,NGN,Credit Card,2026-04-17,false,,,463380,Nigeria,Nigeria,D-393,C-498,user458@mail.com,5
+TXN-00801,Globex,M-16,Nigeria,111,NGN,Credit Card,2026-04-18,false,,,440907,Nigeria,US,D-829,C-67,user61@mail.com,4
+TXN-00802,Umbrella,M-17,Nigeria,96,NGN,Credit Card,2026-04-16,false,,,475942,Nigeria,Nigeria,D-801,C-517,user327@mail.com,6
+TXN-00803,Acme,M-18,Nigeria,118,NGN,Credit Card,2026-04-20,true,duplicate,account_takeover,461394,Nigeria,Nigeria,D-78,C-725,user47@mail.com,3
+TXN-00804,Initech,M-19,Nigeria,83,NGN,Credit Card,2026-04-19,false,,,483185,Nigeria,Nigeria,D-168,C-624,user842@mail.com,1
+TXN-00805,Initech,M-15,Nigeria,65,NGN,Credit Card,2026-04-02,false,,,406010,Nigeria,Nigeria,D-695,C-76,user382@mail.com,1
+TXN-00806,Globex,M-16,Nigeria,108,NGN,Credit Card,2026-04-07,false,,,426022,Nigeria,US,D-128,C-891,user592@mail.com,6
+TXN-00807,Initech,M-17,Nigeria,102,NGN,Credit Card,2026-04-12,false,,,453034,Nigeria,Nigeria,D-258,C-450,user373@mail.com,2
+TXN-00808,Globex,M-18,Nigeria,91,NGN,Credit Card,2026-04-17,false,,,427641,Nigeria,Nigeria,D-470,C-515,user476@mail.com,6
+TXN-00809,Hooli,M-19,Nigeria,116,NGN,Credit Card,2026-04-01,false,,,435283,Nigeria,Nigeria,D-625,C-751,user415@mail.com,6
+TXN-00810,Umbrella,M-15,Nigeria,61,NGN,Credit Card,2026-04-25,false,,,425652,Nigeria,Nigeria,D-894,C-368,user548@mail.com,5
+TXN-00811,Hooli,M-16,Nigeria,119,NGN,Credit Card,2026-04-26,false,,,447837,Nigeria,Nigeria,D-481,C-301,user600@mail.com,6
+TXN-00812,Hooli,M-17,Nigeria,82,NGN,Credit Card,2026-04-08,false,,,496289,Nigeria,Nigeria,D-365,C-2,user645@mail.com,2
+TXN-00813,Acme,M-18,Nigeria,80,NGN,Credit Card,2026-04-07,false,,,432945,Nigeria,Nigeria,D-839,C-338,user89@mail.com,5
+TXN-00814,Hooli,M-19,Nigeria,69,NGN,Credit Card,2026-04-14,false,,,477881,Nigeria,Nigeria,D-58,C-419,user652@mail.com,5
+TXN-00815,Hooli,M-15,Nigeria,79,NGN,Credit Card,2026-04-16,false,,,418971,Nigeria,Nigeria,D-538,C-233,user321@mail.com,2
+TXN-00816,Acme,M-16,Nigeria,82,NGN,Credit Card,2026-04-02,false,,,432138,Nigeria,Nigeria,D-422,C-468,user550@mail.com,6
+TXN-00817,Globex,M-17,Nigeria,90,NGN,Credit Card,2026-04-22,true,fraud,account_takeover,497080,Nigeria,Nigeria,D-733,C-436,user476@mail.com,4
+TXN-00818,Hooli,M-18,Nigeria,97,NGN,Credit Card,2026-04-01,false,,,458129,Nigeria,Nigeria,D-340,C-39,user268@mail.com,3
+TXN-00819,Acme,M-19,Nigeria,98,NGN,Credit Card,2026-04-17,true,unauthorized,account_takeover,463899,Nigeria,Nigeria,D-491,C-479,user418@mail.com,1
+TXN-00820,Initech,M-15,Nigeria,101,NGN,Credit Card,2026-04-06,false,,,434088,Nigeria,Nigeria,D-210,C-324,user126@mail.com,5
+TXN-00821,Acme,M-21,India,93,INR,Debit Card,2026-04-22,false,,,426954,India,India,D-505,C-13,user519@mail.com,1
+TXN-00822,Initech,M-22,India,97,INR,Debit Card,2026-04-05,false,,,454690,India,India,D-502,C-231,user40@mail.com,6
+TXN-00823,Acme,M-23,India,63,INR,Debit Card,2026-04-12,true,not received,refund_policy_abuse,428222,India,US,D-10,C-770,user447@mail.com,1
+TXN-00824,Globex,M-24,India,74,INR,Debit Card,2026-04-28,false,,,460253,India,India,D-221,C-324,user485@mail.com,6
+TXN-00825,Initech,M-20,India,101,INR,Debit Card,2026-04-16,false,,,457280,India,India,D-699,C-331,user276@mail.com,3
+TXN-00826,Initech,M-21,India,84,INR,Debit Card,2026-04-11,false,,,448682,India,India,D-715,C-754,user247@mail.com,6
+TXN-00827,Hooli,M-22,India,69,INR,Debit Card,2026-04-28,false,,,442409,India,India,D-412,C-703,user125@mail.com,4
+TXN-00828,Hooli,M-23,India,87,INR,Debit Card,2026-04-07,false,,,472806,India,India,D-353,C-742,user131@mail.com,4
+TXN-00829,Umbrella,M-24,India,104,INR,Debit Card,2026-04-11,false,,,435935,India,India,D-389,C-296,user103@mail.com,2
+TXN-00830,Umbrella,M-20,India,105,INR,Debit Card,2026-04-14,true,not received,refund_policy_abuse,448901,India,India,D-601,C-101,user189@mail.com,3
+TXN-00831,Hooli,M-21,India,100,INR,Debit Card,2026-04-12,true,not received,refund_policy_abuse,458260,India,India,D-65,C-775,user617@mail.com,2
+TXN-00832,Hooli,M-22,India,63,INR,Debit Card,2026-04-06,false,,,424178,India,India,D-527,C-699,user781@mail.com,6
+TXN-00833,Initech,M-23,India,65,INR,Debit Card,2026-04-07,false,,,405325,India,India,D-222,C-854,user73@mail.com,2
+TXN-00834,Globex,M-24,India,81,INR,Debit Card,2026-04-18,false,,,468749,India,India,D-158,C-287,user473@mail.com,4
+TXN-00835,Hooli,M-20,India,68,INR,Debit Card,2026-04-18,false,,,476903,India,India,D-564,C-413,user155@mail.com,4
+TXN-00836,Acme,M-21,India,66,INR,Debit Card,2026-04-26,false,,,472189,India,India,D-108,C-606,user551@mail.com,6
+TXN-00837,Umbrella,M-22,India,72,INR,Debit Card,2026-04-12,false,,,413726,India,India,D-454,C-567,user825@mail.com,2
+TXN-00838,Globex,M-23,India,97,INR,Debit Card,2026-04-02,false,,,473081,India,India,D-891,C-753,user122@mail.com,6
+TXN-00839,Hooli,M-24,India,59,INR,Debit Card,2026-04-12,false,,,466596,India,India,D-561,C-84,user364@mail.com,1
+TXN-00840,Umbrella,M-20,India,109,INR,Debit Card,2026-04-09,false,,,434487,India,India,D-252,C-817,user423@mail.com,6
+TXN-00841,Globex,M-21,India,100,INR,Debit Card,2026-04-11,false,,,407820,India,India,D-801,C-387,user130@mail.com,4
+TXN-00842,Initech,M-22,India,61,INR,Debit Card,2026-04-10,false,,,448771,India,India,D-585,C-306,user134@mail.com,1
+TXN-00843,Umbrella,M-23,India,63,INR,Debit Card,2026-04-21,false,,,466970,India,India,D-853,C-430,user681@mail.com,6
+TXN-00844,Umbrella,M-24,India,86,INR,Debit Card,2026-04-04,false,,,469271,India,India,D-76,C-92,user494@mail.com,6
+TXN-00845,Hooli,M-20,India,57,INR,Debit Card,2026-04-16,false,,,433829,India,India,D-566,C-410,user664@mail.com,5
+TXN-00846,Umbrella,M-21,India,89,INR,Debit Card,2026-04-06,false,,,427345,India,India,D-56,C-841,user193@mail.com,5
+TXN-00847,Umbrella,M-22,India,78,INR,Debit Card,2026-04-26,false,,,418808,India,India,D-188,C-688,user159@mail.com,2
+TXN-00848,Umbrella,M-23,India,55,INR,Debit Card,2026-04-15,false,,,451169,India,India,D-880,C-466,user120@mail.com,2
+TXN-00849,Hooli,M-24,India,91,INR,Debit Card,2026-04-24,false,,,404309,India,India,D-763,C-311,user277@mail.com,6
+TXN-00850,Globex,M-20,India,58,INR,Debit Card,2026-04-07,true,unauthorized,refund_policy_abuse,418368,India,India,D-831,C-603,user512@mail.com,4
+TXN-00851,Umbrella,M-21,India,61,INR,Debit Card,2026-04-24,false,,,486371,India,India,D-666,C-440,user1@mail.com,1
+TXN-00852,Initech,M-22,India,61,INR,Debit Card,2026-04-08,false,,,424170,India,India,D-173,C-808,user676@mail.com,2
+TXN-00853,Globex,M-23,India,104,INR,Debit Card,2026-04-01,false,,,482248,India,India,D-722,C-163,user834@mail.com,3
+TXN-00854,Globex,M-24,India,81,INR,Debit Card,2026-04-20,false,,,496605,India,US,D-373,C-855,user736@mail.com,6
+TXN-00855,Globex,M-20,India,92,INR,Debit Card,2026-04-14,false,,,436676,India,India,D-613,C-840,user215@mail.com,6
+TXN-00856,Hooli,M-21,India,74,INR,Debit Card,2026-04-12,false,,,444584,India,India,D-795,C-147,user850@mail.com,1
+TXN-00857,Hooli,M-22,India,89,INR,Debit Card,2026-04-26,false,,,453008,India,India,D-311,C-597,user681@mail.com,5
+TXN-00858,Globex,M-23,India,94,INR,Debit Card,2026-04-18,false,,,497870,India,India,D-698,C-742,user337@mail.com,6
+TXN-00859,Globex,M-24,India,77,INR,Debit Card,2026-04-13,false,,,459846,India,India,D-695,C-450,user518@mail.com,4
+TXN-00860,Acme,M-20,India,56,INR,Debit Card,2026-04-18,false,,,445555,India,India,D-112,C-259,user56@mail.com,3
+TXN-00861,Initech,M-21,India,79,INR,Debit Card,2026-04-03,false,,,447028,India,India,D-385,C-235,user774@mail.com,6
+TXN-00862,Initech,M-22,India,80,INR,Debit Card,2026-04-06,false,,,428801,India,India,D-206,C-97,user513@mail.com,1
+TXN-00863,Umbrella,M-23,India,106,INR,Debit Card,2026-04-28,false,,,459424,India,India,D-745,C-282,user191@mail.com,1
+TXN-00864,Globex,M-24,India,103,INR,Debit Card,2026-04-02,false,,,464381,India,US,D-467,C-853,user204@mail.com,1
+TXN-00865,Hooli,M-20,India,106,INR,Debit Card,2026-04-05,false,,,405064,India,India,D-897,C-897,user669@mail.com,4
+TXN-00866,Umbrella,M-21,India,76,INR,Debit Card,2026-04-21,false,,,472273,India,India,D-528,C-79,user241@mail.com,5
+TXN-00867,Acme,M-22,India,87,INR,Debit Card,2026-04-03,false,,,422723,India,India,D-430,C-483,user522@mail.com,2
+TXN-00868,Umbrella,M-23,India,83,INR,Debit Card,2026-04-22,false,,,443616,India,India,D-11,C-757,user233@mail.com,3
+TXN-00869,Hooli,M-24,India,66,INR,Debit Card,2026-04-26,false,,,426107,India,India,D-353,C-581,user434@mail.com,1
+TXN-00870,Umbrella,M-20,India,65,INR,Debit Card,2026-04-14,false,,,482415,India,India,D-659,C-814,user164@mail.com,4
+TXN-00871,Umbrella,M-21,India,77,INR,Debit Card,2026-04-25,false,,,421118,India,India,D-399,C-60,user738@mail.com,5
+TXN-00872,Globex,M-22,India,64,INR,Debit Card,2026-04-25,false,,,436531,India,India,D-797,C-126,user473@mail.com,3
+TXN-00873,Initech,M-23,India,105,INR,Debit Card,2026-04-27,false,,,422590,India,India,D-729,C-663,user240@mail.com,6
+TXN-00874,Globex,M-24,India,56,INR,Debit Card,2026-04-19,false,,,467386,India,India,D-464,C-146,user778@mail.com,4
+TXN-00875,Initech,M-20,India,60,INR,Debit Card,2026-04-03,false,,,480985,India,India,D-714,C-508,user472@mail.com,1
+TXN-00876,Acme,M-21,India,69,INR,Debit Card,2026-04-12,false,,,476558,India,India,D-599,C-290,user740@mail.com,4
+TXN-00877,Hooli,M-22,India,89,INR,Debit Card,2026-04-07,false,,,404595,India,India,D-82,C-336,user446@mail.com,1
+TXN-00878,Globex,M-23,India,96,INR,Debit Card,2026-04-10,false,,,445473,India,India,D-781,C-348,user799@mail.com,2
+TXN-00879,Umbrella,M-24,India,59,INR,Debit Card,2026-04-14,false,,,440266,India,India,D-683,C-126,user807@mail.com,1
+TXN-00880,Acme,M-20,India,60,INR,Debit Card,2026-04-07,false,,,468777,India,India,D-18,C-96,user865@mail.com,3
+TXN-00881,Globex,M-21,India,88,INR,Debit Card,2026-04-07,false,,,488176,India,India,D-5,C-213,user441@mail.com,5
+TXN-00882,Hooli,M-22,India,72,INR,Debit Card,2026-04-12,false,,,407771,India,India,D-596,C-246,user701@mail.com,6
+TXN-00883,Umbrella,M-23,India,97,INR,Debit Card,2026-04-24,false,,,424000,India,India,D-876,C-286,user606@mail.com,4
+TXN-00884,Hooli,M-24,India,92,INR,Debit Card,2026-04-18,false,,,489620,India,India,D-396,C-750,user673@mail.com,3
+TXN-00885,Umbrella,M-20,India,83,INR,Debit Card,2026-04-23,false,,,424670,India,India,D-77,C-342,user110@mail.com,1
+TXN-00886,Initech,M-21,India,94,INR,Debit Card,2026-04-16,false,,,494125,India,India,D-384,C-328,user468@mail.com,6
+TXN-00887,Umbrella,M-22,India,97,INR,Debit Card,2026-04-03,false,,,472097,India,US,D-376,C-178,user283@mail.com,4
+TXN-00888,Initech,M-23,India,97,INR,Debit Card,2026-04-22,false,,,458477,India,India,D-465,C-818,user518@mail.com,2
+TXN-00889,Globex,M-24,India,90,INR,Debit Card,2026-04-17,false,,,454588,India,India,D-539,C-194,user127@mail.com,2
+TXN-00890,Initech,M-20,India,90,INR,Debit Card,2026-04-12,false,,,458067,India,India,D-344,C-657,user579@mail.com,2
+TXN-00891,Globex,M-21,India,88,INR,Debit Card,2026-04-06,true,duplicate,refund_policy_abuse,440928,India,India,D-294,C-265,user483@mail.com,2
+TXN-00892,Acme,M-22,India,90,INR,Debit Card,2026-04-08,false,,,493159,India,India,D-220,C-533,user42@mail.com,2
+TXN-00893,Umbrella,M-23,India,82,INR,Debit Card,2026-04-21,false,,,467249,India,India,D-460,C-480,user213@mail.com,3
+TXN-00894,Globex,M-24,India,86,INR,Debit Card,2026-04-26,false,,,431167,India,India,D-827,C-769,user277@mail.com,4
+TXN-00895,Hooli,M-20,India,87,INR,Debit Card,2026-04-02,false,,,472495,India,India,D-886,C-59,user247@mail.com,2
+TXN-00896,Hooli,M-21,India,67,INR,Debit Card,2026-04-15,false,,,410505,India,India,D-437,C-6,user743@mail.com,2
+TXN-00897,Acme,M-22,India,59,INR,Debit Card,2026-04-01,false,,,447121,India,India,D-789,C-422,user788@mail.com,6
+TXN-00898,Hooli,M-23,India,77,INR,Debit Card,2026-04-12,false,,,454458,India,US,D-383,C-865,user755@mail.com,6
+TXN-00899,Acme,M-24,India,59,INR,Debit Card,2026-04-02,false,,,497621,India,India,D-112,C-569,user683@mail.com,5
+TXN-00900,Globex,M-20,India,71,INR,Debit Card,2026-04-07,false,,,473140,India,India,D-168,C-349,user542@mail.com,4
+TXN-00901,Acme,M-21,India,97,INR,Debit Card,2026-04-21,false,,,470036,India,India,D-665,C-643,user469@mail.com,1
+TXN-00902,Hooli,M-22,India,103,INR,Debit Card,2026-04-20,false,,,493690,India,India,D-652,C-370,user513@mail.com,5
+TXN-00903,Initech,M-23,India,92,INR,Debit Card,2026-04-05,false,,,403016,India,India,D-709,C-53,user98@mail.com,1
+TXN-00904,Acme,M-24,India,79,INR,Debit Card,2026-04-01,false,,,420096,India,India,D-728,C-425,user201@mail.com,2
+TXN-00905,Initech,M-20,India,89,INR,Debit Card,2026-04-09,false,,,469400,India,India,D-336,C-745,user331@mail.com,5
+TXN-00906,Acme,M-21,India,91,INR,Debit Card,2026-04-16,false,,,400166,India,US,D-825,C-555,user874@mail.com,5
+TXN-00907,Umbrella,M-22,India,79,INR,Debit Card,2026-04-10,true,unauthorized,refund_policy_abuse,475532,India,India,D-475,C-375,user417@mail.com,4
+TXN-00908,Globex,M-23,India,66,INR,Debit Card,2026-04-03,false,,,479297,India,India,D-678,C-409,user211@mail.com,1
+TXN-00909,Hooli,M-24,India,106,INR,Debit Card,2026-04-16,true,duplicate,refund_policy_abuse,461344,India,India,D-797,C-612,user815@mail.com,4
+TXN-00910,Umbrella,M-20,India,96,INR,Debit Card,2026-04-26,false,,,432954,India,India,D-16,C-511,user94@mail.com,3
+TXN-00911,Initech,M-21,India,99,INR,Debit Card,2026-04-11,false,,,410568,India,India,D-876,C-351,user856@mail.com,3
+TXN-00912,Umbrella,M-22,India,84,INR,Debit Card,2026-04-16,false,,,408705,India,India,D-189,C-768,user556@mail.com,1
+TXN-00913,Hooli,M-23,India,108,INR,Debit Card,2026-04-25,false,,,456145,India,India,D-48,C-431,user0@mail.com,1
+TXN-00914,Initech,M-24,India,73,INR,Debit Card,2026-04-17,false,,,469264,India,India,D-826,C-891,user97@mail.com,4
+TXN-00915,Acme,M-20,India,107,INR,Debit Card,2026-04-20,false,,,484126,India,India,D-512,C-180,user31@mail.com,5
+TXN-00916,Umbrella,M-21,India,84,INR,Debit Card,2026-04-03,false,,,440819,India,India,D-275,C-403,user647@mail.com,4
+TXN-00917,Globex,M-22,India,109,INR,Debit Card,2026-04-14,false,,,426968,India,India,D-878,C-717,user674@mail.com,1
+TXN-00918,Acme,M-23,India,65,INR,Debit Card,2026-04-06,false,,,458866,India,India,D-123,C-446,user463@mail.com,5
+TXN-00919,Globex,M-24,India,71,INR,Debit Card,2026-04-27,false,,,452078,India,India,D-820,C-440,user579@mail.com,6
+TXN-00920,Umbrella,M-20,India,63,INR,Debit Card,2026-04-17,false,,,415019,India,India,D-342,C-39,user634@mail.com,5
+TXN-00921,Acme,M-21,India,108,INR,Debit Card,2026-04-18,false,,,425454,India,India,D-434,C-383,user552@mail.com,5
+TXN-00922,Hooli,M-22,India,77,INR,Debit Card,2026-04-12,false,,,464666,India,India,D-88,C-189,user329@mail.com,1
+TXN-00923,Initech,M-23,India,63,INR,Debit Card,2026-04-14,false,,,453501,India,India,D-190,C-234,user76@mail.com,3
+TXN-00924,Initech,M-24,India,62,INR,Debit Card,2026-04-02,false,,,443929,India,India,D-629,C-762,user203@mail.com,1
+TXN-00925,Acme,M-20,India,86,INR,Debit Card,2026-04-27,false,,,491861,India,India,D-36,C-511,user102@mail.com,4
+TXN-00926,Hooli,M-21,India,71,INR,Debit Card,2026-04-26,false,,,490679,India,India,D-580,C-1,user352@mail.com,1
+TXN-00927,Acme,M-22,India,104,INR,Debit Card,2026-04-23,false,,,478270,India,US,D-470,C-401,user474@mail.com,4
+TXN-00928,Umbrella,M-23,India,73,INR,Debit Card,2026-04-19,false,,,478803,India,India,D-697,C-228,user538@mail.com,5
+TXN-00929,Globex,M-24,India,70,INR,Debit Card,2026-04-23,false,,,417026,India,India,D-407,C-830,user847@mail.com,1
+TXN-00930,Initech,M-20,India,106,INR,Debit Card,2026-04-10,false,,,463701,India,India,D-12,C-522,user627@mail.com,4
+TXN-00931,Globex,M-21,India,56,INR,Debit Card,2026-04-11,false,,,458981,India,India,D-110,C-4,user881@mail.com,3
+TXN-00932,Acme,M-22,India,75,INR,Debit Card,2026-04-07,false,,,450796,India,India,D-110,C-33,user882@mail.com,3
+TXN-00933,Umbrella,M-23,India,103,INR,Debit Card,2026-04-19,false,,,474161,India,India,D-46,C-91,user339@mail.com,2
+TXN-00934,Umbrella,M-24,India,82,INR,Debit Card,2026-04-11,false,,,470734,India,India,D-824,C-235,user818@mail.com,5
+TXN-00935,Initech,M-20,India,64,INR,Debit Card,2026-04-26,false,,,423223,India,India,D-782,C-270,user366@mail.com,6
+TXN-00936,Acme,M-21,India,91,INR,Debit Card,2026-04-19,false,,,456077,India,India,D-621,C-599,user176@mail.com,2
+TXN-00937,Acme,M-22,India,109,INR,Debit Card,2026-04-17,false,,,484616,India,India,D-808,C-181,user883@mail.com,2
+TXN-00938,Initech,M-23,India,66,INR,Debit Card,2026-04-23,false,,,463644,India,India,D-52,C-497,user381@mail.com,3
+TXN-00939,Globex,M-24,India,91,INR,Debit Card,2026-04-15,false,,,410292,India,India,D-578,C-200,user737@mail.com,4
+TXN-00940,Umbrella,M-20,India,97,INR,Debit Card,2026-04-07,false,,,412026,India,India,D-667,C-265,user822@mail.com,6
+TXN-00941,Hooli,M-21,India,86,INR,Debit Card,2026-04-02,false,,,412819,India,India,D-173,C-482,user5@mail.com,5
+TXN-00942,Globex,M-22,India,60,INR,Debit Card,2026-04-10,false,,,434654,India,India,D-681,C-95,user851@mail.com,1
+TXN-00943,Globex,M-23,India,85,INR,Debit Card,2026-04-21,false,,,424669,India,India,D-838,C-328,user521@mail.com,4
+TXN-00944,Globex,M-24,India,76,INR,Debit Card,2026-04-11,false,,,434687,India,India,D-399,C-360,user459@mail.com,6
+TXN-00945,Acme,M-20,India,89,INR,Debit Card,2026-04-22,false,,,406763,India,India,D-291,C-77,user95@mail.com,1
+TXN-00946,Hooli,M-21,India,67,INR,Debit Card,2026-04-25,false,,,475186,India,India,D-568,C-602,user2@mail.com,6
+TXN-00947,Acme,M-22,India,101,INR,Debit Card,2026-04-12,true,not received,refund_policy_abuse,402620,India,India,D-721,C-198,user524@mail.com,3
+TXN-00948,Globex,M-23,India,98,INR,Debit Card,2026-04-27,false,,,495273,India,India,D-267,C-167,user83@mail.com,6
+TXN-00949,Hooli,M-24,India,86,INR,Debit Card,2026-04-19,false,,,423653,India,India,D-791,C-522,user451@mail.com,3
+TXN-00950,Initech,M-20,India,107,INR,Debit Card,2026-04-04,false,,,474179,India,India,D-582,C-655,user234@mail.com,6
+TXN-00951,Umbrella,M-21,India,73,INR,Debit Card,2026-04-07,false,,,425646,India,India,D-270,C-36,user30@mail.com,6
+TXN-00952,Globex,M-22,India,82,INR,Debit Card,2026-04-05,true,duplicate,refund_policy_abuse,437576,India,India,D-331,C-825,user1@mail.com,3
+TXN-00953,Initech,M-23,India,92,INR,Debit Card,2026-04-21,false,,,414641,India,India,D-559,C-617,user766@mail.com,3
+TXN-00954,Globex,M-24,India,74,INR,Debit Card,2026-04-22,false,,,466169,India,India,D-2,C-453,user705@mail.com,2
+TXN-00955,Acme,M-20,India,66,INR,Debit Card,2026-04-14,false,,,421711,India,US,D-706,C-475,user695@mail.com,2
+TXN-00956,Globex,M-21,India,59,INR,Debit Card,2026-04-16,false,,,464112,India,India,D-413,C-458,user302@mail.com,5
+TXN-00957,Umbrella,M-22,India,85,INR,Debit Card,2026-04-14,false,,,446458,India,US,D-310,C-480,user277@mail.com,3
+TXN-00958,Globex,M-23,India,86,INR,Debit Card,2026-04-04,false,,,474415,India,US,D-167,C-491,user73@mail.com,4
+TXN-00959,Globex,M-24,India,101,INR,Debit Card,2026-04-07,false,,,467858,India,India,D-456,C-567,user442@mail.com,3
+TXN-00960,Acme,M-20,India,68,INR,Debit Card,2026-04-02,false,,,450529,India,India,D-413,C-162,user153@mail.com,5
+TXN-00961,Hooli,M-21,India,67,INR,Debit Card,2026-04-27,false,,,454428,India,India,D-640,C-351,user752@mail.com,5
+TXN-00962,Hooli,M-22,India,96,INR,Debit Card,2026-04-09,false,,,490204,India,India,D-162,C-4,user603@mail.com,1
+TXN-00963,Hooli,M-23,India,82,INR,Debit Card,2026-04-14,false,,,415858,India,India,D-48,C-338,user743@mail.com,2
+TXN-00964,Acme,M-24,India,57,INR,Debit Card,2026-04-14,false,,,401270,India,India,D-833,C-672,user540@mail.com,5
+TXN-00965,Hooli,M-20,India,67,INR,Debit Card,2026-04-03,false,,,472606,India,US,D-79,C-462,user197@mail.com,6
+TXN-00966,Umbrella,M-21,India,60,INR,Debit Card,2026-04-16,false,,,490571,India,India,D-289,C-231,user621@mail.com,5
+TXN-00967,Hooli,M-22,India,57,INR,Debit Card,2026-04-23,false,,,446094,India,US,D-355,C-32,user465@mail.com,4
+TXN-00968,Globex,M-23,India,104,INR,Debit Card,2026-04-23,false,,,419026,India,India,D-770,C-72,user712@mail.com,3
+TXN-00969,Umbrella,M-24,India,73,INR,Debit Card,2026-04-22,false,,,444197,India,India,D-827,C-641,user25@mail.com,3
+TXN-00970,Globex,M-20,India,91,INR,Debit Card,2026-04-10,false,,,416798,India,India,D-383,C-389,user783@mail.com,6
+TXN-00971,Initech,M-21,India,80,INR,Debit Card,2026-04-23,false,,,465764,India,India,D-209,C-725,user550@mail.com,2
+TXN-00972,Acme,M-22,India,60,INR,Debit Card,2026-04-27,false,,,469170,India,India,D-204,C-282,user78@mail.com,3
+TXN-00973,Hooli,M-23,India,57,INR,Debit Card,2026-04-23,false,,,401639,India,India,D-721,C-298,user514@mail.com,2
+TXN-00974,Acme,M-24,India,102,INR,Debit Card,2026-04-06,false,,,459079,India,India,D-78,C-423,user244@mail.com,2
+TXN-00975,Umbrella,M-20,India,108,INR,Debit Card,2026-04-04,false,,,409967,India,India,D-624,C-51,user578@mail.com,5
+TXN-00976,Umbrella,M-21,India,76,INR,Debit Card,2026-04-13,false,,,420712,India,India,D-717,C-806,user893@mail.com,6
+TXN-00977,Umbrella,M-22,India,66,INR,Debit Card,2026-04-09,false,,,403786,India,US,D-833,C-546,user771@mail.com,5
+TXN-00978,Initech,M-23,India,97,INR,Debit Card,2026-04-24,false,,,462103,India,India,D-95,C-368,user486@mail.com,2
+TXN-00979,Hooli,M-24,India,82,INR,Debit Card,2026-04-07,false,,,489233,India,India,D-99,C-9,user440@mail.com,1
+TXN-00980,Acme,M-20,India,101,INR,Debit Card,2026-04-14,false,,,419194,India,US,D-763,C-278,user404@mail.com,4
+TXN-00981,Globex,M-21,India,80,INR,Debit Card,2026-04-18,false,,,470402,India,India,D-843,C-663,user347@mail.com,6
+TXN-00982,Umbrella,M-22,India,59,INR,Debit Card,2026-04-08,true,unauthorized,refund_policy_abuse,403900,India,India,D-57,C-895,user266@mail.com,5
+TXN-00983,Initech,M-23,India,82,INR,Debit Card,2026-04-19,false,,,475596,India,India,D-436,C-248,user457@mail.com,1
+TXN-00984,Acme,M-24,India,65,INR,Debit Card,2026-04-01,false,,,417611,India,India,D-822,C-734,user276@mail.com,1
+TXN-00985,Globex,M-20,India,85,INR,Debit Card,2026-04-21,false,,,424755,India,India,D-397,C-872,user6@mail.com,2
+TXN-00986,Hooli,M-21,India,95,INR,Debit Card,2026-04-20,false,,,469205,India,India,D-565,C-836,user769@mail.com,5
+TXN-00987,Globex,M-22,India,83,INR,Debit Card,2026-04-15,false,,,431565,India,India,D-293,C-895,user72@mail.com,4
+TXN-00988,Initech,M-23,India,78,INR,Debit Card,2026-04-05,false,,,405324,India,India,D-469,C-476,user441@mail.com,1
+TXN-00989,Umbrella,M-24,India,101,INR,Debit Card,2026-04-06,false,,,407693,India,US,D-36,C-883,user136@mail.com,2
+TXN-00990,Initech,M-20,India,98,INR,Debit Card,2026-04-23,true,unauthorized,refund_policy_abuse,425628,India,India,D-771,C-23,user484@mail.com,3
+TXN-00991,Initech,M-21,India,93,INR,Debit Card,2026-04-28,false,,,408916,India,India,D-367,C-62,user621@mail.com,6
+TXN-00992,Acme,M-22,India,105,INR,Debit Card,2026-04-06,false,,,488256,India,India,D-654,C-802,user81@mail.com,5
+TXN-00993,Globex,M-23,India,80,INR,Debit Card,2026-04-03,false,,,467837,India,India,D-737,C-169,user56@mail.com,6
+TXN-00994,Initech,M-24,India,77,INR,Debit Card,2026-04-07,false,,,430432,India,India,D-693,C-559,user675@mail.com,6
+TXN-00995,Hooli,M-20,India,93,INR,Debit Card,2026-04-28,false,,,417437,India,India,D-173,C-499,user393@mail.com,3
+TXN-00996,Globex,M-21,India,93,INR,Debit Card,2026-04-04,false,,,494065,India,India,D-98,C-34,user11@mail.com,3
+TXN-00997,Umbrella,M-22,India,103,INR,Debit Card,2026-04-05,false,,,443148,India,India,D-635,C-222,user181@mail.com,5
+TXN-00998,Acme,M-23,India,78,INR,Debit Card,2026-04-10,false,,,461520,India,India,D-220,C-192,user341@mail.com,4
+TXN-00999,Acme,M-24,India,92,INR,Debit Card,2026-04-14,false,,,463299,India,India,D-752,C-590,user408@mail.com,6
+TXN-01000,Hooli,M-20,India,55,INR,Debit Card,2026-04-10,false,,,415381,India,India,D-698,C-136,user877@mail.com,6
+TXN-01001,Acme,M-21,India,109,INR,Debit Card,2026-04-27,false,,,486746,India,India,D-640,C-399,user489@mail.com,5
+TXN-01002,Hooli,M-22,India,86,INR,Debit Card,2026-04-28,false,,,475561,India,India,D-233,C-427,user309@mail.com,4
+TXN-01003,Umbrella,M-23,India,70,INR,Debit Card,2026-04-21,false,,,475800,India,India,D-891,C-539,user317@mail.com,1
+TXN-01004,Hooli,M-24,India,87,INR,Debit Card,2026-04-10,false,,,419594,India,India,D-254,C-893,user186@mail.com,5
+TXN-01005,Initech,M-20,India,96,INR,Debit Card,2026-04-27,false,,,411092,India,India,D-648,C-71,user71@mail.com,5
+TXN-01006,Globex,M-21,India,77,INR,Debit Card,2026-04-07,false,,,486464,India,India,D-30,C-305,user752@mail.com,4
+TXN-01007,Umbrella,M-22,India,83,INR,Debit Card,2026-04-24,false,,,439232,India,India,D-206,C-861,user67@mail.com,3
+TXN-01008,Globex,M-23,India,86,INR,Debit Card,2026-04-17,true,duplicate,refund_policy_abuse,406826,India,India,D-298,C-477,user641@mail.com,1
+TXN-01009,Hooli,M-24,India,81,INR,Debit Card,2026-04-10,false,,,496112,India,India,D-403,C-876,user807@mail.com,6
+TXN-01010,Umbrella,M-20,India,86,INR,Debit Card,2026-04-02,false,,,479162,India,India,D-305,C-208,user90@mail.com,6
+TXN-01011,Initech,M-21,India,103,INR,Debit Card,2026-04-02,false,,,469002,India,India,D-867,C-668,user453@mail.com,3
+TXN-01012,Hooli,M-22,India,89,INR,Debit Card,2026-04-02,false,,,455827,India,India,D-410,C-768,user469@mail.com,1
+TXN-01013,Umbrella,M-23,India,66,INR,Debit Card,2026-04-25,false,,,496553,India,India,D-461,C-225,user732@mail.com,3
+TXN-01014,Globex,M-24,India,67,INR,Debit Card,2026-04-12,false,,,404010,India,India,D-402,C-49,user639@mail.com,4
+TXN-01015,Umbrella,M-20,India,80,INR,Debit Card,2026-04-25,false,,,442445,India,India,D-565,C-584,user444@mail.com,5
+TXN-01016,Hooli,M-21,India,99,INR,Debit Card,2026-04-11,false,,,480178,India,India,D-121,C-370,user333@mail.com,1
+TXN-01017,Umbrella,M-22,India,80,INR,Debit Card,2026-04-12,false,,,440323,India,India,D-216,C-846,user393@mail.com,2
+TXN-01018,Hooli,M-23,India,91,INR,Debit Card,2026-04-23,false,,,402555,India,India,D-791,C-483,user405@mail.com,2
+TXN-01019,Acme,M-24,India,96,INR,Debit Card,2026-04-17,false,,,435010,India,India,D-62,C-740,user334@mail.com,3
+TXN-01020,Umbrella,M-20,India,59,INR,Debit Card,2026-04-13,false,,,405388,India,India,D-729,C-15,user629@mail.com,3
+TXN-01021,Initech,M-26,Singapore,523,SGD,Wire,2026-04-07,false,,,494276,Singapore,Singapore,D-471,C-29,user452@mail.com,3
+TXN-01022,Globex,M-27,Singapore,533,SGD,Wire,2026-04-24,false,,,408564,Singapore,Singapore,D-179,C-895,user292@mail.com,6
+TXN-01023,Acme,M-28,Singapore,648,SGD,Wire,2026-04-04,false,,,495249,Singapore,Singapore,D-401,C-178,user191@mail.com,1
+TXN-01024,Acme,M-29,Singapore,690,SGD,Wire,2026-04-13,false,,,477771,Singapore,US,D-753,C-637,user101@mail.com,4
+TXN-01025,Initech,M-25,Singapore,602,SGD,Wire,2026-04-13,false,,,415753,Singapore,Singapore,D-581,C-380,user165@mail.com,5
+TXN-01026,Hooli,M-26,Singapore,574,SGD,Wire,2026-04-07,false,,,414322,Singapore,Singapore,D-159,C-197,user61@mail.com,4
+TXN-01027,Initech,M-27,Singapore,586,SGD,Wire,2026-04-11,false,,,450656,Singapore,Singapore,D-394,C-1,user40@mail.com,5
+TXN-01028,Acme,M-28,Singapore,549,SGD,Wire,2026-04-08,false,,,428496,Singapore,US,D-374,C-712,user442@mail.com,1
+TXN-01029,Hooli,M-29,Singapore,486,SGD,Wire,2026-04-19,false,,,407386,Singapore,Singapore,D-600,C-36,user209@mail.com,2
+TXN-01030,Hooli,M-25,Singapore,739,SGD,Wire,2026-04-17,false,,,440064,Singapore,Singapore,D-84,C-654,user601@mail.com,5
+TXN-01031,Initech,M-26,Singapore,693,SGD,Wire,2026-04-01,false,,,486397,Singapore,Singapore,D-542,C-452,user474@mail.com,5
+TXN-01032,Hooli,M-27,Singapore,727,SGD,Wire,2026-04-14,false,,,476807,Singapore,Singapore,D-505,C-418,user665@mail.com,1
+TXN-01033,Umbrella,M-28,Singapore,466,SGD,Wire,2026-04-10,false,,,466112,Singapore,Singapore,D-518,C-813,user649@mail.com,1
+TXN-01034,Hooli,M-29,Singapore,772,SGD,Wire,2026-04-04,false,,,423178,Singapore,Singapore,D-532,C-206,user184@mail.com,2
+TXN-01035,Globex,M-25,Singapore,682,SGD,Wire,2026-04-18,false,,,456064,Singapore,Singapore,D-777,C-712,user815@mail.com,6
+TXN-01036,Initech,M-26,Singapore,534,SGD,Wire,2026-04-24,false,,,468714,Singapore,Singapore,D-699,C-536,user132@mail.com,6
+TXN-01037,Hooli,M-27,Singapore,741,SGD,Wire,2026-04-27,false,,,425438,Singapore,Singapore,D-164,C-125,user552@mail.com,5
+TXN-01038,Acme,M-28,Singapore,443,SGD,Wire,2026-04-07,false,,,497987,Singapore,US,D-475,C-279,user600@mail.com,2
+TXN-01039,Umbrella,M-29,Singapore,526,SGD,Wire,2026-04-20,false,,,471306,Singapore,Singapore,D-311,C-478,user557@mail.com,6
+TXN-01040,Initech,M-25,Singapore,424,SGD,Wire,2026-04-24,false,,,486966,Singapore,Singapore,D-301,C-337,user143@mail.com,6
+TXN-01041,Umbrella,M-26,Singapore,457,SGD,Wire,2026-04-19,false,,,439630,Singapore,Singapore,D-176,C-311,user560@mail.com,1
+TXN-01042,Umbrella,M-27,Singapore,435,SGD,Wire,2026-04-06,false,,,499474,Singapore,Singapore,D-114,C-542,user385@mail.com,6
+TXN-01043,Globex,M-28,Singapore,509,SGD,Wire,2026-04-04,false,,,406280,Singapore,Singapore,D-512,C-697,user494@mail.com,3
+TXN-01044,Hooli,M-29,Singapore,565,SGD,Wire,2026-04-01,false,,,475364,Singapore,Singapore,D-795,C-721,user893@mail.com,3
+TXN-01045,Umbrella,M-25,Singapore,596,SGD,Wire,2026-04-21,false,,,484840,Singapore,Singapore,D-312,C-139,user856@mail.com,2
+TXN-01046,Globex,M-26,Singapore,586,SGD,Wire,2026-04-15,false,,,494255,Singapore,Singapore,D-588,C-664,user774@mail.com,2
+TXN-01047,Acme,M-27,Singapore,415,SGD,Wire,2026-04-28,false,,,455600,Singapore,Singapore,D-537,C-472,user3@mail.com,2
+TXN-01048,Globex,M-28,Singapore,446,SGD,Wire,2026-04-28,false,,,430941,Singapore,Singapore,D-587,C-147,user746@mail.com,6
+TXN-01049,Initech,M-29,Singapore,616,SGD,Wire,2026-04-05,false,,,428905,Singapore,Singapore,D-515,C-434,user811@mail.com,5
+TXN-01050,Initech,M-25,Singapore,569,SGD,Wire,2026-04-26,false,,,483289,Singapore,Singapore,D-862,C-90,user446@mail.com,3
+TXN-01051,Hooli,M-26,Singapore,419,SGD,Wire,2026-04-19,false,,,473308,Singapore,Singapore,D-331,C-209,user155@mail.com,1
+TXN-01052,Globex,M-27,Singapore,776,SGD,Wire,2026-04-24,false,,,468781,Singapore,Singapore,D-571,C-221,user14@mail.com,5
+TXN-01053,Acme,M-28,Singapore,597,SGD,Wire,2026-04-02,false,,,409473,Singapore,Singapore,D-144,C-80,user578@mail.com,2
+TXN-01054,Initech,M-29,Singapore,795,SGD,Wire,2026-04-25,false,,,411012,Singapore,Singapore,D-19,C-143,user424@mail.com,1
+TXN-01055,Hooli,M-25,Singapore,572,SGD,Wire,2026-04-11,false,,,440206,Singapore,Singapore,D-67,C-329,user371@mail.com,1
+TXN-01056,Initech,M-26,Singapore,735,SGD,Wire,2026-04-15,false,,,424913,Singapore,Singapore,D-893,C-382,user597@mail.com,5
+TXN-01057,Initech,M-27,Singapore,416,SGD,Wire,2026-04-05,false,,,415651,Singapore,Singapore,D-558,C-746,user37@mail.com,4
+TXN-01058,Globex,M-28,Singapore,687,SGD,Wire,2026-04-09,false,,,496478,Singapore,Singapore,D-312,C-592,user643@mail.com,2
+TXN-01059,Acme,M-29,Singapore,605,SGD,Wire,2026-04-14,false,,,467784,Singapore,Singapore,D-609,C-351,user276@mail.com,1
+TXN-01060,Globex,M-25,Singapore,596,SGD,Wire,2026-04-01,false,,,486800,Singapore,Singapore,D-830,C-692,user378@mail.com,1
+TXN-01061,Hooli,M-31,United Arab Emirates,421,AED,Credit Card,2026-04-14,false,,,429843,United Arab Emirates,United Arab Emirates,D-895,C-526,user666@mail.com,1
+TXN-01062,Initech,M-32,United Arab Emirates,556,AED,Credit Card,2026-04-13,false,,,420083,United Arab Emirates,United Arab Emirates,D-814,C-529,user734@mail.com,5
+TXN-01063,Acme,M-33,United Arab Emirates,340,AED,Credit Card,2026-04-01,false,,,404243,United Arab Emirates,United Arab Emirates,D-166,C-861,user8@mail.com,1
+TXN-01064,Umbrella,M-34,United Arab Emirates,366,AED,Credit Card,2026-04-21,false,,,499588,United Arab Emirates,United Arab Emirates,D-794,C-728,user284@mail.com,4
+TXN-01065,Globex,M-30,United Arab Emirates,492,AED,Credit Card,2026-04-03,false,,,437890,United Arab Emirates,US,D-520,C-274,user175@mail.com,6
+TXN-01066,Hooli,M-31,United Arab Emirates,363,AED,Credit Card,2026-04-25,false,,,481682,United Arab Emirates,United Arab Emirates,D-323,C-695,user175@mail.com,6
+TXN-01067,Acme,M-32,United Arab Emirates,465,AED,Credit Card,2026-04-02,false,,,480313,United Arab Emirates,United Arab Emirates,D-545,C-798,user435@mail.com,6
+TXN-01068,Hooli,M-33,United Arab Emirates,333,AED,Credit Card,2026-04-02,false,,,423365,United Arab Emirates,United Arab Emirates,D-573,C-286,user9@mail.com,1
+TXN-01069,Globex,M-34,United Arab Emirates,460,AED,Credit Card,2026-04-22,false,,,447271,United Arab Emirates,United Arab Emirates,D-640,C-344,user594@mail.com,3
+TXN-01070,Hooli,M-30,United Arab Emirates,364,AED,Credit Card,2026-04-16,true,unauthorized,phishing,467739,United Arab Emirates,United Arab Emirates,D-655,C-475,user852@mail.com,3
+TXN-01071,Umbrella,M-31,United Arab Emirates,469,AED,Credit Card,2026-04-09,false,,,459302,United Arab Emirates,United Arab Emirates,D-481,C-761,user276@mail.com,3
+TXN-01072,Initech,M-32,United Arab Emirates,431,AED,Credit Card,2026-04-11,false,,,434536,United Arab Emirates,United Arab Emirates,D-571,C-429,user490@mail.com,4
+TXN-01073,Globex,M-33,United Arab Emirates,484,AED,Credit Card,2026-04-16,false,,,445830,United Arab Emirates,United Arab Emirates,D-638,C-77,user888@mail.com,6
+TXN-01074,Initech,M-34,United Arab Emirates,505,AED,Credit Card,2026-04-24,false,,,402862,United Arab Emirates,United Arab Emirates,D-299,C-897,user419@mail.com,6
+TXN-01075,Initech,M-30,United Arab Emirates,396,AED,Credit Card,2026-04-19,false,,,454924,United Arab Emirates,US,D-353,C-558,user551@mail.com,5
+TXN-01076,Globex,M-31,United Arab Emirates,467,AED,Credit Card,2026-04-03,false,,,490990,United Arab Emirates,United Arab Emirates,D-0,C-84,user95@mail.com,1
+TXN-01077,Globex,M-32,United Arab Emirates,511,AED,Credit Card,2026-04-28,false,,,451928,United Arab Emirates,United Arab Emirates,D-55,C-9,user443@mail.com,2
+TXN-01078,Umbrella,M-33,United Arab Emirates,592,AED,Credit Card,2026-04-10,false,,,456619,United Arab Emirates,United Arab Emirates,D-591,C-351,user514@mail.com,5
+TXN-01079,Acme,M-34,United Arab Emirates,466,AED,Credit Card,2026-04-26,false,,,481687,United Arab Emirates,United Arab Emirates,D-538,C-856,user345@mail.com,6
+TXN-01080,Acme,M-30,United Arab Emirates,439,AED,Credit Card,2026-04-02,false,,,431505,United Arab Emirates,United Arab Emirates,D-48,C-333,user669@mail.com,3
+TXN-01081,Hooli,M-31,United Arab Emirates,535,AED,Credit Card,2026-04-14,false,,,478700,United Arab Emirates,United Arab Emirates,D-806,C-440,user636@mail.com,4
+TXN-01082,Initech,M-32,United Arab Emirates,414,AED,Credit Card,2026-04-10,false,,,463110,United Arab Emirates,United Arab Emirates,D-384,C-660,user408@mail.com,2
+TXN-01083,Initech,M-33,United Arab Emirates,427,AED,Credit Card,2026-04-08,false,,,482748,United Arab Emirates,United Arab Emirates,D-484,C-392,user555@mail.com,6
+TXN-01084,Acme,M-34,United Arab Emirates,308,AED,Credit Card,2026-04-08,false,,,444272,United Arab Emirates,United Arab Emirates,D-37,C-285,user35@mail.com,4
+TXN-01085,Initech,M-30,United Arab Emirates,361,AED,Credit Card,2026-04-21,false,,,420309,United Arab Emirates,United Arab Emirates,D-153,C-110,user145@mail.com,2
+TXN-01086,Initech,M-31,United Arab Emirates,339,AED,Credit Card,2026-04-11,false,,,415121,United Arab Emirates,United Arab Emirates,D-325,C-625,user91@mail.com,3
+TXN-01087,Umbrella,M-32,United Arab Emirates,431,AED,Credit Card,2026-04-01,false,,,479400,United Arab Emirates,United Arab Emirates,D-637,C-714,user118@mail.com,2
+TXN-01088,Umbrella,M-33,United Arab Emirates,405,AED,Credit Card,2026-04-05,false,,,473225,United Arab Emirates,United Arab Emirates,D-743,C-529,user258@mail.com,6
+TXN-01089,Globex,M-34,United Arab Emirates,522,AED,Credit Card,2026-04-24,false,,,407862,United Arab Emirates,United Arab Emirates,D-329,C-615,user482@mail.com,1
+TXN-01090,Initech,M-30,United Arab Emirates,459,AED,Credit Card,2026-04-09,false,,,490977,United Arab Emirates,United Arab Emirates,D-457,C-34,user407@mail.com,1
+TXN-01091,Acme,M-31,United Arab Emirates,538,AED,Credit Card,2026-04-14,false,,,426720,United Arab Emirates,United Arab Emirates,D-106,C-622,user197@mail.com,3
+TXN-01092,Initech,M-32,United Arab Emirates,368,AED,Credit Card,2026-04-25,false,,,493264,United Arab Emirates,US,D-611,C-646,user783@mail.com,6
+TXN-01093,Globex,M-33,United Arab Emirates,346,AED,Credit Card,2026-04-22,false,,,458610,United Arab Emirates,United Arab Emirates,D-383,C-578,user657@mail.com,1
+TXN-01094,Umbrella,M-34,United Arab Emirates,597,AED,Credit Card,2026-04-11,false,,,437598,United Arab Emirates,United Arab Emirates,D-784,C-458,user439@mail.com,6
+TXN-01095,Umbrella,M-30,United Arab Emirates,303,AED,Credit Card,2026-04-10,false,,,446729,United Arab Emirates,US,D-272,C-803,user839@mail.com,5
+TXN-01096,Acme,M-31,United Arab Emirates,506,AED,Credit Card,2026-04-26,false,,,445709,United Arab Emirates,United Arab Emirates,D-531,C-898,user791@mail.com,1
+TXN-01097,Initech,M-32,United Arab Emirates,370,AED,Credit Card,2026-04-20,false,,,471856,United Arab Emirates,United Arab Emirates,D-540,C-838,user793@mail.com,3
+TXN-01098,Acme,M-33,United Arab Emirates,438,AED,Credit Card,2026-04-10,false,,,414155,United Arab Emirates,United Arab Emirates,D-855,C-619,user502@mail.com,1
+TXN-01099,Umbrella,M-34,United Arab Emirates,364,AED,Credit Card,2026-04-11,false,,,494235,United Arab Emirates,United Arab Emirates,D-141,C-574,user318@mail.com,3
+TXN-01100,Acme,M-30,United Arab Emirates,339,AED,Credit Card,2026-04-24,false,,,461716,United Arab Emirates,United Arab Emirates,D-68,C-549,user632@mail.com,6
+TXN-01101,Hooli,M-31,United Arab Emirates,359,AED,Credit Card,2026-04-08,false,,,435397,United Arab Emirates,United Arab Emirates,D-705,C-62,user466@mail.com,1
+TXN-01102,Globex,M-32,United Arab Emirates,428,AED,Credit Card,2026-04-08,false,,,460336,United Arab Emirates,US,D-212,C-756,user826@mail.com,3
+TXN-01103,Hooli,M-33,United Arab Emirates,504,AED,Credit Card,2026-04-01,false,,,480750,United Arab Emirates,United Arab Emirates,D-746,C-127,user651@mail.com,5
+TXN-01104,Acme,M-34,United Arab Emirates,348,AED,Credit Card,2026-04-16,false,,,431592,United Arab Emirates,United Arab Emirates,D-207,C-447,user427@mail.com,5
+TXN-01105,Hooli,M-30,United Arab Emirates,481,AED,Credit Card,2026-04-10,false,,,450037,United Arab Emirates,United Arab Emirates,D-896,C-115,user186@mail.com,4
+TXN-01106,Initech,M-31,United Arab Emirates,320,AED,Credit Card,2026-04-28,false,,,428830,United Arab Emirates,United Arab Emirates,D-660,C-16,user47@mail.com,2
+TXN-01107,Globex,M-32,United Arab Emirates,553,AED,Credit Card,2026-04-19,false,,,484637,United Arab Emirates,United Arab Emirates,D-732,C-20,user536@mail.com,4
+TXN-01108,Globex,M-33,United Arab Emirates,554,AED,Credit Card,2026-04-06,false,,,478771,United Arab Emirates,United Arab Emirates,D-252,C-488,user756@mail.com,4
+TXN-01109,Acme,M-34,United Arab Emirates,337,AED,Credit Card,2026-04-10,false,,,429537,United Arab Emirates,United Arab Emirates,D-395,C-698,user256@mail.com,6
+TXN-01110,Globex,M-30,United Arab Emirates,459,AED,Credit Card,2026-04-12,false,,,484549,United Arab Emirates,United Arab Emirates,D-379,C-637,user356@mail.com,2
+TXN-01111,Initech,M-31,United Arab Emirates,369,AED,Credit Card,2026-04-18,false,,,482969,United Arab Emirates,United Arab Emirates,D-764,C-457,user755@mail.com,1
+TXN-01112,Hooli,M-32,United Arab Emirates,590,AED,Credit Card,2026-04-11,false,,,474976,United Arab Emirates,United Arab Emirates,D-220,C-76,user57@mail.com,3
+TXN-01113,Initech,M-33,United Arab Emirates,301,AED,Credit Card,2026-04-15,false,,,429032,United Arab Emirates,United Arab Emirates,D-648,C-752,user124@mail.com,1
+TXN-01114,Umbrella,M-34,United Arab Emirates,310,AED,Credit Card,2026-04-01,false,,,440572,United Arab Emirates,United Arab Emirates,D-4,C-463,user363@mail.com,2
+TXN-01115,Initech,M-30,United Arab Emirates,313,AED,Credit Card,2026-04-08,false,,,446294,United Arab Emirates,US,D-372,C-606,user653@mail.com,3
+TXN-01116,Globex,M-31,United Arab Emirates,344,AED,Credit Card,2026-04-25,false,,,442627,United Arab Emirates,United Arab Emirates,D-705,C-324,user781@mail.com,2
+TXN-01117,Umbrella,M-32,United Arab Emirates,594,AED,Credit Card,2026-04-06,false,,,437509,United Arab Emirates,United Arab Emirates,D-377,C-655,user548@mail.com,6
+TXN-01118,Globex,M-33,United Arab Emirates,441,AED,Credit Card,2026-04-08,false,,,488229,United Arab Emirates,United Arab Emirates,D-572,C-420,user417@mail.com,3
+TXN-01119,Globex,M-34,United Arab Emirates,492,AED,Credit Card,2026-04-27,false,,,436879,United Arab Emirates,United Arab Emirates,D-562,C-633,user381@mail.com,4
+TXN-01120,Acme,M-30,United Arab Emirates,319,AED,Credit Card,2026-04-12,false,,,420568,United Arab Emirates,United Arab Emirates,D-759,C-742,user614@mail.com,6
+TXN-01121,Globex,M-31,United Arab Emirates,373,AED,Credit Card,2026-04-27,false,,,470960,United Arab Emirates,United Arab Emirates,D-769,C-656,user80@mail.com,4
+TXN-01122,Globex,M-32,United Arab Emirates,355,AED,Credit Card,2026-04-21,false,,,464586,United Arab Emirates,United Arab Emirates,D-210,C-31,user272@mail.com,6
+TXN-01123,Initech,M-33,United Arab Emirates,303,AED,Credit Card,2026-04-04,false,,,471782,United Arab Emirates,US,D-656,C-475,user166@mail.com,3
+TXN-01124,Umbrella,M-34,United Arab Emirates,461,AED,Credit Card,2026-04-08,false,,,448545,United Arab Emirates,United Arab Emirates,D-791,C-485,user307@mail.com,3
+TXN-01125,Acme,M-30,United Arab Emirates,489,AED,Credit Card,2026-04-11,false,,,452316,United Arab Emirates,United Arab Emirates,D-51,C-778,user451@mail.com,5
+TXN-01126,Hooli,M-31,United Arab Emirates,534,AED,Credit Card,2026-04-19,false,,,471033,United Arab Emirates,US,D-402,C-278,user336@mail.com,6
+TXN-01127,Globex,M-32,United Arab Emirates,371,AED,Credit Card,2026-04-04,false,,,420191,United Arab Emirates,US,D-698,C-310,user139@mail.com,4
+TXN-01128,Umbrella,M-33,United Arab Emirates,528,AED,Credit Card,2026-04-24,false,,,451528,United Arab Emirates,United Arab Emirates,D-229,C-649,user485@mail.com,2
+TXN-01129,Globex,M-34,United Arab Emirates,326,AED,Credit Card,2026-04-01,false,,,437978,United Arab Emirates,United Arab Emirates,D-214,C-867,user407@mail.com,2
+TXN-01130,Globex,M-30,United Arab Emirates,306,AED,Credit Card,2026-04-12,false,,,413892,United Arab Emirates,United Arab Emirates,D-892,C-624,user160@mail.com,1
+TXN-01131,Umbrella,M-31,United Arab Emirates,565,AED,Credit Card,2026-04-06,false,,,448084,United Arab Emirates,United Arab Emirates,D-468,C-309,user14@mail.com,3
+TXN-01132,Hooli,M-32,United Arab Emirates,303,AED,Credit Card,2026-04-26,false,,,476426,United Arab Emirates,United Arab Emirates,D-750,C-193,user711@mail.com,1
+TXN-01133,Globex,M-33,United Arab Emirates,483,AED,Credit Card,2026-04-21,false,,,469276,United Arab Emirates,United Arab Emirates,D-138,C-103,user66@mail.com,6
+TXN-01134,Acme,M-34,United Arab Emirates,518,AED,Credit Card,2026-04-20,false,,,406065,United Arab Emirates,United Arab Emirates,D-812,C-842,user635@mail.com,4
+TXN-01135,Umbrella,M-30,United Arab Emirates,322,AED,Credit Card,2026-04-15,false,,,417671,United Arab Emirates,United Arab Emirates,D-29,C-792,user219@mail.com,1
+TXN-01136,Globex,M-31,United Arab Emirates,474,AED,Credit Card,2026-04-08,false,,,431481,United Arab Emirates,United Arab Emirates,D-491,C-609,user223@mail.com,1
+TXN-01137,Initech,M-32,United Arab Emirates,389,AED,Credit Card,2026-04-04,false,,,452819,United Arab Emirates,United Arab Emirates,D-536,C-110,user768@mail.com,4
+TXN-01138,Globex,M-33,United Arab Emirates,315,AED,Credit Card,2026-04-26,false,,,407243,United Arab Emirates,United Arab Emirates,D-295,C-381,user509@mail.com,3
+TXN-01139,Globex,M-34,United Arab Emirates,556,AED,Credit Card,2026-04-06,false,,,474353,United Arab Emirates,United Arab Emirates,D-606,C-719,user480@mail.com,4
+TXN-01140,Globex,M-30,United Arab Emirates,368,AED,Credit Card,2026-04-07,false,,,465865,United Arab Emirates,United Arab Emirates,D-285,C-734,user830@mail.com,6

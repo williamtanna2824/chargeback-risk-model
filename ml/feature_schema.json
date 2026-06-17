@@ -1,0 +1,227 @@
+{
+  "version": "1.0",
+  "source": "Coinflow ML export (lib/ml-dataset-export.js, ml_dataset_data_dictionary.json)",
+  "column_order": [
+    "transaction_id",
+    "amount",
+    "country",
+    "country_risk_score",
+    "payment_method",
+    "payment_method_risk_score",
+    "merchant_id_or_name",
+    "merchant_chargeback_rate_30d",
+    "merchant_transaction_count_24h",
+    "merchant_transaction_count_7d",
+    "is_duplicate",
+    "is_round_number",
+    "amount_z_score",
+    "is_amount_outlier",
+    "has_future_timestamp",
+    "is_missing_country",
+    "bin_country_mismatch",
+    "ip_country_mismatch",
+    "shared_device_count",
+    "prior_chargebacks_same_device",
+    "rule_based_risk_score",
+    "rule_based_risk_level",
+    "chargeback_label"
+  ],
+  "features": [
+    {
+      "name": "transaction_id",
+      "role": "id",
+      "type": "string",
+      "null_policy": "required",
+      "description": "Unique transaction identifier; excluded from model training."
+    },
+    {
+      "name": "amount",
+      "role": "feature",
+      "type": "float",
+      "null_policy": "required",
+      "description": "Transaction amount in source currency units."
+    },
+    {
+      "name": "country",
+      "role": "feature",
+      "type": "string",
+      "null_policy": "empty_string_if_unknown",
+      "encoding": "one_hot",
+      "description": "Normalized billing or transaction country name."
+    },
+    {
+      "name": "country_risk_score",
+      "role": "feature",
+      "type": "integer",
+      "null_policy": "0_if_unknown_country",
+      "description": "Registry-based country risk points from rule scoring."
+    },
+    {
+      "name": "payment_method",
+      "role": "feature",
+      "type": "string",
+      "null_policy": "required",
+      "encoding": "one_hot",
+      "description": "Payment method label (Visa, ACH, wire, etc.)."
+    },
+    {
+      "name": "payment_method_risk_score",
+      "role": "feature",
+      "type": "integer",
+      "null_policy": "computed_default",
+      "description": "Scaled payment-method risk points."
+    },
+    {
+      "name": "merchant_id_or_name",
+      "role": "feature",
+      "type": "string",
+      "null_policy": "required",
+      "encoding": "one_hot",
+      "description": "Merchant ID when present, else merchant display name."
+    },
+    {
+      "name": "merchant_chargeback_rate_30d",
+      "role": "feature",
+      "type": "float",
+      "null_policy": "empty_if_unavailable",
+      "description": "Merchant chargeback rate (percent) over trailing 30 days."
+    },
+    {
+      "name": "merchant_transaction_count_24h",
+      "role": "feature",
+      "type": "integer",
+      "null_policy": "0_when_unknown",
+      "description": "Merchant transaction count in 24h window."
+    },
+    {
+      "name": "merchant_transaction_count_7d",
+      "role": "feature",
+      "type": "integer",
+      "null_policy": "0_when_unknown",
+      "description": "Merchant transaction count in 7-day window."
+    },
+    {
+      "name": "is_duplicate",
+      "role": "feature",
+      "type": "binary",
+      "null_policy": "0_or_1",
+      "description": "1 if POTENTIAL_DUPLICATE integrity flag fired."
+    },
+    {
+      "name": "is_round_number",
+      "role": "feature",
+      "type": "binary",
+      "null_policy": "0_or_1",
+      "description": "1 if ROUND_NUMBER_BIAS integrity flag fired."
+    },
+    {
+      "name": "amount_z_score",
+      "role": "feature",
+      "type": "float",
+      "null_policy": "empty_if_unavailable",
+      "description": "Merchant-level amount z-score when available."
+    },
+    {
+      "name": "is_amount_outlier",
+      "role": "feature",
+      "type": "binary",
+      "null_policy": "0_or_1",
+      "description": "1 if AMOUNT_OUTLIER integrity flag fired."
+    },
+    {
+      "name": "has_future_timestamp",
+      "role": "feature",
+      "type": "binary",
+      "null_policy": "0_or_1",
+      "description": "1 if transaction date is in the future."
+    },
+    {
+      "name": "is_missing_country",
+      "role": "feature",
+      "type": "binary",
+      "null_policy": "0_or_1",
+      "description": "1 if billing country was missing or unknown."
+    },
+    {
+      "name": "bin_country_mismatch",
+      "role": "feature",
+      "type": "binary",
+      "null_policy": "0_or_1",
+      "description": "1 if card issuer country differs from billing country."
+    },
+    {
+      "name": "ip_country_mismatch",
+      "role": "feature",
+      "type": "binary",
+      "null_policy": "0_or_1",
+      "description": "1 if IP geolocation country differs from billing country."
+    },
+    {
+      "name": "shared_device_count",
+      "role": "feature",
+      "type": "integer",
+      "null_policy": "0_when_unknown",
+      "description": "Transactions sharing device/IP/customer/email cluster."
+    },
+    {
+      "name": "prior_chargebacks_same_device",
+      "role": "feature",
+      "type": "integer",
+      "null_policy": "0_when_unknown",
+      "description": "Other chargebacks in same identity cluster."
+    },
+    {
+      "name": "rule_based_risk_score",
+      "role": "feature",
+      "type": "integer",
+      "null_policy": "empty_if_unscored",
+      "description": "Heuristic risk score from Coinflow rule engine."
+    },
+    {
+      "name": "rule_based_risk_level",
+      "role": "feature",
+      "type": "string",
+      "null_policy": "empty_if_unscored",
+      "encoding": "one_hot",
+      "description": "Risk band: LOW, MEDIUM, HIGH, CRITICAL."
+    },
+    {
+      "name": "chargeback_label",
+      "role": "label",
+      "type": "binary",
+      "null_policy": "empty_if_unknown",
+      "description": "Supervised target: 1 = chargeback, 0 = clean. Rows with empty label are dropped for training."
+    }
+  ],
+  "training_notes": {
+    "id_excluded_from_X": ["transaction_id"],
+    "missing_categorical_fill": "UNKNOWN",
+    "categorical_encoded": [
+      "country",
+      "payment_method",
+      "merchant_id_or_name",
+      "rule_based_risk_level"
+    ],
+    "logistic_regression_scaled": true,
+    "tree_models_unscaled": ["random_forest", "xgboost"],
+    "numeric_features": [
+      "amount",
+      "country_risk_score",
+      "payment_method_risk_score",
+      "merchant_chargeback_rate_30d",
+      "merchant_transaction_count_24h",
+      "merchant_transaction_count_7d",
+      "is_duplicate",
+      "is_round_number",
+      "amount_z_score",
+      "is_amount_outlier",
+      "has_future_timestamp",
+      "is_missing_country",
+      "bin_country_mismatch",
+      "ip_country_mismatch",
+      "shared_device_count",
+      "prior_chargebacks_same_device",
+      "rule_based_risk_score"
+    ]
+  }
+}

@@ -1,0 +1,3877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Coinflow — Risk Monitor</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #f6f4ef;
+  --white: #ffffff;
+  --border: #e6dfd3;
+  --text: #191713;
+  --muted: #817a70;
+  --soft: #fbfaf7;
+  --ink-soft: #302b25;
+  --high: #bd3426;
+  --high-bg: #fff0ed;
+  --critical: #8b1a12;
+  --critical-bg: #fde8e6;
+  --med: #b76710;
+  --med-bg: #fff6e8;
+  --low: #1f7a4b;
+  --low-bg: #eef9f2;
+  --accent: #191713;
+  --accent-soft: #efe6d8;
+  --shadow: 0 22px 70px rgba(57, 47, 35, 0.10);
+  --mono: 'IBM Plex Mono', monospace;
+  --sans: 'IBM Plex Sans', sans-serif;
+}
+
+body {
+  background:
+    radial-gradient(circle at top left, rgba(225, 205, 170, 0.35), transparent 34rem),
+    linear-gradient(180deg, #fbfaf7 0%, var(--bg) 42%, #f2eee7 100%);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ── Layout ── */
+.page { max-width: 1180px; margin: 0 auto; padding: 28px 24px 80px; }
+
+/* ── Header ── */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 28px;
+  padding: 14px 0 24px;
+}
+
+.logo {
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.3px;
+}
+
+.logo span { color: var(--muted); font-weight: 300; }
+
+.tagline {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 3px;
+}
+
+.header-meta {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.5px;
+}
+
+/* ── Hero ── */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(360px, 0.95fr);
+  gap: 24px;
+  align-items: stretch;
+  margin-bottom: 28px;
+}
+
+.hero-copy {
+  background: rgba(255, 255, 255, 0.58);
+  border: 1px solid rgba(230, 223, 211, 0.8);
+  border-radius: 24px;
+  padding: 36px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-copy::after {
+  content: "";
+  position: absolute;
+  inset: auto -110px -150px auto;
+  width: 280px;
+  height: 280px;
+  background: radial-gradient(circle, rgba(189, 52, 38, 0.12), transparent 68%);
+  pointer-events: none;
+}
+
+.eyebrow {
+  color: var(--high);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+h1 {
+  font-size: clamp(34px, 5vw, 58px);
+  line-height: 0.95;
+  letter-spacing: -2.6px;
+  max-width: 720px;
+  margin-bottom: 18px;
+}
+
+.hero-copy p {
+  color: var(--muted);
+  font-size: 16px;
+  max-width: 620px;
+  line-height: 1.7;
+}
+
+.hero-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.hero-pill,
+.api-pill,
+.file-chip {
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  display: inline-flex;
+  font-family: var(--mono);
+  font-size: 11px;
+  gap: 8px;
+  padding: 8px 12px;
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--ink-soft);
+}
+
+.api-pill {
+  background: var(--white);
+  box-shadow: 0 10px 30px rgba(57, 47, 35, 0.08);
+  white-space: nowrap;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--muted);
+  box-shadow: 0 0 0 4px rgba(129, 122, 112, 0.12);
+}
+
+.api-pill.online .dot {
+  background: var(--low);
+  box-shadow: 0 0 0 4px rgba(31, 122, 75, 0.12);
+}
+
+.api-pill.offline .dot {
+  background: var(--med);
+  box-shadow: 0 0 0 4px rgba(183, 103, 16, 0.14);
+}
+
+.hero-panel {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.panel-top {
+  padding: 24px 24px 0;
+}
+
+.panel-title {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.4px;
+}
+
+.panel-subtitle {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+/* ── Upload Section ── */
+.upload-section { padding: 24px; }
+
+.section-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.upload-area {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(251, 250, 247, 0.94)),
+    repeating-linear-gradient(135deg, rgba(25, 23, 19, 0.04) 0 1px, transparent 1px 10px);
+  border: 1.5px dashed #d4c8b7;
+  border-radius: 18px;
+  padding: 34px 26px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.15s, transform 0.15s, background 0.15s;
+  position: relative;
+}
+
+.upload-area:hover { border-color: var(--text); transform: translateY(-1px); }
+.upload-area.dragover { border-color: var(--high); background: var(--high-bg); }
+
+.upload-area input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+  width: 100%;
+  height: 100%;
+}
+
+.upload-icon {
+  align-items: center;
+  background: var(--accent);
+  border-radius: 16px;
+  color: var(--white);
+  display: inline-flex;
+  font-family: var(--mono);
+  font-size: 18px;
+  height: 48px;
+  justify-content: center;
+  margin-bottom: 16px;
+  width: 48px;
+}
+
+.upload-main { font-size: 17px; font-weight: 600; margin-bottom: 6px; letter-spacing: -0.2px; }
+.upload-sub { font-size: 12px; color: var(--muted); font-family: var(--mono); }
+
+.file-meta {
+  display: none;
+  margin-top: 14px;
+}
+
+.file-meta.visible {
+  display: flex;
+  justify-content: center;
+}
+
+.controls {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 11px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: all 0.15s;
+  background: var(--white);
+  color: var(--text);
+  letter-spacing: 0.3px;
+}
+
+.btn:hover { border-color: var(--text); transform: translateY(-1px); }
+
+.btn-primary {
+  background: var(--text);
+  color: var(--white);
+  border-color: var(--text);
+}
+
+.btn-primary:hover { opacity: 0.85; }
+.btn-primary:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.btn-sm { padding: 9px 14px; font-size: 11px; }
+
+/* ── Status bar ── */
+.status-bar {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 14px;
+  min-height: 16px;
+  padding: 12px 14px;
+  background: var(--soft);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.status-bar.loading { color: var(--text); }
+.status-bar.error { color: var(--high); }
+.status-bar.success { color: var(--low); }
+
+.workflow {
+  border-top: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.workflow-step {
+  padding: 18px;
+  border-right: 1px solid var(--border);
+}
+
+.workflow-step:last-child { border-right: none; }
+
+.workflow-num {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 11px;
+  margin-bottom: 8px;
+}
+
+.workflow-title {
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+
+.workflow-copy {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.results-header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 18px;
+  margin: 34px 0 16px;
+}
+
+.results-header h2 {
+  font-size: 30px;
+  letter-spacing: -1px;
+  line-height: 1.1;
+}
+
+.results-header p {
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+.summary-chip {
+  background: var(--accent);
+  border-radius: 999px;
+  color: var(--white);
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 9px 13px;
+  white-space: nowrap;
+}
+
+/* ── Stats row ── */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+  margin-bottom: 32px;
+}
+
+.stat-cell {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 14px 40px rgba(57, 47, 35, 0.06);
+  padding: 19px;
+}
+
+.stat-cell-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.stat-cell-value {
+  font-family: var(--mono);
+  font-size: 26px;
+  font-weight: 500;
+  color: var(--text);
+  line-height: 1;
+}
+
+.stat-helper {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 10px;
+  margin-top: 10px;
+}
+
+.stat-cell-value.high { color: var(--high); }
+.stat-cell-value.med  { color: var(--med); }
+.stat-cell-value.low  { color: var(--low); }
+
+/* ── Two col layout ── */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+/* ── Cards ── */
+.card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 14px 44px rgba(57, 47, 35, 0.06);
+}
+
+.card-header {
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.card-title {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.card-body { padding: 20px; }
+.card-body.no-pad { padding: 0; }
+
+.card-kicker {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 10px;
+}
+
+.card-primary {
+  background: linear-gradient(180deg, #ffffff 0%, #fffcf7 100%);
+}
+
+/* ── AI Summary ── */
+.ai-summary-text {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--text);
+}
+
+.ai-placeholder {
+  font-size: 13px;
+  color: var(--muted);
+  font-family: var(--mono);
+  text-align: center;
+  padding: 24px 0;
+}
+
+/* ── Pattern list ── */
+.pattern-list { list-style: none; }
+
+.pattern-item {
+  font-size: 13px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  gap: 10px;
+  line-height: 1.5;
+}
+
+.pattern-item:last-child { border-bottom: none; }
+
+.pattern-bullet {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+/* ── Integrity Flags ── */
+.flags-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--border);
+}
+
+.flag-cell {
+  background: var(--white);
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.flag-name {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.flag-count {
+  font-family: var(--mono);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.flag-count.flagged { color: var(--high); }
+
+/* ── Intelligence panels ── */
+.signal-list {
+  display: grid;
+  gap: 10px;
+}
+
+.signal-row {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 13px 14px;
+  background: var(--soft);
+}
+
+.signal-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.signal-meta {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+.signal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.signal-pill-card {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 13px;
+  background: var(--soft);
+}
+
+.signal-pill-card strong {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 3px;
+}
+
+.signal-pill-card span {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 10px;
+}
+
+.empty-state {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 12px;
+  padding: 18px;
+  text-align: center;
+}
+
+.preflight-panel {
+  display: none;
+  margin-top: 18px;
+  border-top: 1px solid var(--border);
+  padding-top: 18px;
+}
+
+.preflight-panel.visible { display: block; }
+
+.preflight-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.preflight-card {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--soft);
+  padding: 14px;
+}
+
+.preflight-card h4 {
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.mapping-row,
+.quality-row,
+.preview-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.mapping-row:last-child,
+.quality-row:last-child,
+.preview-row:last-child { border-bottom: none; }
+
+.quality-row.error { color: var(--high); }
+.quality-row.warning { color: var(--med); }
+
+.mode-toggle {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.mode-btn {
+  border: 1px solid var(--border);
+  background: var(--white);
+  border-radius: 999px;
+  padding: 8px 12px;
+  font-family: var(--mono);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.mode-btn.active {
+  background: var(--text);
+  color: var(--white);
+  border-color: var(--text);
+}
+
+.confidence-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 999px;
+  padding: 8px 12px;
+  font-family: var(--mono);
+  font-size: 11px;
+  border: 1px solid var(--border);
+  background: var(--white);
+}
+
+.data-quality-panel {
+  margin-top: 14px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--white);
+  padding: 16px;
+  box-shadow: 0 4px 16px rgba(57, 47, 35, 0.05);
+}
+
+.data-quality-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.data-quality-grade {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  border: 1px solid var(--border);
+}
+
+.data-quality-grade.HIGH {
+  background: rgba(46, 125, 50, 0.12);
+  color: var(--low);
+  border-color: rgba(46, 125, 50, 0.35);
+}
+
+.data-quality-grade.MEDIUM {
+  background: rgba(198, 123, 0, 0.12);
+  color: var(--med);
+  border-color: rgba(198, 123, 0, 0.35);
+}
+
+.data-quality-grade.LOW {
+  background: rgba(183, 58, 58, 0.1);
+  color: var(--high);
+  border-color: rgba(183, 58, 58, 0.35);
+}
+
+.data-quality-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.dq-metric {
+  background: var(--soft);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.dq-metric .label {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.dq-metric .value {
+  font-size: 18px;
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+.data-quality-warnings {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 12px;
+  color: var(--text);
+}
+
+.data-quality-warnings li {
+  margin-bottom: 6px;
+  color: var(--med);
+}
+
+.data-quality-warnings li:last-child { margin-bottom: 0; }
+
+.validation-metrics-panel {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 16px rgba(57,47,35,0.05);
+}
+.validation-metrics-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.validation-threshold {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+.validation-threshold input[type="range"] { width: 140px; }
+.validation-threshold input[type="number"] {
+  width: 52px;
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 4px 6px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+}
+.validation-matrix {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--mono);
+  font-size: 11px;
+  margin-bottom: 14px;
+}
+.validation-matrix th,
+.validation-matrix td {
+  border: 1px solid var(--border);
+  padding: 8px 10px;
+  text-align: center;
+}
+.validation-matrix th { background: var(--soft); color: var(--muted); font-weight: 500; }
+.validation-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+}
+.validation-metric {
+  background: var(--soft);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.validation-metric .label {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.validation-metric .value {
+  font-size: 18px;
+  font-weight: 600;
+  margin-top: 4px;
+}
+.validation-unavailable {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.validation-warnings {
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--med);
+  list-style: disc;
+  padding-left: 18px;
+}
+
+.confidence-badge.high { color: var(--low); }
+.confidence-badge.medium { color: var(--med); }
+.confidence-badge.low { color: var(--high); }
+
+.alert-banner {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  background: var(--med-bg);
+  color: var(--med);
+  font-size: 13px;
+}
+
+.alert-banner.error {
+  background: var(--high-bg);
+  color: var(--high);
+}
+
+/* ── Transaction Table ── */
+.table-wrap { overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+thead th {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 400;
+  text-align: left;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+  background: var(--soft);
+}
+
+tbody tr { border-bottom: 1px solid var(--border); transition: background 0.1s; }
+tbody tr:last-child { border-bottom: none; }
+tbody tr:hover { background: var(--soft); }
+
+td {
+  padding: 12px 16px;
+  vertical-align: top;
+  font-family: var(--mono);
+}
+
+.td-id { color: var(--muted); font-size: 11px; }
+.td-merchant { font-family: var(--sans); font-weight: 500; font-size: 13px; color: var(--text); }
+.td-country { color: var(--text); }
+.td-amount { text-align: right; font-weight: 500; }
+.td-method { color: var(--muted); }
+.td-reason { font-family: var(--sans); font-size: 12px; color: var(--muted); max-width: 200px; white-space: normal; line-height: 1.4; }
+.td-flags { max-width: 160px; }
+
+.risk-pill {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.risk-CRITICAL { background: var(--critical-bg); color: var(--critical); font-weight: 600; }
+.risk-HIGH   { background: var(--high-bg); color: var(--high); }
+.risk-MEDIUM { background: var(--med-bg);  color: var(--med);  }
+.risk-LOW    { background: var(--low-bg);  color: var(--low);  }
+
+.score-bar-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.score-bar-bg {
+  flex: 1;
+  height: 3px;
+  background: var(--border);
+  border-radius: 2px;
+  min-width: 50px;
+}
+
+.score-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.4s ease;
+}
+
+.score-num {
+  font-size: 11px;
+  color: var(--muted);
+  min-width: 24px;
+  text-align: right;
+}
+
+.txn-expand-btn {
+  font-family: var(--mono);
+  font-size: 10px;
+  padding: 2px 6px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  margin-left: 4px;
+}
+
+.txn-expand-btn:hover {
+  color: var(--text);
+  border-color: var(--text);
+}
+
+.txn-breakdown-row td {
+  background: #f8f8f5;
+  padding: 12px 16px !important;
+  border-top: none;
+}
+
+.txn-breakdown-panel {
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.txn-breakdown-cats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.txn-breakdown-cat {
+  padding: 4px 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.txn-breakdown-rules {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--muted);
+}
+
+.txn-breakdown-rules li {
+  margin-bottom: 4px;
+}
+
+.flag-tag {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 9px;
+  padding: 2px 6px;
+  background: #f0f0ec;
+  color: var(--muted);
+  border-radius: 999px;
+  margin: 1px 1px 1px 0;
+  white-space: nowrap;
+}
+
+/* ── Recommendations ── */
+.rec-list { list-style: none; }
+
+.rec-item {
+  display: flex;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.rec-item:last-child { border-bottom: none; }
+
+.rec-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* ── Country / Merchant tables ── */
+.mini-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+
+.mini-table th {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 400;
+  text-align: left;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+  background: #fafaf8;
+}
+
+.mini-table td {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--mono);
+  font-size: 12px;
+}
+
+.mini-table tr:last-child td { border-bottom: none; }
+.mini-table tr:hover td { background: var(--soft); }
+
+/* ── Loading ── */
+.loader {
+  display: inline-block;
+  width: 12px; height: 12px;
+  border: 1.5px solid var(--border);
+  border-top-color: var(--text);
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Hidden ── */
+.hidden { display: none !important; }
+
+/* ── Results section ── */
+#results { display: none; }
+
+/* ── Divider ── */
+.section-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 32px 0;
+}
+
+@media (max-width: 768px) {
+  .page { padding: 20px 14px 56px; }
+  header { align-items: flex-start; flex-direction: column; }
+  .hero { grid-template-columns: 1fr; }
+  .hero-copy { padding: 26px; }
+  h1 { letter-spacing: -1.6px; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .two-col { grid-template-columns: 1fr; }
+  .signal-grid { grid-template-columns: 1fr; }
+  .preflight-grid { grid-template-columns: 1fr; }
+  .flags-grid { grid-template-columns: 1fr; }
+  .workflow { grid-template-columns: 1fr; }
+  .workflow-step { border-right: none; border-bottom: 1px solid var(--border); }
+  .workflow-step:last-child { border-bottom: none; }
+  .results-header { align-items: flex-start; flex-direction: column; }
+}
+
+.auth-gate {
+  position: fixed; inset: 0; z-index: 1000;
+  background: rgba(246, 244, 239, 0.96);
+  display: flex; align-items: center; justify-content: center; padding: 24px;
+}
+.auth-card {
+  background: var(--white); border: 1px solid var(--border); border-radius: 20px;
+  padding: 32px; width: 100%; max-width: 400px; box-shadow: var(--shadow);
+}
+.auth-card h2 { font-size: 22px; margin-bottom: 8px; letter-spacing: -0.5px; }
+.auth-card p { color: var(--muted); font-size: 13px; margin-bottom: 20px; }
+.auth-field { margin-bottom: 14px; }
+.auth-field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; font-family: var(--mono); }
+.auth-field input {
+  width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px;
+  font-family: var(--sans); font-size: 14px;
+}
+.auth-tabs { display: flex; gap: 8px; margin-bottom: 20px; }
+.auth-tab {
+  flex: 1; padding: 8px; border: 1px solid var(--border); border-radius: 10px;
+  background: transparent; cursor: pointer; font-family: var(--mono); font-size: 11px;
+}
+.auth-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.auth-error { color: var(--high); font-size: 12px; margin-top: 10px; }
+.user-bar { display: flex; align-items: center; gap: 12px; font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.charts-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 16px 0 24px;
+}
+.chart-card {
+  background: var(--white); border: 1px solid var(--border); border-radius: 16px; padding: 16px;
+}
+.chart-card h3 { font-size: 13px; margin-bottom: 12px; color: var(--muted); font-weight: 500; }
+.chart-wrap { position: relative; height: 220px; }
+.export-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+/* ── Network Threshold Bar ── */
+.threshold-bar-wrap {
+  background: var(--white); border: 1px solid var(--border); border-radius: 18px;
+  padding: 20px 24px; margin-bottom: 20px;
+  box-shadow: 0 14px 44px rgba(57,47,35,0.06);
+}
+.threshold-bar-title {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 1px; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 14px;
+}
+.threshold-networks { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+.threshold-network { }
+.threshold-network-name { font-family: var(--mono); font-size: 11px; font-weight: 500; margin-bottom: 8px; }
+.threshold-track { position: relative; height: 6px; background: var(--border); border-radius: 3px; margin-bottom: 6px; }
+.threshold-fill { height: 100%; border-radius: 3px; transition: width 0.5s ease; }
+.threshold-fill.safe     { background: var(--low); }
+.threshold-fill.monitoring { background: var(--med); }
+.threshold-fill.excessive  { background: var(--high); }
+.threshold-marker {
+  position: absolute; top: -4px; width: 2px; height: 14px;
+  background: var(--med); opacity: 0.7;
+}
+.threshold-marker.excessive { background: var(--high); }
+.threshold-labels { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 10px; color: var(--muted); }
+.threshold-status-pill {
+  display: inline-block; font-family: var(--mono); font-size: 10px; font-weight: 500;
+  padding: 2px 8px; border-radius: 999px; margin-top: 4px;
+}
+.threshold-status-pill.SAFE       { background: var(--low-bg);  color: var(--low);  }
+.threshold-status-pill.MONITORING { background: var(--med-bg);  color: var(--med);  }
+.threshold-status-pill.EXCESSIVE  { background: var(--high-bg); color: var(--high); }
+.threshold-bps { font-family: var(--mono); font-size: 10px; color: var(--muted); margin-top: 3px; }
+
+.threshold-sim-recs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.threshold-sim-rec {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.threshold-sim-rec h4 {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 8px;
+}
+.threshold-sim-rec .rec-threshold {
+  font-family: var(--mono);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text);
+}
+.threshold-sim-rec .rec-detail {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.threshold-sim-table-wrap {
+  overflow-x: auto;
+  margin-bottom: 12px;
+}
+.threshold-sim-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--mono);
+  font-size: 11px;
+}
+.threshold-sim-table th,
+.threshold-sim-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  text-align: right;
+}
+.threshold-sim-table th:first-child,
+.threshold-sim-table td:first-child { text-align: left; }
+.threshold-sim-table th {
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.threshold-sim-table tr.row-default {
+  background: rgba(31, 122, 75, 0.08);
+}
+.threshold-sim-table tr.row-default td:first-child::after {
+  content: " · Current product default";
+  font-size: 10px;
+  color: var(--low);
+  font-weight: 500;
+}
+.threshold-sim-unavail {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* ── ROI Panel ── */
+.roi-grid {
+  display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; margin-bottom: 20px;
+}
+.roi-cell {
+  background: var(--white); border: 1px solid var(--border); border-radius: 16px;
+  padding: 16px; box-shadow: 0 10px 30px rgba(57,47,35,0.05);
+}
+.roi-cell-label { font-family: var(--mono); font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.roi-cell-value { font-family: var(--mono); font-size: 22px; font-weight: 500; color: var(--text); }
+.roi-cell-value.danger { color: var(--high); }
+.roi-cell-note { font-family: var(--mono); font-size: 10px; color: var(--muted); margin-top: 6px; line-height: 1.4; }
+
+/* ── ROI Calculator card ── */
+.roi-calc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
+  gap: 24px;
+  align-items: start;
+}
+.roi-calc-inputs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 16px;
+}
+.roi-calc-field label {
+  display: block;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.roi-calc-field input {
+  width: 100%;
+  font-family: var(--mono);
+  font-size: 13px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--soft);
+  color: var(--text);
+}
+.roi-calc-field input:focus {
+  outline: none;
+  border-color: var(--ink-soft);
+  background: var(--white);
+}
+.roi-calc-field.span-2 { grid-column: span 2; }
+.roi-calc-outputs {
+  background: linear-gradient(180deg, var(--high-bg) 0%, var(--white) 100%);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px;
+}
+.roi-calc-metric {
+  margin-bottom: 18px;
+}
+.roi-calc-metric:last-child { margin-bottom: 0; }
+.roi-calc-metric-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.roi-calc-metric-value {
+  font-family: var(--mono);
+  font-size: clamp(22px, 3vw, 28px);
+  font-weight: 500;
+  color: var(--high);
+  line-height: 1.1;
+}
+.roi-calc-metric-value.positive { color: var(--low); }
+.roi-calc-metric-sub {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 6px;
+  line-height: 1.5;
+}
+.roi-calc-disclaimer {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+@media (max-width: 900px) {
+  .roi-calc-layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 768px) {
+  .threshold-networks { grid-template-columns: 1fr; }
+  .roi-grid { grid-template-columns: repeat(2,1fr); }
+  .roi-calc-inputs { grid-template-columns: 1fr; }
+  .roi-calc-field.span-2 { grid-column: span 1; }
+}
+
+/* ── Enterprise Proof ── */
+.enterprise-proof-card {
+  margin-bottom: 18px;
+}
+.enterprise-proof-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.enterprise-status-label {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--soft);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+.enterprise-proof-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.enterprise-proof-block {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--white);
+  padding: 12px 14px;
+}
+.enterprise-proof-block h4 {
+  margin: 0 0 10px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.enterprise-metric-list {
+  display: grid;
+  gap: 6px;
+}
+.enterprise-metric-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+.enterprise-metric-row .label {
+  font-size: 12px;
+  color: var(--muted);
+}
+.enterprise-metric-row .value {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text);
+}
+.enterprise-networks {
+  display: grid;
+  gap: 8px;
+}
+.enterprise-network-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+.enterprise-network-name {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text);
+}
+.enterprise-network-detail {
+  font-size: 11px;
+  color: var(--muted);
+}
+.enterprise-warning-list {
+  margin: 8px 0 0;
+  padding-left: 16px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.enterprise-empty {
+  font-size: 13px;
+  color: var(--muted);
+}
+@media (max-width: 900px) {
+  .enterprise-proof-grid { grid-template-columns: 1fr; }
+}
+@media print {
+  .auth-gate, header .user-bar, .hero, #preflightPanel, .upload-section, .controls, .export-actions button:not(.print-only) { display: none !important; }
+  body { background: #fff; }
+  #results { display: block !important; }
+}
+@media (max-width: 768px) {
+  .charts-grid { grid-template-columns: 1fr; }
+}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<div id="authGate" class="auth-gate">
+  <div class="auth-card">
+    <h2>Coinflow Risk Monitor</h2>
+    <p>Sign in to run chargeback analysis. Local demo: admin@coinflow.local / coinflow123</p>
+    <div class="auth-tabs">
+      <button type="button" class="auth-tab active" id="tabLogin" onclick="setAuthTab('login')">Login</button>
+      <button type="button" class="auth-tab" id="tabRegister" onclick="setAuthTab('register')">Register</button>
+    </div>
+    <div id="orgNameField" class="auth-field hidden">
+      <label>Organization name</label>
+      <input type="text" id="authOrgName" placeholder="Acme Payments"/>
+    </div>
+    <div class="auth-field">
+      <label>Email</label>
+      <input type="email" id="authEmail" placeholder="you@company.com"/>
+    </div>
+    <div class="auth-field">
+      <label>Password</label>
+      <input type="password" id="authPassword" placeholder="••••••••"/>
+    </div>
+    <button class="btn btn-primary" style="width:100%" id="authSubmitBtn" onclick="submitAuth()">Sign in</button>
+    <div class="auth-error" id="authError"></div>
+  </div>
+</div>
+
+<div class="page" id="appPage">
+
+  <!-- Header -->
+  <header>
+    <div>
+      <div class="logo">Coinflow <span>/ Risk Monitor</span></div>
+    </div>
+    <div class="user-bar">
+      <div class="api-pill" id="apiStatus">
+        <span class="dot"></span>
+        <span id="apiStatusText">Checking backend</span>
+      </div>
+      <span id="userEmail"></span>
+      <button class="btn btn-ghost" style="padding:6px 10px;font-size:11px" onclick="logout()">Logout</button>
+    </div>
+  </header>
+
+  <!-- Upload Panel -->
+  <section class="hero" style="grid-template-columns:1fr;">
+    <div class="hero-panel" style="border-radius:18px;">
+      <div class="panel-top" style="display:flex;align-items:center;justify-content:space-between;gap:16px;">
+        <div>
+          <div class="panel-title">Chargeback Risk Analysis</div>
+          <div class="panel-subtitle">Upload your transaction or dispute export to begin.</div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-shrink:0;">
+          <span style="font-family:var(--mono);font-size:11px;color:var(--muted);">Accepted formats:</span>
+          <span class="hero-pill" style="margin:0">CSV</span>
+          <span class="hero-pill" style="margin:0">JSON</span>
+        </div>
+      </div>
+      <div class="upload-section">
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:16px;">
+          <div style="background:var(--soft);border:1px solid var(--border);border-radius:12px;padding:12px 14px;">
+            <div style="font-family:var(--mono);font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;">Transaction export</div>
+            <div style="font-size:12px;color:var(--text);">Processor or gateway CSV — amount, merchant, date, country, payment method</div>
+          </div>
+          <div style="background:var(--soft);border:1px solid var(--border);border-radius:12px;padding:12px 14px;">
+            <div style="font-family:var(--mono);font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;">Dispute export</div>
+            <div style="font-size:12px;color:var(--text);">Chargeback report — dispute status, reason code, days to dispute, BIN</div>
+          </div>
+          <div style="background:var(--soft);border:1px solid var(--border);border-radius:12px;padding:12px 14px;">
+            <div style="font-family:var(--mono);font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;">Fraud / refund export</div>
+            <div style="font-size:12px;color:var(--text);">Risk or fraud report — risk score, device ID, IP country, refund flag</div>
+          </div>
+        </div>
+        <div class="upload-area" id="uploadArea">
+          <input type="file" accept=".json,.csv" id="fileInput" onchange="handleFile(event)"/>
+          <div class="upload-icon">↑</div>
+          <div class="upload-main">Drop file here or click to browse</div>
+          <div class="upload-sub">Columns are auto-detected — no formatting required</div>
+        </div>
+        <div class="file-meta" id="fileMeta"></div>
+        <div class="controls">
+          <button class="btn btn-primary" id="analyzeBtn" onclick="runAnalysis()" disabled>Run Analysis</button>
+          <button class="btn" onclick="loadSample()">Load Sample Data</button>
+          <button class="btn btn-sm" id="clearBtn" onclick="clearAll()" style="display:none;">Clear</button>
+        </div>
+        <div class="status-bar" id="statusBar">No data loaded yet. Upload a CSV or JSON file to begin.</div>
+
+        <div id="adminPanel" class="hidden" style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border)">
+          <div class="section-label">API keys (admin)</div>
+          <p style="font-size:12px;color:var(--muted);margin-bottom:10px">Use for webhook: POST /api/webhooks/ingest</p>
+          <div id="apiKeysList" style="font-family:var(--mono);font-size:11px;margin-bottom:10px"></div>
+          <button class="btn btn-ghost" onclick="createApiKey()">Create API key</button>
+          <div id="newApiKey" class="hidden" style="margin-top:10px;font-family:var(--mono);font-size:11px;word-break:break-all"></div>
+        </div>
+
+        <div class="preflight-panel" id="preflightPanel">
+          <div class="section-label">Preflight Review</div>
+          <div id="preflightSummary" class="signal-meta">Review detected columns before running analysis.</div>
+
+          <div class="mode-toggle">
+            <button type="button" class="mode-btn active" id="modeInferred" onclick="setChargebackMode('inferred')">Inferred chargebacks</button>
+            <button type="button" class="mode-btn" id="modeStrict" onclick="setChargebackMode('strict')">Strict chargebacks</button>
+          </div>
+
+          <div class="data-quality-panel" id="dataQualityPanel" style="display:none">
+            <div class="data-quality-header">
+              <div>
+                <div class="section-label" style="margin-bottom:4px">Data Quality Report</div>
+                <div class="signal-meta" id="dataQualitySubtitle">Uploaded row parse and ML-training readiness</div>
+              </div>
+              <span class="data-quality-grade" id="dataQualityGrade">—</span>
+            </div>
+            <div class="data-quality-metrics" id="dataQualityMetrics"></div>
+            <ul class="data-quality-warnings" id="dataQualityWarnings"></ul>
+          </div>
+
+          <div class="preflight-grid">
+            <div class="preflight-card">
+              <h4>Detected Columns</h4>
+              <div id="mappingList"></div>
+            </div>
+            <div class="preflight-card">
+              <h4>Dataset Quality</h4>
+              <div id="qualityList"></div>
+            </div>
+            <div class="preflight-card">
+              <h4>Chargeback Preview</h4>
+              <div id="chargebackPreview"></div>
+            </div>
+            <div class="preflight-card">
+              <h4>Sample Parsed Rows</h4>
+              <div id="sampleRows"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="workflow">
+        <div class="workflow-step">
+          <div class="workflow-num">01</div>
+          <div class="workflow-title">Upload</div>
+          <div class="workflow-copy">Bring any chargeback or transaction export.</div>
+        </div>
+        <div class="workflow-step">
+          <div class="workflow-num">02</div>
+          <div class="workflow-title">Detect</div>
+          <div class="workflow-copy">Rules flag disputes, velocity, duplicates, and outliers.</div>
+        </div>
+        <div class="workflow-step">
+          <div class="workflow-num">03</div>
+          <div class="workflow-title">Explain</div>
+          <div class="workflow-copy">Claude summarizes what changed and what to fix.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Results -->
+  <div id="results">
+
+    <!-- Results header + filter bar -->
+    <div class="results-header">
+      <div>
+        <h2>Analysis Results</h2>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px">
+        <div class="summary-chip" id="summaryChip">Awaiting analysis</div>
+        <div class="confidence-badge medium" id="confidenceBadge">Confidence pending</div>
+        <div class="export-actions">
+          <button class="btn btn-ghost" onclick="downloadExport('json')" id="btnExportJson" disabled>Download JSON</button>
+          <button class="btn btn-ghost" onclick="downloadExport('csv')" id="btnExportCsv" disabled>Download CSV</button>
+          <button class="btn btn-ghost" onclick="downloadMlExport()" id="btnExportMl" disabled>Export ML Dataset</button>
+          <button class="btn btn-ghost print-only" onclick="window.print()">Print report</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filter bar -->
+    <div id="filterBar" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:var(--white);border:1px solid var(--border);border-radius:14px;padding:12px 16px;margin-bottom:20px;box-shadow:0 4px 16px rgba(57,47,35,0.05);">
+      <span style="font-family:var(--mono);font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);flex-shrink:0;">Filters</span>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <label style="font-family:var(--mono);font-size:11px;color:var(--muted);">Merchant</label>
+        <select id="fMerchant" onchange="applyResultFilters()" style="font-family:var(--mono);font-size:11px;padding:5px 8px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);">
+          <option value="">All</option>
+        </select>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <label style="font-family:var(--mono);font-size:11px;color:var(--muted);">Country</label>
+        <select id="fCountry" onchange="applyResultFilters()" style="font-family:var(--mono);font-size:11px;padding:5px 8px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);">
+          <option value="">All</option>
+        </select>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <label style="font-family:var(--mono);font-size:11px;color:var(--muted);">Risk</label>
+        <select id="fRisk2" onchange="applyResultFilters()" style="font-family:var(--mono);font-size:11px;padding:5px 8px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);">
+          <option value="">All</option>
+          <option value="CRITICAL">Critical</option>
+          <option value="HIGH">High</option>
+          <option value="MEDIUM">Medium</option>
+          <option value="LOW">Low</option>
+        </select>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <label style="font-family:var(--mono);font-size:11px;color:var(--muted);">Method</label>
+        <select id="fMethod" onchange="applyResultFilters()" style="font-family:var(--mono);font-size:11px;padding:5px 8px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);">
+          <option value="">All</option>
+        </select>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <label style="font-family:var(--mono);font-size:11px;color:var(--muted);">Chargeback</label>
+        <select id="fCb" onchange="applyResultFilters()" style="font-family:var(--mono);font-size:11px;padding:5px 8px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);">
+          <option value="">All</option>
+          <option value="yes">Yes</option>
+          <option value="no">No</option>
+        </select>
+      </div>
+      <button onclick="resetResultFilters()" style="font-family:var(--mono);font-size:11px;padding:5px 10px;border:1px solid var(--border);border-radius:8px;background:transparent;color:var(--muted);cursor:pointer;">Reset</button>
+      <span id="filterCount" style="font-family:var(--mono);font-size:10px;color:var(--muted);margin-left:auto;"></span>
+    </div>
+
+    <div class="alert-banner hidden" id="aiStatusBanner"></div>
+
+    <!-- Network Threshold Bar -->
+    <div class="threshold-bar-wrap" id="thresholdBar">
+      <div class="threshold-bar-title">Network Dispute Thresholds — Visa · Mastercard · Amex</div>
+      <div class="threshold-networks" id="thresholdNetworks">
+        <div class="empty-state">Awaiting analysis</div>
+      </div>
+    </div>
+
+    <!-- ROI Panel -->
+    <div class="roi-grid" id="roiGrid">
+      <div class="roi-cell">
+        <div class="roi-cell-label">Chargeback Volume</div>
+        <div class="roi-cell-value" id="roiCbVolume">—</div>
+        <div class="roi-cell-note">Disputed transaction total</div>
+      </div>
+      <div class="roi-cell">
+        <div class="roi-cell-label">Dispute Fees Est.</div>
+        <div class="roi-cell-value danger" id="roiFeesEst">—</div>
+        <div class="roi-cell-note">$35/dispute × count</div>
+      </div>
+      <div class="roi-cell">
+        <div class="roi-cell-label">Total Cost Est.</div>
+        <div class="roi-cell-value danger" id="roiTotalLoss">—</div>
+        <div class="roi-cell-note">Vol × 2.8x + fees</div>
+      </div>
+      <div class="roi-cell">
+        <div class="roi-cell-label">Cost Per $1 Lost</div>
+        <div class="roi-cell-value danger" id="roiPerDollar">$2.80</div>
+        <div class="roi-cell-note">Industry avg multiplier</div>
+      </div>
+    </div>
+
+    <!-- ROI Calculator (interactive) -->
+    <div class="card" id="roiCalculatorCard" style="margin-bottom:20px;">
+      <div class="card-header">
+        <div class="card-title">ROI Calculator</div>
+        <span class="card-kicker">Investment model</span>
+      </div>
+      <div class="card-body">
+        <div class="roi-calc-layout">
+          <div class="roi-calc-inputs">
+            <div class="roi-calc-field">
+              <label for="roiTotalVolume">Total transaction volume (USD)</label>
+              <input type="number" id="roiTotalVolume" min="0" step="0.01" value="0" oninput="recalcRoiCalculator()"/>
+            </div>
+            <div class="roi-calc-field">
+              <label for="roiCbAmount">Total chargeback amount (USD)</label>
+              <input type="number" id="roiCbAmount" min="0" step="0.01" value="0" oninput="recalcRoiCalculator()"/>
+            </div>
+            <div class="roi-calc-field">
+              <label for="roiCbCount">Number of chargebacks</label>
+              <input type="number" id="roiCbCount" min="0" step="1" value="0" oninput="recalcRoiCalculator()"/>
+            </div>
+            <div class="roi-calc-field">
+              <label for="roiAvgFee">Average chargeback fee (USD)</label>
+              <input type="number" id="roiAvgFee" min="0" step="0.01" value="35" oninput="recalcRoiCalculator()"/>
+            </div>
+            <div class="roi-calc-field">
+              <label for="roiMultiplier">Fraud loss multiplier</label>
+              <input type="number" id="roiMultiplier" min="0" step="0.1" value="2.8" oninput="recalcRoiCalculator()"/>
+            </div>
+            <div class="roi-calc-field">
+              <label for="roiPrevention">Prevention rate (%)</label>
+              <input type="number" id="roiPrevention" min="0" max="100" step="1" value="0" oninput="recalcRoiCalculator()"/>
+            </div>
+            <div class="roi-calc-field span-2">
+              <label for="roiProductCost">Product cost (USD)</label>
+              <input type="number" id="roiProductCost" min="0" step="0.01" value="0" oninput="recalcRoiCalculator()"/>
+            </div>
+          </div>
+          <div class="roi-calc-outputs">
+            <div class="roi-calc-metric">
+              <div class="roi-calc-metric-label">Estimated Current Loss</div>
+              <div class="roi-calc-metric-value" id="roiOutTotalLoss">$0</div>
+              <div class="roi-calc-metric-sub" id="roiOutLossBreakdown">Direct $0 · Fees $0</div>
+            </div>
+            <div class="roi-calc-metric">
+              <div class="roi-calc-metric-label">Estimated Preventable Loss</div>
+              <div class="roi-calc-metric-value" id="roiOutPreventable">$0</div>
+            </div>
+            <div class="roi-calc-metric">
+              <div class="roi-calc-metric-label">Estimated Net Savings</div>
+              <div class="roi-calc-metric-value positive" id="roiOutNetSavings">$0</div>
+            </div>
+            <div class="roi-calc-metric">
+              <div class="roi-calc-metric-label">Estimated ROI Multiple</div>
+              <div class="roi-calc-metric-value positive" id="roiOutMultiple">N/A</div>
+            </div>
+          </div>
+        </div>
+        <p class="roi-calc-disclaimer">ROI is an estimate and should be validated using before-and-after pilot data.</p>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-grid" id="statsGrid">
+      <div class="stat-cell">
+        <div class="stat-cell-label">Transactions</div>
+        <div class="stat-cell-value" id="sTotal">—</div>
+        <div class="stat-helper">rows processed</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-cell-label">High Risk</div>
+        <div class="stat-cell-value high" id="sHigh">—</div>
+        <div class="stat-helper">needs review</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-cell-label">Medium Risk</div>
+        <div class="stat-cell-value med" id="sMed">—</div>
+        <div class="stat-helper">watch list</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-cell-label">Chargeback Rate</div>
+        <div class="stat-cell-value" id="sRate">—</div>
+        <div class="stat-helper">reported disputes</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-cell-label">Exposure (USD)</div>
+        <div class="stat-cell-value high" id="sExposure">—</div>
+        <div class="stat-helper">high-risk volume</div>
+      </div>
+    </div>
+
+    <div class="validation-metrics-panel" id="mlTrainingPanel" style="display:none;margin-bottom:16px;">
+      <div class="validation-metrics-header">
+        <div>
+          <div class="section-label" style="margin-bottom:4px">ML model (this upload)</div>
+          <div class="signal-meta" id="mlTrainingSubtitle">Trains in the background from labeled rows in your file</div>
+        </div>
+      </div>
+      <div id="mlTrainingBody"></div>
+    </div>
+
+    <div class="validation-metrics-panel" id="validationMetricsPanel" style="display:none">
+      <div class="validation-metrics-header">
+        <div>
+          <div class="section-label" style="margin-bottom:4px">Validation Metrics</div>
+          <div class="signal-meta" id="validationMetricsSubtitle">Rule-based score vs known chargeback outcomes</div>
+        </div>
+        <div class="validation-threshold" id="validationThresholdControl" style="display:none">
+          <label for="validationThresholdRange">Score threshold</label>
+          <input type="range" id="validationThresholdRange" min="35" max="85" value="65" oninput="onValidationThresholdChange(this.value)"/>
+          <input type="number" id="validationThresholdNumber" min="35" max="85" value="65" onchange="onValidationThresholdChange(this.value)"/>
+        </div>
+      </div>
+      <div id="validationMetricsBody"></div>
+    </div>
+
+    <!-- Threshold Simulator -->
+    <div class="card" style="margin-bottom:16px;" id="thresholdSimulatorSection">
+      <div class="card-header">
+        <div class="card-title">Threshold Simulator</div>
+        <span class="card-kicker">Score cutoff sweep</span>
+      </div>
+      <div class="card-body" id="thresholdSimulatorBody">
+        <div class="empty-state">Awaiting analysis</div>
+      </div>
+      <div class="chart-card" style="margin:0 16px 16px;border:none;box-shadow:none;padding:0;">
+        <h3 style="margin:0 0 8px;font-size:13px;">Precision · Recall · F1 by threshold</h3>
+        <div class="chart-wrap" style="height:220px;"><canvas id="chartThresholdSim"></canvas></div>
+      </div>
+    </div>
+
+    <div class="card enterprise-proof-card" id="enterpriseProofSection">
+      <div class="card-header enterprise-proof-header">
+        <div class="card-title">Enterprise Proof</div>
+        <span class="enterprise-status-label" id="enterpriseStatusLabel">Prototype</span>
+      </div>
+      <div class="card-body" id="enterpriseProofBody">
+        <div class="enterprise-empty">Awaiting analysis</div>
+      </div>
+    </div>
+
+    <div class="charts-grid" id="chartsSection">
+      <div class="chart-card">
+        <h3>Chargeback rate over time</h3>
+        <div class="chart-wrap"><canvas id="chartTrend"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <h3>Risk distribution</h3>
+        <div class="chart-wrap"><canvas id="chartRisk"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <h3>Top countries by chargeback rate</h3>
+        <div class="chart-wrap"><canvas id="chartCountries"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <h3>Reason code categories</h3>
+        <div class="chart-wrap"><canvas id="chartReasons"></canvas></div>
+      </div>
+    </div>
+
+    <!-- Comparison Charts -->
+    <div style="margin-bottom:16px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+        <span style="font-family:var(--mono);font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);">Comparison view</span>
+        <div style="display:flex;gap:6px;">
+          <button class="mode-btn active" id="cmpMerchant" onclick="setCompareMode('merchant')">Merchants</button>
+          <button class="mode-btn" id="cmpCountry" onclick="setCompareMode('country')">Countries</button>
+        </div>
+      </div>
+      <div class="two-col">
+        <div class="chart-card">
+          <h3 id="cmpBarTitle">Chargeback rate by merchant</h3>
+          <div class="chart-wrap"><canvas id="chartCmpBar"></canvas></div>
+        </div>
+        <div class="chart-card">
+          <h3 id="cmpVolumeTitle">Transaction volume by merchant</h3>
+          <div class="chart-wrap"><canvas id="chartCmpVolume"></canvas></div>
+        </div>
+      </div>
+      <div class="chart-card" style="margin-top:12px;">
+        <h3 id="cmpStackTitle">Chargebacks vs clean — per merchant</h3>
+        <div class="chart-wrap" style="height:200px;"><canvas id="chartCmpStack"></canvas></div>
+      </div>
+    </div>
+
+    <div class="signal-grid" style="margin-bottom:16px">
+      <div class="card">
+        <div class="card-header"><div class="card-title">Dispute window</div></div>
+        <div class="card-body"><div id="disputeWindowPanel" class="signal-list"><div class="empty-state">No window issues</div></div></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-title">Reason / network</div></div>
+        <div class="card-body"><div id="reasonNetworkPanel" class="signal-list"><div class="empty-state">No mismatches</div></div></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-title">Merchant velocity</div></div>
+        <div class="card-body"><div id="velocityClusterPanel" class="signal-list"><div class="empty-state">No clusters</div></div></div>
+      </div>
+    </div>
+
+    <!-- AI Summary + Patterns -->
+    <div class="two-col">
+      <div class="card card-primary">
+        <div class="card-header">
+          <div class="card-title">AI Summary</div>
+          <span class="card-kicker">Claude Sonnet</span>
+        </div>
+        <div class="card-body">
+          <div class="ai-summary-text" id="aiSummary">
+            <div class="ai-placeholder">Awaiting analysis</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Risk Patterns</div>
+          <span class="card-kicker">Top signals</span>
+        </div>
+        <div class="card-body">
+          <ul class="pattern-list" id="patternList">
+            <li class="pattern-item">
+              <span class="pattern-bullet">—</span>
+              <span style="color:var(--muted);font-size:13px;">Awaiting analysis</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Integrity Flags + Recommendations -->
+    <div class="two-col" style="margin-top:16px;">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Integrity Checks</div>
+          <span class="card-kicker">Rules engine</span>
+        </div>
+        <div class="flags-grid" id="flagsGrid">
+          <div class="flag-cell"><span class="flag-name">Duplicates</span><span class="flag-count" id="fDup">—</span></div>
+          <div class="flag-cell"><span class="flag-name">Outlier Amounts</span><span class="flag-count" id="fOut">—</span></div>
+          <div class="flag-cell"><span class="flag-name">Velocity Violations</span><span class="flag-count" id="fVel">—</span></div>
+          <div class="flag-cell"><span class="flag-name">Round Number Bias</span><span class="flag-count" id="fRnd">—</span></div>
+          <div class="flag-cell"><span class="flag-name">Future Timestamps</span><span class="flag-count" id="fFut">—</span></div>
+          <div class="flag-cell"><span class="flag-name">Missing Countries</span><span class="flag-count" id="fMis">—</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Recommendations</div>
+          <span class="card-kicker">Next actions</span>
+        </div>
+        <div class="card-body">
+          <ul class="rec-list" id="recList">
+            <li class="rec-item">
+              <span class="rec-num">—</span>
+              <span style="color:var(--muted);">Awaiting analysis</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trends + Merchant Baselines -->
+    <div class="two-col" style="margin-top:16px;">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Trend Watch</div>
+          <span class="card-kicker">Time series</span>
+        </div>
+        <div class="card-body">
+          <div class="signal-list" id="trendWatchList">
+            <div class="empty-state">Run analysis to detect worsening merchants or countries</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Merchant Baselines</div>
+          <span class="card-kicker">Behavior drift</span>
+        </div>
+        <div class="card-body no-pad">
+          <table class="mini-table">
+            <thead><tr><th>Merchant</th><th>Txns</th><th>CB Rate</th><th>Max Amt</th><th>Flags</th></tr></thead>
+            <tbody id="baselineTable"><tr><td colspan="5" class="empty-state">—</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Data Coverage + Reason Codes -->
+    <div class="two-col" style="margin-top:16px;">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Data Coverage</div>
+          <span class="card-kicker">Available signals</span>
+        </div>
+        <div class="card-body">
+          <div class="signal-grid" id="dataCoverageGrid">
+            <div class="empty-state">Awaiting analysis</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="reasonCodeCard">
+        <div class="card-header">
+          <div class="card-title">Reason Codes</div>
+          <span class="card-kicker">Dispute mix</span>
+        </div>
+        <div class="card-body no-pad">
+          <table class="mini-table">
+            <thead><tr><th>Category</th><th>Rows</th><th>Chargebacks</th><th>Rate</th></tr></thead>
+            <tbody id="reasonCodeTable"><tr><td colspan="4" class="empty-state">No reason-code data detected</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Country + Merchant -->
+    <div class="two-col" style="margin-top:16px;">
+      <div class="card">
+        <div class="card-header"><div class="card-title">Country Breakdown</div></div>
+        <div class="card-body no-pad">
+          <table class="mini-table">
+            <thead><tr><th>Country</th><th>Txns</th><th>Chargebacks</th><th>Rate</th></tr></thead>
+            <tbody id="countryTable"><tr><td colspan="4" style="color:var(--muted);text-align:center;padding:20px;">—</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><div class="card-title">Merchant Exposure</div></div>
+        <div class="card-body no-pad">
+          <table class="mini-table">
+            <thead><tr><th>Merchant</th><th>Chargebacks</th><th>Exposure</th><th>Rate</th></tr></thead>
+            <tbody id="merchantTable"><tr><td colspan="4" style="color:var(--muted);text-align:center;padding:20px;">—</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Country Risk Intelligence -->
+    <div class="card" id="countryIntelCard" style="margin-top:16px;">
+      <div class="card-header">
+        <div class="card-title">Country Risk Intelligence</div>
+        <span class="card-kicker">Region baseline + dynamic country/method risk</span>
+      </div>
+      <div class="card-body">
+        <div id="countryIntelNote" class="empty-state" style="text-align:left;margin-bottom:12px;font-size:11px;line-height:1.5;"></div>
+        <div class="table-wrap">
+          <table class="mini-table" id="countryIntelTable">
+            <thead>
+              <tr>
+                <th>Country</th>
+                <th>Region</th>
+                <th style="text-align:right">Txns</th>
+                <th style="text-align:right">CB Rate</th>
+                <th>Dominant Method Risk</th>
+                <th>Dominant Fraud Types</th>
+                <th>Confidence</th>
+                <th style="text-align:right">Risk Pts</th>
+                <th>Explanation</th>
+              </tr>
+            </thead>
+            <tbody id="countryIntelBody">
+              <tr><td colspan="9" style="color:var(--muted);text-align:center;padding:20px;">Load data to view country intelligence</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <!-- Transaction Table -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">All Transactions</div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <input type="text" id="searchBox" placeholder="Search transaction..." oninput="filterTable()"
+            style="font-family:var(--mono);font-size:11px;padding:5px 10px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);outline:none;width:190px;"/>
+        </div>
+      </div>
+      <div class="card-body no-pad table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Merchant</th>
+              <th>Country</th>
+              <th style="text-align:right">Amount</th>
+              <th>Method</th>
+              <th>Risk</th>
+              <th>Heuristic Score</th>
+              <th>Flags</th>
+              <th>AI Reason</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="txnTable">
+            <tr><td colspan="10" style="text-align:center;color:var(--muted);padding:32px;font-family:var(--mono);font-size:12px;">Load data to view transactions</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div><!-- /results -->
+</div>
+
+<script>
+// ── App State ─────────────────────────────────────────────────
+let rawData = null;
+let reportData = null;
+let allTxns = [];
+let preflightData = null;
+let chargebackMode = "inferred";
+let currentReportId = null;
+let validationScoreThreshold = 65;
+let authToken = sessionStorage.getItem("coinflow_token") || null;
+let currentUser = null;
+let authTab = "login";
+const chartInstances = {};
+
+const API_BASE = window.location.protocol === "file:" ? "http://localhost:3000" : "";
+
+function authHeaders(extra = {}) {
+  const headers = { "Content-Type": "application/json", ...extra };
+  if (authToken) headers.Authorization = `Bearer ${authToken}`;
+  return headers;
+}
+
+function setAuthTab(tab) {
+  authTab = tab;
+  document.getElementById("tabLogin").classList.toggle("active", tab === "login");
+  document.getElementById("tabRegister").classList.toggle("active", tab === "register");
+  document.getElementById("orgNameField").classList.toggle("hidden", tab !== "register");
+  document.getElementById("authSubmitBtn").textContent = tab === "login" ? "Sign in" : "Create account";
+  document.getElementById("authError").textContent = "";
+}
+
+async function submitAuth() {
+  const email = document.getElementById("authEmail").value.trim();
+  const password = document.getElementById("authPassword").value;
+  const orgName = document.getElementById("authOrgName").value.trim();
+  const endpoint = authTab === "login" ? "/api/auth/login" : "/api/auth/register";
+  const body = authTab === "login" ? { email, password } : { email, password, orgName };
+
+  try {
+    const res = await fetch(`${API_BASE}${endpoint}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body)
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || "Authentication failed");
+    authToken = data.token;
+    sessionStorage.setItem("coinflow_token", authToken);
+    currentUser = data.user;
+    document.getElementById("authGate").classList.add("hidden");
+    document.getElementById("userEmail").textContent = data.user?.email || email;
+    if ((data.user?.role || currentUser?.role) === "admin") {
+      document.getElementById("adminPanel").classList.remove("hidden");
+      loadApiKeys();
+    }
+    checkBackendStatus();
+    setStatus("Signed in. Upload a dataset to begin.");
+  } catch (err) {
+    document.getElementById("authError").textContent = err.message;
+  }
+}
+
+function logout() {
+  authToken = null;
+  currentUser = null;
+  sessionStorage.removeItem("coinflow_token");
+  document.getElementById("authGate").classList.remove("hidden");
+  document.getElementById("userEmail").textContent = "";
+  clearAll();
+}
+
+async function ensureAuth() {
+  if (!authToken) {
+    document.getElementById("authGate").classList.remove("hidden");
+    return false;
+  }
+  try {
+    const res = await fetch(`${API_BASE}/api/auth/me`, { headers: authHeaders() });
+    if (!res.ok) throw new Error("Session expired");
+    const data = await res.json();
+    currentUser = data.user;
+    document.getElementById("authGate").classList.add("hidden");
+    document.getElementById("userEmail").textContent = data.user.email;
+    if (data.user.role === "admin") {
+      document.getElementById("adminPanel").classList.remove("hidden");
+      loadApiKeys();
+    }
+    return true;
+  } catch {
+    logout();
+    return false;
+  }
+}
+
+// Rich demo dataset — uses full field schema to showcase all engine layers
+// Includes BIN, IP country, device fingerprint, dispute outcomes, reason codes, settlement dates
+const SAMPLE = [
+  {id:"TXN-001",merchant_id:"MERCH-4421",customer_id:"CUST-8801",merchant_name:"PayVerse",country:"United States",amount:249.99,currency:"USD",payment_method:"VISA",card_bin:"424242",billing_country:"US",ip_country:"US",device_fingerprint:"FP-aa1928",chargeback_reason_code:"10.4",chargeback_status:"open",risk_score:72,velocity_24h:3,days_to_dispute:45,issuer_bank:"Chase",dispute_amount:249.99,refund_issued:"No",transaction_date:"2026-01-15",settlement_date:"2026-01-17",notes:"High velocity from new account"},
+  {id:"TXN-002",merchant_id:"MERCH-4421",customer_id:"CUST-8802",merchant_name:"PayVerse",country:"United States",amount:89.00,currency:"USD",payment_method:"ACH",card_bin:"512345",billing_country:"US",ip_country:"US",device_fingerprint:"FP-bb2039",transaction_date:"2026-01-16",settlement_date:"2026-01-18",notes:"Clean SaaS subscription"},
+  {id:"TXN-003",merchant_id:"MERCH-4421",customer_id:"CUST-8803",merchant_name:"PayVerse",country:"United Kingdom",amount:1200.00,currency:"USD",payment_method:"VISA",card_bin:"424242",billing_country:"GB",ip_country:"GB",device_fingerprint:"FP-cc3140",chargeback_reason_code:"10.4",chargeback_status:"lost",risk_score:91,velocity_24h:7,days_to_dispute:12,issuer_bank:"Barclays",dispute_amount:1200.00,refund_issued:"No",transaction_date:"2026-01-17",settlement_date:"2026-01-19",notes:"High value CNP fraud"},
+  {id:"TXN-004",merchant_id:"MERCH-5532",customer_id:"CUST-8804",merchant_name:"CloudSync Pro",country:"United States",amount:34.50,currency:"USD",payment_method:"AMEX",card_bin:"378282",billing_country:"US",ip_country:"US",device_fingerprint:"FP-dd4251",chargeback_reason_code:"41",chargeback_status:"open",risk_score:44,velocity_24h:2,days_to_dispute:60,issuer_bank:"Amex",dispute_amount:34.50,refund_issued:"No",transaction_date:"2026-01-18",settlement_date:"2026-01-20",notes:"Subscription dispute"},
+  {id:"TXN-005",merchant_id:"MERCH-5532",customer_id:"CUST-8801",merchant_name:"CloudSync Pro",country:"United States",amount:560.00,currency:"USD",payment_method:"VISA",card_bin:"424242",billing_country:"US",ip_country:"NG",device_fingerprint:"FP-aa1928",chargeback_reason_code:"10.4",chargeback_status:"lost",risk_score:88,velocity_24h:4,days_to_dispute:8,issuer_bank:"Chase",dispute_amount:560.00,refund_issued:"No",transaction_date:"2026-01-19",settlement_date:"2026-01-21",notes:"Same device diff country — shared FP-aa1928"},
+  {id:"TXN-006",merchant_id:"MERCH-5532",customer_id:"CUST-8806",merchant_name:"CloudSync Pro",country:"France",amount:19.99,currency:"USD",payment_method:"ACH",card_bin:"523456",billing_country:"FR",ip_country:"FR",device_fingerprint:"FP-ff6473",transaction_date:"2026-01-20",settlement_date:"2026-01-22",notes:"Clean EU subscription"},
+  {id:"TXN-007",merchant_id:"MERCH-6643",customer_id:"CUST-8807",merchant_name:"WalletX Exchange",country:"United States",amount:4800.00,currency:"USD",payment_method:"VISA",card_bin:"412345",billing_country:"US",ip_country:"US",device_fingerprint:"FP-gg7584",chargeback_reason_code:"10.4",chargeback_status:"open",risk_score:95,velocity_24h:12,days_to_dispute:5,issuer_bank:"Wells Fargo",dispute_amount:4800.00,refund_issued:"No",transaction_date:"2026-01-21",settlement_date:"2026-01-23",notes:"Likely fraud ring — high velocity burst"},
+  {id:"TXN-008",merchant_id:"MERCH-6643",customer_id:"CUST-8808",merchant_name:"WalletX Exchange",country:"United States",amount:110.00,currency:"USD",payment_method:"DISCOVER",card_bin:"601100",billing_country:"US",ip_country:"MX",device_fingerprint:"FP-hh8695",chargeback_reason_code:"53",chargeback_status:"open",risk_score:67,velocity_24h:3,days_to_dispute:22,issuer_bank:"Discover",dispute_amount:110.00,refund_issued:"No",transaction_date:"2026-01-22",settlement_date:"2026-01-24",notes:"Cross-border IP mismatch"},
+  {id:"TXN-009",merchant_id:"MERCH-6643",customer_id:"CUST-8809",merchant_name:"WalletX Exchange",country:"Germany",amount:75.25,currency:"USD",payment_method:"ACH",card_bin:"512345",billing_country:"DE",ip_country:"DE",device_fingerprint:"FP-ii9706",transaction_date:"2026-01-23",settlement_date:"2026-01-25",notes:"Clean DE transaction"},
+  {id:"TXN-010",merchant_id:"MERCH-4421",customer_id:"CUST-8810",merchant_name:"PayVerse",country:"United States",amount:320.00,currency:"USD",payment_method:"VISA",card_bin:"424242",billing_country:"US",ip_country:"US",device_fingerprint:"FP-jj0817",chargeback_reason_code:"10.4",chargeback_status:"lost",risk_score:76,velocity_24h:5,days_to_dispute:14,issuer_bank:"Citibank",dispute_amount:320.00,refund_issued:"No",transaction_date:"2026-02-01",settlement_date:"2026-02-03",notes:"Card not present"},
+  {id:"TXN-011",merchant_id:"MERCH-4421",customer_id:"CUST-8811",merchant_name:"PayVerse",country:"United States",amount:45.00,currency:"USD",payment_method:"MASTERCARD",card_bin:"523456",billing_country:"US",ip_country:"US",device_fingerprint:"FP-kk1928",chargeback_reason_code:"41",chargeback_status:"open",risk_score:52,velocity_24h:2,days_to_dispute:35,issuer_bank:"US Bank",dispute_amount:45.00,refund_issued:"No",transaction_date:"2026-02-02",settlement_date:"2026-02-04",notes:"Unrecognized merchant"},
+  {id:"TXN-012",merchant_id:"MERCH-5532",customer_id:"CUST-8812",merchant_name:"CloudSync Pro",country:"Australia",amount:980.00,currency:"USD",payment_method:"VISA",card_bin:"426684",billing_country:"AU",ip_country:"AU",device_fingerprint:"FP-ll2039",chargeback_reason_code:"10.4",chargeback_status:"open",risk_score:83,velocity_24h:6,days_to_dispute:10,issuer_bank:"ANZ",dispute_amount:980.00,refund_issued:"No",transaction_date:"2026-02-03",settlement_date:"2026-02-05",notes:"High risk BIN pattern"},
+  {id:"TXN-013",merchant_id:"MERCH-5532",customer_id:"CUST-8813",merchant_name:"CloudSync Pro",country:"Canada",amount:15.00,currency:"USD",payment_method:"ACH",card_bin:"512345",billing_country:"CA",ip_country:"CA",device_fingerprint:"FP-mm3140",transaction_date:"2026-02-04",settlement_date:"2026-02-06",notes:"Clean CA subscription"},
+  {id:"TXN-014",merchant_id:"MERCH-6643",customer_id:"CUST-8814",merchant_name:"WalletX Exchange",country:"United States",amount:2200.00,currency:"USD",payment_method:"VISA",card_bin:"424242",billing_country:"US",ip_country:"CN",device_fingerprint:"FP-nn4251",chargeback_reason_code:"10.4",chargeback_status:"open",risk_score:97,velocity_24h:9,days_to_dispute:3,issuer_bank:"JPMorgan",dispute_amount:2200.00,refund_issued:"No",transaction_date:"2026-02-05",settlement_date:"2026-02-07",notes:"IP routed through China — geolocation fraud signal"},
+  {id:"TXN-015",merchant_id:"MERCH-6643",customer_id:"CUST-8801",merchant_name:"WalletX Exchange",country:"United States",amount:88.00,currency:"USD",payment_method:"VISA",card_bin:"424242",billing_country:"US",ip_country:"NG",device_fingerprint:"FP-aa1928",chargeback_reason_code:"10.4",chargeback_status:"open",risk_score:86,velocity_24h:5,days_to_dispute:7,issuer_bank:"Chase",dispute_amount:88.00,refund_issued:"No",transaction_date:"2026-02-06",settlement_date:"2026-02-08",notes:"3rd txn same device FP-aa1928 across 3 merchants"},
+  {id:"TXN-016",merchant_id:"MERCH-4421",customer_id:"CUST-8816",merchant_name:"PayVerse",country:"United States",amount:430.00,currency:"USD",payment_method:"MASTERCARD",card_bin:"523456",billing_country:"US",ip_country:"US",device_fingerprint:"FP-pp6473",chargeback_reason_code:"41",chargeback_status:"lost",risk_score:70,velocity_24h:4,days_to_dispute:18,issuer_bank:"PNC Bank",dispute_amount:430.00,refund_issued:"No",transaction_date:"2026-02-07",settlement_date:"2026-02-09",notes:""},
+  {id:"TXN-017",merchant_id:"MERCH-4421",customer_id:"CUST-8817",merchant_name:"PayVerse",country:"United States",amount:62.50,currency:"USD",payment_method:"Debit Card",card_bin:"412345",billing_country:"US",ip_country:"US",device_fingerprint:"FP-qq7584",transaction_date:"2026-02-08",settlement_date:"2026-02-10",notes:"Clean debit card"},
+  {id:"TXN-018",merchant_id:"MERCH-5532",customer_id:"CUST-8818",merchant_name:"CloudSync Pro",country:"United States",amount:3100.00,currency:"USD",payment_method:"AMEX",card_bin:"371449",billing_country:"US",ip_country:"US",device_fingerprint:"FP-rr8695",chargeback_reason_code:"10.4",chargeback_status:"open",risk_score:92,velocity_24h:8,days_to_dispute:6,issuer_bank:"Amex",dispute_amount:3100.00,refund_issued:"No",transaction_date:"2026-02-15",settlement_date:"2026-02-17",notes:"Luxury goods — high risk amount spike for this merchant"},
+  {id:"TXN-019",merchant_id:"MERCH-5532",customer_id:"CUST-8819",merchant_name:"CloudSync Pro",country:"Netherlands",amount:27.00,currency:"USD",payment_method:"ACH",card_bin:"512345",billing_country:"NL",ip_country:"NL",device_fingerprint:"FP-ss9706",transaction_date:"2026-02-16",settlement_date:"2026-02-18",notes:"Clean NL transaction"},
+  {id:"TXN-020",merchant_id:"MERCH-6643",customer_id:"CUST-8820",merchant_name:"WalletX Exchange",country:"United States",amount:650.00,currency:"USD",payment_method:"VISA",card_bin:"424242",billing_country:"US",ip_country:"US",device_fingerprint:"FP-tt0817",chargeback_reason_code:"10.4",chargeback_status:"open",risk_score:79,velocity_24h:5,days_to_dispute:11,issuer_bank:"Regions Bank",dispute_amount:650.00,refund_issued:"No",transaction_date:"2026-02-17",settlement_date:"2026-02-19",notes:"Delayed settlement flag"},
+  {id:"TXN-021",merchant_id:"MERCH-6643",customer_id:"CUST-8821",merchant_name:"WalletX Exchange",country:"United States",amount:199.99,currency:"USD",payment_method:"DISCOVER",card_bin:"601100",billing_country:"US",ip_country:"US",device_fingerprint:"FP-uu1928",chargeback_reason_code:"53",chargeback_status:"lost",risk_score:65,velocity_24h:3,days_to_dispute:20,issuer_bank:"Discover",dispute_amount:199.99,refund_issued:"No",transaction_date:"2026-02-18",settlement_date:"2026-02-20",notes:""},
+  {id:"TXN-022",merchant_id:"MERCH-4421",customer_id:"CUST-8822",merchant_name:"PayVerse",country:"United States",amount:540.00,currency:"USD",payment_method:"MASTERCARD",card_bin:"523456",billing_country:"US",ip_country:"BR",device_fingerprint:"FP-vv2039",chargeback_reason_code:"13.1",chargeback_status:"open",risk_score:84,velocity_24h:6,days_to_dispute:9,issuer_bank:"Capital One",dispute_amount:540.00,refund_issued:"No",transaction_date:"2026-03-01",settlement_date:"2026-03-03",notes:"IP routed through Brazil VPN"},
+  {id:"TXN-023",merchant_id:"MERCH-4421",customer_id:"CUST-8823",merchant_name:"PayVerse",country:"United States",amount:11.99,currency:"USD",payment_method:"ACH",card_bin:"412345",billing_country:"US",ip_country:"US",device_fingerprint:"FP-ww3140",transaction_date:"2026-03-02",settlement_date:"2026-03-04",notes:"Clean micro-transaction"},
+  {id:"TXN-024",merchant_id:"MERCH-5532",customer_id:"CUST-8824",merchant_name:"CloudSync Pro",country:"United States",amount:875.00,currency:"USD",payment_method:"VISA",card_bin:"424242",billing_country:"US",ip_country:"US",device_fingerprint:"FP-xx4251",chargeback_reason_code:"10.4",chargeback_status:"open",risk_score:89,velocity_24h:7,days_to_dispute:7,issuer_bank:"Bank of America",dispute_amount:875.00,refund_issued:"No",transaction_date:"2026-03-05",settlement_date:"2026-03-07",notes:"Repeat BIN 424242 pattern"},
+  {id:"TXN-025",merchant_id:"MERCH-5532",customer_id:"CUST-8825",merchant_name:"CloudSync Pro",country:"Mexico",amount:330.00,currency:"USD",payment_method:"MASTERCARD",card_bin:"512345",billing_country:"MX",ip_country:"US",device_fingerprint:"FP-yy5362",chargeback_reason_code:"13.2",chargeback_status:"open",risk_score:74,velocity_24h:4,days_to_dispute:16,issuer_bank:"BBVA",dispute_amount:330.00,refund_issued:"No",transaction_date:"2026-03-06",settlement_date:"2026-03-08",notes:"Billing/IP country mismatch"},
+  {id:"TXN-026",merchant_id:"MERCH-6643",customer_id:"CUST-8826",merchant_name:"WalletX Exchange",country:"United States",amount:90.00,currency:"USD",payment_method:"VISA",card_bin:"426684",billing_country:"US",ip_country:"US",device_fingerprint:"FP-zz6473",chargeback_reason_code:"10.4",chargeback_status:"won",risk_score:41,velocity_24h:2,days_to_dispute:40,issuer_bank:"KeyBank",dispute_amount:90.00,refund_issued:"Yes",transaction_date:"2026-03-07",settlement_date:"2026-03-09",notes:""},
+  {id:"TXN-027",merchant_id:"MERCH-6643",customer_id:"CUST-8827",merchant_name:"WalletX Exchange",country:"United States",amount:7200.00,currency:"USD",payment_method:"VISA",card_bin:"424242",billing_country:"US",ip_country:"US",device_fingerprint:"FP-ab7584",chargeback_reason_code:"10.4",chargeback_status:"open",risk_score:98,velocity_24h:14,days_to_dispute:2,issuer_bank:"Goldman Sachs",dispute_amount:7200.00,refund_issued:"No",transaction_date:"2026-03-10",settlement_date:"2026-03-12",notes:"CRITICAL — extremely high value, 14 velocity hits in 24h"},
+  {id:"TXN-028",merchant_id:"MERCH-4421",customer_id:"CUST-8828",merchant_name:"PayVerse",country:"United Kingdom",amount:155.00,currency:"USD",payment_method:"MASTERCARD",card_bin:"523456",billing_country:"GB",ip_country:"GB",device_fingerprint:"FP-bc8695",chargeback_reason_code:"13.1",chargeback_status:"lost",risk_score:59,velocity_24h:3,days_to_dispute:25,issuer_bank:"HSBC",dispute_amount:155.00,refund_issued:"Yes",transaction_date:"2026-03-11",settlement_date:"2026-03-13",notes:""},
+  {id:"TXN-029",merchant_id:"MERCH-4421",customer_id:"CUST-8829",merchant_name:"PayVerse",country:"United States",amount:420.00,currency:"USD",payment_method:"AMEX",card_bin:"378282",billing_country:"US",ip_country:"US",device_fingerprint:"FP-cd9706",chargeback_reason_code:"41",chargeback_status:"open",risk_score:77,velocity_24h:5,days_to_dispute:12,issuer_bank:"Amex",dispute_amount:420.00,refund_issued:"No",transaction_date:"2026-03-12",settlement_date:"2026-03-14",notes:""},
+  {id:"TXN-030",merchant_id:"MERCH-5532",customer_id:"CUST-8830",merchant_name:"CloudSync Pro",country:"United States",amount:55.00,currency:"USD",payment_method:"VISA",card_bin:"412345",billing_country:"US",ip_country:"US",device_fingerprint:"FP-de0817",chargeback_reason_code:"10.4",chargeback_status:"won",risk_score:33,velocity_24h:1,days_to_dispute:60,issuer_bank:"Fifth Third",dispute_amount:55.00,refund_issued:"Yes",transaction_date:"2026-03-15",settlement_date:"2026-03-17",notes:"Low risk — won dispute"}
+];
+
+function setStatus(msg, type="") {
+  const el = document.getElementById("statusBar");
+  el.textContent = msg;
+  el.className = `status-bar ${type}`;
+}
+
+function setApiStatus(state, message) {
+  const pill = document.getElementById("apiStatus");
+  const text = document.getElementById("apiStatusText");
+  pill.className = `api-pill ${state}`;
+  text.textContent = message;
+}
+
+async function checkBackendStatus() {
+  try {
+    const res = await fetch(`${API_BASE}/api/health`);
+    if (!res.ok) throw new Error("Health check failed");
+    const health = await res.json();
+    if (!health.ok) throw new Error("Backend unhealthy");
+    if (health.version) {
+      setApiStatus("online", health.aiEnabled ? `v${health.version} · AI on` : `v${health.version} · heuristic only`);
+    } else if (health.aiEnabled) {
+      setApiStatus("online", "AI backend ready");
+    } else {
+      setApiStatus("offline", "Backend running, add API key");
+    }
+  } catch {
+    setApiStatus("offline", "Backend unavailable");
+  }
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, ch => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  }[ch]));
+}
+
+function formatFileSize(bytes) {
+  if (!bytes && bytes !== 0) return "";
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
+
+function showFileMeta(label, detail = "") {
+  const meta = document.getElementById("fileMeta");
+  meta.className = "file-meta visible";
+  meta.innerHTML = `<span class="file-chip">${escapeHTML(label)}${detail ? ` · ${escapeHTML(detail)}` : ""}</span>`;
+}
+
+function clearFileMeta() {
+  const meta = document.getElementById("fileMeta");
+  meta.className = "file-meta";
+  meta.innerHTML = "";
+}
+
+async function requestPreflight(data) {
+  const res = await fetch(`${API_BASE}/api/preflight`, {
+    method: "POST",
+    headers: authHeaders(),
+    body: JSON.stringify({ data, chargebackMode })
+  });
+  const result = await res.json();
+  if (!res.ok || result.error) {
+    throw new Error(result.error || `Preflight failed with ${res.status}`);
+  }
+  return result;
+}
+
+async function requestBackendAnalysis(data) {
+  const res = await fetch(`${API_BASE}/api/analyze`, {
+    method: "POST",
+    headers: authHeaders(),
+    body: JSON.stringify({ data, chargebackMode })
+  });
+
+  const report = await res.json();
+  if (!res.ok || report.error) {
+    throw new Error(report.error || `Analysis API failed with ${res.status}`);
+  }
+  return report;
+}
+
+function setChargebackMode(mode) {
+  chargebackMode = mode;
+  document.getElementById("modeInferred").classList.toggle("active", mode === "inferred");
+  document.getElementById("modeStrict").classList.toggle("active", mode === "strict");
+  if (rawData) runPreflight();
+}
+
+async function runPreflight() {
+  if (!rawData) return;
+  setStatus("Running preflight checks...", "loading");
+  try {
+    preflightData = await requestPreflight(rawData);
+    renderPreflight(preflightData);
+    updateAnalyzeButtonState(preflightData);
+    setStatus(
+      preflightData.canAnalyze
+        ? `Preflight complete — ${preflightData.parsedRowCount} rows ready`
+        : "Preflight found blocking issues — review before continuing",
+      preflightData.canAnalyze ? "success" : "error"
+    );
+  } catch (err) {
+    preflightData = null;
+    document.getElementById("preflightPanel").classList.remove("visible");
+    document.getElementById("analyzeBtn").disabled = true;
+    setStatus(`Preflight failed: ${err.message}. Start the backend with node coinflow-backend.js`, "error");
+    setApiStatus("offline", "Backend unavailable");
+  }
+}
+
+function updateAnalyzeButtonState(preflight) {
+  const btn = document.getElementById("analyzeBtn");
+  if (!preflight) {
+    btn.disabled = true;
+    btn.textContent = "Run Analysis";
+    return;
+  }
+  if (preflight.canAnalyze) {
+    btn.disabled = false;
+    btn.textContent = preflight.requiresConfirmation ? "Continue Anyway" : "Run Analysis";
+  } else {
+    btn.disabled = true;
+    btn.textContent = "Fix Dataset Issues";
+  }
+}
+
+function renderDataQualityReport(dq) {
+  const panel = document.getElementById("dataQualityPanel");
+  if (!dq) {
+    panel.style.display = "none";
+    return;
+  }
+  panel.style.display = "block";
+  const gradeEl = document.getElementById("dataQualityGrade");
+  gradeEl.textContent = `${dq.qualityGrade} · ${dq.usableRowsPercent}% ML-usable`;
+  gradeEl.className = `data-quality-grade ${dq.qualityGrade}`;
+
+  document.getElementById("dataQualitySubtitle").textContent =
+    `${dq.rowsSuccessfullyParsed} of ${dq.totalRowsUploaded} rows parsed · ${dq.mlTrainingUsableCount} rows ready for supervised ML training`;
+
+  const metrics = [
+    ["Uploaded", dq.totalRowsUploaded],
+    ["Parsed", dq.rowsSuccessfullyParsed],
+    ["Skipped", dq.skippedRowCount],
+    ["ML usable %", `${dq.mlTrainingUsablePercent}%`],
+    ["Missing CB label", dq.missingChargebackLabelCount],
+    ["Duplicates", dq.duplicateRowsCount],
+    ["Invalid dates", dq.invalidDateCount],
+    ["Invalid amounts", dq.invalidAmountCount]
+  ];
+  document.getElementById("dataQualityMetrics").innerHTML = metrics.map(([label, value]) => `
+    <div class="dq-metric">
+      <div class="label">${escapeHTML(label)}</div>
+      <div class="value">${escapeHTML(String(value))}</div>
+    </div>
+  `).join("");
+
+  const warningsEl = document.getElementById("dataQualityWarnings");
+  if (dq.warnings && dq.warnings.length) {
+    warningsEl.innerHTML = dq.warnings.map(w => `<li>${escapeHTML(w)}</li>`).join("");
+    warningsEl.style.display = "block";
+  } else {
+    warningsEl.innerHTML = "<li>No data quality warnings.</li>";
+    warningsEl.style.display = "block";
+  }
+}
+
+function renderPreflight(preflight) {
+  document.getElementById("preflightPanel").classList.add("visible");
+  renderDataQualityReport(preflight.dataQualityReport);
+  const binLine = preflight.binStats?.columnDetected
+    ? ` · BIN ${preflight.binStats.parseRatePercent}% on "${preflight.binStats.columnName}"`
+    : "";
+  document.getElementById("preflightSummary").textContent =
+    `${preflight.parsedRowCount} parsed rows · ${preflight.confidence} confidence · ${preflight.chargebackPreview.totalChargebacks} chargebacks${binLine}`;
+
+  const criticalFields = ["amount", "merchant", "date", "chargeback", "country", "method", "cardBin", "cardNetwork", "chargebackReasonCode", "disputeOutcome", "disputeDate", "settledAt"];
+  document.getElementById("mappingList").innerHTML = criticalFields.map(field => `
+    <div class="mapping-row">
+      <span>${escapeHTML(field)}</span>
+      <span>${escapeHTML(preflight.fieldMap[field] || "not detected")}</span>
+    </div>
+  `).join("");
+
+  document.getElementById("qualityList").innerHTML = (preflight.datasetQuality.length ? preflight.datasetQuality : [{
+    severity: "warning",
+    message: "No quality issues detected."
+  }]).map(item => `
+    <div class="quality-row ${escapeHTML(item.severity)}">
+      <span>${escapeHTML(item.severity.toUpperCase())}</span>
+      <span>${escapeHTML(item.message)}</span>
+    </div>
+  `).join("");
+
+  const preview = preflight.chargebackPreview;
+  document.getElementById("chargebackPreview").innerHTML = `
+    <div class="preview-row"><span>Detected chargebacks</span><span>${preview.totalChargebacks}</span></div>
+    <div class="preview-row"><span>Chargeback rate</span><span>${preview.chargebackRatePercent}%</span></div>
+    <div class="preview-row"><span>Source column</span><span>${escapeHTML(preview.chargebackColumn || "none")}</span></div>
+    <div class="preview-row"><span>Detection mode</span><span>${escapeHTML(preview.detectionMode)}</span></div>
+    ${preview.usesInferredColumn ? `<div class="quality-row warning"><span>NOTE</span><span>Chargebacks inferred from status-like column</span></div>` : ""}
+    ${(preview.examples || []).map(row => `
+      <div class="preview-row">
+        <span>${escapeHTML(row.id)} · ${escapeHTML(row.merchant)}</span>
+        <span>$${Number(row.amount).toLocaleString()}</span>
+      </div>
+    `).join("")}
+  `;
+
+  document.getElementById("sampleRows").innerHTML = (preflight.sampleRows || []).map(row => `
+    <div class="preview-row">
+      <span>${escapeHTML(row.merchant)} · ${escapeHTML(row.country)}</span>
+      <span>$${Number(row.amount).toLocaleString()} · ${row.chargeback ? "CB" : "OK"}</span>
+    </div>
+  `).join("") || `<div class="empty-state">No sample rows</div>`;
+}
+
+function handleFile(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try {
+      rawData = file.name.endsWith(".csv") ? ev.target.result : JSON.parse(ev.target.result);
+      showFileMeta(file.name, formatFileSize(file.size));
+      document.getElementById("clearBtn").style.display = "inline-block";
+      runPreflight();
+    } catch { setStatus("Could not parse file.", "error"); }
+  };
+  reader.readAsText(file);
+}
+
+function loadSample() {
+  rawData = SAMPLE;
+  showFileMeta("Demo: 4 merchants · BIN + IP + device signals", `${SAMPLE.length} transactions`);
+  document.getElementById("clearBtn").style.display = "inline-block";
+  runPreflight();
+}
+
+function clearAll() {
+  rawData = null; reportData = null; allTxns = []; preflightData = null; currentReportId = null;
+  document.getElementById("btnExportJson").disabled = true;
+  document.getElementById("btnExportCsv").disabled = true;
+  document.getElementById("btnExportMl").disabled = true;
+  destroyCharts();
+  document.getElementById("analyzeBtn").disabled = true;
+  document.getElementById("clearBtn").style.display = "none";
+  document.getElementById("results").style.display = "none";
+  document.getElementById("preflightPanel").classList.remove("visible");
+  document.getElementById("dataQualityPanel").style.display = "none";
+  document.getElementById("fileInput").value = "";
+  clearFileMeta();
+  setStatus("No data loaded yet. Upload a CSV or JSON file to begin.");
+}
+
+async function runAnalysis() {
+  if (!rawData) return;
+  const btn = document.getElementById("analyzeBtn");
+  btn.disabled = true;
+  btn.innerHTML = '<span class="loader"></span>Analyzing...';
+  setStatus("Running integrity checks and AI analysis...", "loading");
+
+  try {
+    const report = await requestBackendAnalysis(rawData);
+    if (report.error) {
+      setStatus(`Error: ${report.error}`, "error");
+      btn.disabled = false;
+      btn.textContent = preflightData?.requiresConfirmation ? "Continue Anyway" : "Run Analysis";
+      return;
+    }
+
+    reportData = report;
+    currentReportId = report.reportId || null;
+    allTxns = report.transactions;
+    document.getElementById("btnExportJson").disabled = !currentReportId;
+    document.getElementById("btnExportCsv").disabled = !currentReportId;
+    document.getElementById("btnExportMl").disabled = !currentReportId;
+    renderReport(report);
+    btn.disabled = false;
+    btn.textContent = "Re-Analyze";
+    setStatus(`Analysis complete — ${allTxns.length} transactions processed with backend`, "success");
+    checkBackendStatus();
+  } catch (err) {
+    setStatus(`Analysis failed: ${err.message}. Make sure the backend is running.`, "error");
+    btn.disabled = false;
+    btn.textContent = preflightData?.requiresConfirmation ? "Continue Anyway" : "Run Analysis";
+    setApiStatus("offline", "Backend unavailable");
+  }
+}
+
+const CHARGEBACK_STATUS_RE = /^(won|lost|open|pending|under[\s._-]?review|in[\s._-]?progress|disputed|chargeback)$/i;
+const CLEAN_STATUS_RE = /^(none|na|n\/a|closed[\s._-]?no[\s._-]?cb|not[\s._-]?disputed)$/i;
+
+function resolveClientLabel(t) {
+  if (t.groundTruthActual === 1 || t.groundTruthActual === 0) {
+    return { labeled: true, actual: t.groundTruthActual };
+  }
+  if (t.chargebackLabelSource === "chargeback_flag" || t.chargebackExplicit) {
+    return { labeled: true, actual: t.chargeback ? 1 : 0 };
+  }
+  const status = String(t.disputeOutcome || "").trim().toLowerCase();
+  if (status && CHARGEBACK_STATUS_RE.test(status)) return { labeled: true, actual: 1 };
+  if (status && CLEAN_STATUS_RE.test(status)) return { labeled: true, actual: 0 };
+  if (t.actualOutcome === 1 || t.actualOutcome === 0) return { labeled: true, actual: t.actualOutcome };
+  if (t.chargeback === true) return { labeled: true, actual: 1 };
+  if (t.chargeback === false) return { labeled: true, actual: 0 };
+  return { labeled: false, actual: null };
+}
+
+function computeClientValidationMetrics(transactions, scoreThreshold) {
+  const threshold = Number(scoreThreshold);
+  const labeled = (transactions || []).filter(t => resolveClientLabel(t).labeled);
+  const base = {
+    available: false,
+    unavailableReason: "Validation metrics unavailable because this dataset does not include actual chargeback outcomes.",
+    scoreThreshold: threshold,
+    confusionMatrix: { tp: 0, fp: 0, tn: 0, fn: 0 },
+    metrics: { precision: null, recall: null, accuracy: null, falsePositiveRate: null, falseNegativeRate: null, f1: null },
+    labeledRowCount: 0,
+    warnings: []
+  };
+  if (!labeled.length) return base;
+
+  let tp = 0, fp = 0, tn = 0, fn = 0;
+  labeled.forEach(t => {
+    const score = t.finalRiskScore ?? t.riskScore ?? 0;
+    const predictedRisky = score >= threshold;
+    const actual = resolveClientLabel(t).actual;
+    if (predictedRisky && actual === 1) tp++;
+    else if (predictedRisky && actual === 0) fp++;
+    else if (!predictedRisky && actual === 0) tn++;
+    else fn++;
+  });
+
+  const ratio = (n, d) => (d ? n / d : null);
+  const precision = ratio(tp, tp + fp);
+  const recall = ratio(tp, tp + fn);
+  const accuracy = ratio(tp + tn, tp + fp + tn + fn);
+  const falsePositiveRate = ratio(fp, fp + tn);
+  const falseNegativeRate = ratio(fn, fn + tp);
+  let f1 = null;
+  if (precision !== null && recall !== null && precision + recall > 0) {
+    f1 = (2 * precision * recall) / (precision + recall);
+  }
+
+  const warnings = [];
+  if (labeled.length < transactions.length) {
+    warnings.push(`${transactions.length - labeled.length} row(s) without definitive labels were excluded.`);
+  }
+
+  return {
+    available: true,
+    unavailableReason: null,
+    scoreThreshold: threshold,
+    confusionMatrix: { tp, fp, tn, fn },
+    metrics: { precision, recall, accuracy, falsePositiveRate, falseNegativeRate, f1 },
+    labeledRowCount: labeled.length,
+    warnings
+  };
+}
+
+function formatValidationPct(value) {
+  if (value === null || value === undefined) return "—";
+  return (value * 100).toFixed(1) + "%";
+}
+
+function renderValidationMetrics(vm) {
+  const panel = document.getElementById("validationMetricsPanel");
+  const body = document.getElementById("validationMetricsBody");
+  const thresholdControl = document.getElementById("validationThresholdControl");
+  if (!vm) {
+    panel.style.display = "none";
+    return;
+  }
+  panel.style.display = "block";
+
+  if (!vm.available) {
+    thresholdControl.style.display = "none";
+    body.innerHTML = `<p class="validation-unavailable">${escapeHTML(vm.unavailableReason || "Validation metrics unavailable because this dataset does not include actual chargeback outcomes.")}</p>`;
+    document.getElementById("validationMetricsSubtitle").textContent = "Requires labeled chargeback outcomes";
+    return;
+  }
+
+  thresholdControl.style.display = "flex";
+  const range = document.getElementById("validationThresholdRange");
+  const number = document.getElementById("validationThresholdNumber");
+  range.value = vm.scoreThreshold;
+  number.value = vm.scoreThreshold;
+  document.getElementById("validationMetricsSubtitle").textContent =
+    `${vm.labeledRowCount} labeled row(s) · score ≥ ${vm.scoreThreshold} predicted chargeback`;
+
+  const cm = vm.confusionMatrix;
+  const m = vm.metrics;
+  body.innerHTML = `
+    <table class="validation-matrix">
+      <thead>
+        <tr><th></th><th>Predicted risky</th><th>Predicted clean</th></tr>
+      </thead>
+      <tbody>
+        <tr><th>Actual chargeback</th><td>${cm.tp} (TP)</td><td>${cm.fn} (FN)</td></tr>
+        <tr><th>Actual clean</th><td>${cm.fp} (FP)</td><td>${cm.tn} (TN)</td></tr>
+      </tbody>
+    </table>
+    <div class="validation-metrics-grid">
+      <div class="validation-metric"><div class="label">Precision</div><div class="value">${formatValidationPct(m.precision)}</div></div>
+      <div class="validation-metric"><div class="label">Recall</div><div class="value">${formatValidationPct(m.recall)}</div></div>
+      <div class="validation-metric"><div class="label">Accuracy</div><div class="value">${formatValidationPct(m.accuracy)}</div></div>
+      <div class="validation-metric"><div class="label">False positive rate</div><div class="value">${formatValidationPct(m.falsePositiveRate)}</div></div>
+      <div class="validation-metric"><div class="label">False negative rate</div><div class="value">${formatValidationPct(m.falseNegativeRate)}</div></div>
+      <div class="validation-metric"><div class="label">F1</div><div class="value">${formatValidationPct(m.f1)}</div></div>
+      <div class="validation-metric"><div class="label">True positives</div><div class="value">${cm.tp}</div></div>
+      <div class="validation-metric"><div class="label">False positives</div><div class="value">${cm.fp}</div></div>
+      <div class="validation-metric"><div class="label">True negatives</div><div class="value">${cm.tn}</div></div>
+      <div class="validation-metric"><div class="label">False negatives</div><div class="value">${cm.fn}</div></div>
+    </div>
+    ${vm.warnings?.length ? `<ul class="validation-warnings">${vm.warnings.map(w => `<li>${escapeHTML(w)}</li>`).join("")}</ul>` : ""}
+  `;
+}
+
+function onValidationThresholdChange(value) {
+  const threshold = Math.min(85, Math.max(35, parseInt(String(value), 10) || 65));
+  validationScoreThreshold = threshold;
+  document.getElementById("validationThresholdRange").value = threshold;
+  document.getElementById("validationThresholdNumber").value = threshold;
+  if (!allTxns.length) return;
+  renderValidationMetrics(computeClientValidationMetrics(allTxns, threshold));
+  if (reportData) renderEnterpriseProof(reportData);
+}
+
+function boolLabel(value) {
+  return value ? "Yes" : "No";
+}
+
+function formatPctMaybe(value) {
+  if (value == null || Number.isNaN(value)) return "—";
+  return (value * 100).toFixed(1) + "%";
+}
+
+function formatUsdMaybe(value) {
+  if (value == null || Number.isNaN(value)) return "—";
+  return "$" + Math.round(value).toLocaleString();
+}
+
+function computeEnterpriseReadinessStatus(model) {
+  if (!model) return "Prototype";
+  if (!model.validationAvailable || model.labeledCount < 20) return "Prototype";
+  if (!model.mlTrainingPossible) return "Validation Ready";
+  if (model.sampleTooSmall) return "Validation Ready";
+  if (!model.networkHealthy || !model.roiPositive) return "ML Ready";
+  return "Enterprise Pilot Ready";
+}
+
+function buildEnterpriseProofModel(report) {
+  const vm = report.validationMetrics || computeClientValidationMetrics(allTxns, validationScoreThreshold);
+  const sim = report.thresholdSimulation || null;
+  const nt = report.networkThresholds || {};
+  const dqr = report.dataQualityReport || {};
+  const roiDynamic = calculateRoiClient(readRoiCalculatorInputs());
+
+  const labeledCount = vm?.labeledRowCount || 0;
+  const chargebackCount = report?.portfolioSummary?.chargebackCount || 0;
+  const usableCount = Number(dqr.mlTrainingUsableCount) || 0;
+  const usablePct = Number(dqr.mlTrainingUsablePercent) || 0;
+  const mlTrainingPossible = usableCount >= 100 && chargebackCount >= 20 && usablePct >= 70;
+  const sampleTooSmall = labeledCount < 100 || chargebackCount < 20;
+  const missingWarnings = Array.isArray(dqr.warnings) ? dqr.warnings : [];
+  const networkHealthy = ["visa", "mastercard", "amex"].every(k => nt[k] && nt[k].status !== "EXCESSIVE");
+  const roiPositive = Number(roiDynamic.netSavings) > 0;
+
+  return {
+    validation: vm,
+    thresholdSimulation: sim,
+    networkThresholds: nt,
+    roi: roiDynamic,
+    labeledCount,
+    chargebackCount,
+    mlTrainingPossible,
+    sampleTooSmall,
+    missingWarnings,
+    networkHealthy,
+    roiPositive,
+    validationAvailable: Boolean(vm && vm.available),
+    statusLabel: "Prototype"
+  };
+}
+
+function renderEnterpriseProof(report) {
+  const body = document.getElementById("enterpriseProofBody");
+  const statusEl = document.getElementById("enterpriseStatusLabel");
+  if (!body || !statusEl) return;
+  if (!report) {
+    statusEl.textContent = "Prototype";
+    body.innerHTML = `<div class="enterprise-empty">Awaiting analysis</div>`;
+    return;
+  }
+
+  const model = buildEnterpriseProofModel(report);
+  model.statusLabel = computeEnterpriseReadinessStatus(model);
+  statusEl.textContent = model.statusLabel;
+
+  const vm = model.validation || {};
+  const m = vm.metrics || {};
+  const simRec = model.thresholdSimulation?.recommendations || {};
+  const nt = model.networkThresholds || {};
+  const roi = model.roi || {};
+
+  const networkRow = (key, label) => {
+    const n = nt[key];
+    if (!n) {
+      return `
+        <div class="enterprise-network-row">
+          <span class="enterprise-network-name">${label}</span>
+          <span class="enterprise-network-detail">Status unavailable</span>
+        </div>`;
+    }
+    const distance = Number(n.bpsFromExcessive);
+    const distanceLabel = distance >= 0
+      ? `${distance.toFixed(2)}% below excessive threshold`
+      : `${Math.abs(distance).toFixed(2)}% ABOVE excessive threshold`;
+    return `
+      <div class="enterprise-network-row">
+        <span class="enterprise-network-name">${label}: ${n.status}</span>
+        <span class="enterprise-network-detail">${distanceLabel}</span>
+      </div>`;
+  };
+
+  const warnList = model.missingWarnings.length
+    ? `<ul class="enterprise-warning-list">${model.missingWarnings.slice(0, 6).map(w => `<li>${escapeHTML(w)}</li>`).join("")}</ul>`
+    : `<div class="enterprise-network-detail">No missing data warnings.</div>`;
+
+  body.innerHTML = `
+    <div class="enterprise-proof-grid">
+      <div class="enterprise-proof-block">
+        <h4>Rule engine validation metrics</h4>
+        <div class="enterprise-metric-list">
+          <div class="enterprise-metric-row"><span class="label">Precision</span><span class="value">${formatPctMaybe(m.precision)}</span></div>
+          <div class="enterprise-metric-row"><span class="label">Recall</span><span class="value">${formatPctMaybe(m.recall)}</span></div>
+          <div class="enterprise-metric-row"><span class="label">Accuracy</span><span class="value">${formatPctMaybe(m.accuracy)}</span></div>
+          <div class="enterprise-metric-row"><span class="label">F1</span><span class="value">${formatPctMaybe(m.f1)}</span></div>
+          <div class="enterprise-metric-row"><span class="label">False positive rate</span><span class="value">${formatPctMaybe(m.falsePositiveRate)}</span></div>
+          <div class="enterprise-metric-row"><span class="label">False negative rate</span><span class="value">${formatPctMaybe(m.falseNegativeRate)}</span></div>
+        </div>
+      </div>
+
+      <div class="enterprise-proof-block">
+        <h4>Threshold simulator</h4>
+        <div class="enterprise-metric-list">
+          <div class="enterprise-metric-row"><span class="label">Best threshold for precision</span><span class="value">${simRec.maxPrecision?.threshold != null ? `>= ${simRec.maxPrecision.threshold}` : "—"}</span></div>
+          <div class="enterprise-metric-row"><span class="label">Best threshold for recall</span><span class="value">${simRec.maxRecall?.threshold != null ? `>= ${simRec.maxRecall.threshold}` : "—"}</span></div>
+          <div class="enterprise-metric-row"><span class="label">Best balanced threshold</span><span class="value">${simRec.balancedF1?.threshold != null ? `>= ${simRec.balancedF1.threshold}` : "—"}</span></div>
+        </div>
+      </div>
+
+      <div class="enterprise-proof-block">
+        <h4>ROI calculator</h4>
+        <div class="enterprise-metric-list">
+          <div class="enterprise-metric-row"><span class="label">Current estimated loss</span><span class="value">${formatUsdMaybe(roi.estimatedTotalFraudCost)}</span></div>
+          <div class="enterprise-metric-row"><span class="label">Preventable loss</span><span class="value">${formatUsdMaybe(roi.estimatedPreventableLoss)}</span></div>
+          <div class="enterprise-metric-row"><span class="label">Product cost</span><span class="value">${formatUsdMaybe(readRoiCalculatorInputs().productCost)}</span></div>
+          <div class="enterprise-metric-row"><span class="label">Net savings</span><span class="value">${formatUsdMaybe(roi.netSavings)}</span></div>
+          <div class="enterprise-metric-row"><span class="label">ROI multiple</span><span class="value">${roi.roiMultiple == null ? "N/A" : roi.roiMultiple.toFixed(1) + "x"}</span></div>
+        </div>
+      </div>
+
+      <div class="enterprise-proof-block">
+        <h4>Network threshold status</h4>
+        <div class="enterprise-networks">
+          ${networkRow("visa", "Visa")}
+          ${networkRow("mastercard", "Mastercard")}
+          ${networkRow("amex", "Amex")}
+        </div>
+      </div>
+
+      <div class="enterprise-proof-block" style="grid-column: 1 / -1;">
+        <h4>Model readiness status</h4>
+        <div class="enterprise-metric-list">
+          <div class="enterprise-metric-row"><span class="label">Number of labeled transactions</span><span class="value">${model.labeledCount}</span></div>
+          <div class="enterprise-metric-row"><span class="label">Number of chargebacks</span><span class="value">${model.chargebackCount}</span></div>
+          <div class="enterprise-metric-row"><span class="label">ML training is possible</span><span class="value">${boolLabel(model.mlTrainingPossible)}</span></div>
+          <div class="enterprise-metric-row"><span class="label">Sample size too small</span><span class="value">${boolLabel(model.sampleTooSmall)}</span></div>
+          <div class="enterprise-metric-row"><span class="label">Status label</span><span class="value">${model.statusLabel}</span></div>
+        </div>
+        ${warnList}
+      </div>
+    </div>
+  `;
+}
+
+let mlTrainingPollTimer = null;
+
+function stopMlTrainingPoll() {
+  if (mlTrainingPollTimer) {
+    clearInterval(mlTrainingPollTimer);
+    mlTrainingPollTimer = null;
+  }
+}
+
+function renderMlTraining(mt) {
+  const panel = document.getElementById("mlTrainingPanel");
+  const body = document.getElementById("mlTrainingBody");
+  const subtitle = document.getElementById("mlTrainingSubtitle");
+  if (!mt || mt.status === "unknown") {
+    panel.style.display = "none";
+    return;
+  }
+  panel.style.display = "block";
+  const stats = mt.stats || {};
+  const req = mt.requirements || {};
+  if (mt.status === "training") {
+    subtitle.textContent = "Training on this dataset…";
+    body.innerHTML = `<p class="validation-unavailable">Using ${stats.labeledCount || "—"} labeled rows (${stats.chargebackCount || 0} chargebacks, ${stats.cleanCount || 0} clean). This usually takes under a minute.</p>`;
+    return;
+  }
+  if (mt.status === "completed" && mt.metrics) {
+    subtitle.textContent = "Model trained from this upload";
+    const m = mt.metrics;
+    body.innerHTML = `
+      <div class="preview-row"><span>Best model</span><span>${escapeHTML(m.bestModel || "—")}</span></div>
+      <div class="preview-row"><span>F1 (holdout)</span><span>${m.f1 != null ? (m.f1 * 100).toFixed(1) + "%" : "—"}</span></div>
+      <div class="preview-row"><span>Precision</span><span>${m.precision != null ? (m.precision * 100).toFixed(1) + "%" : "—"}</span></div>
+      <div class="preview-row"><span>Recall</span><span>${m.recall != null ? (m.recall * 100).toFixed(1) + "%" : "—"}</span></div>
+      <p class="signal-meta" style="margin-top:8px;">Saved under ml/models/ — live scoring API can use this model when predict is enabled.</p>`;
+    return;
+  }
+  if (mt.status === "failed") {
+    subtitle.textContent = "Training failed";
+    body.innerHTML = `<p class="validation-unavailable">${escapeHTML(mt.reason || "Unknown error")}</p>`;
+    return;
+  }
+  subtitle.textContent = mt.status === "skipped" ? "Training not run" : "ML training";
+  const reqLine = req.minLabeled
+    ? `Needs ≥${req.minLabeled} labeled rows, ≥${req.minChargebacks} chargebacks, ≥${req.minClean} clean.`
+    : "";
+  body.innerHTML = `<p class="validation-unavailable">${escapeHTML(mt.reason || "Not enough labeled data.")} ${reqLine}</p>
+    <p class="signal-meta">Labeled in file: ${stats.labeledCount ?? 0} (${stats.chargebackCount ?? 0} CB / ${stats.cleanCount ?? 0} clean).</p>`;
+}
+
+async function pollMlTrainingStatus(statusUrl) {
+  stopMlTrainingPoll();
+  if (!statusUrl || !authToken) return;
+  const tick = async () => {
+    try {
+      const res = await fetch(`${API_BASE}${statusUrl}`, {
+        headers: { Authorization: `Bearer ${authToken}` }
+      });
+      if (!res.ok) return;
+      const mt = await res.json();
+      renderMlTraining(mt);
+      if (mt.status === "training") return;
+      stopMlTrainingPoll();
+    } catch (_) { /* ignore */ }
+  };
+  await tick();
+  mlTrainingPollTimer = setInterval(tick, 2500);
+}
+
+function renderReport(r) {
+  const ps = r.portfolioSummary;
+  const ir = r.integrityReport.summary;
+  const ai = r.aiInsights;
+  const meta = r.meta || {};
+  const riskCount = (value) => typeof value === "object" ? value.count : value;
+
+  const confidenceBadge = document.getElementById("confidenceBadge");
+  confidenceBadge.textContent = `${meta.confidenceLevel || "LOW"} confidence · heuristic score`;
+  confidenceBadge.className = `confidence-badge ${String(meta.confidenceLevel || "LOW").toLowerCase()}`;
+
+  const aiBanner = document.getElementById("aiStatusBanner");
+  if (ai.status === "failed") {
+    aiBanner.className = "alert-banner error";
+    aiBanner.textContent = `AI analysis failed: ${ai.failureReason || "Unknown error"}. Heuristic risk scores and rule-based flags are still shown.`;
+  } else if (ai.status === "skipped") {
+    aiBanner.className = "alert-banner";
+    aiBanner.textContent = "AI analysis was not run. Heuristic risk scores and rule-based analysis are shown.";
+  } else {
+    aiBanner.className = "alert-banner hidden";
+    aiBanner.textContent = "";
+  }
+
+  // Stats
+  document.getElementById("sTotal").textContent    = ps.totalTransactions;
+  document.getElementById("sHigh").textContent     = riskCount(ps.riskDistribution.HIGH);
+  document.getElementById("sMed").textContent      = riskCount(ps.riskDistribution.MEDIUM);
+  document.getElementById("sRate").textContent     = ps.chargebackRatePercent + "%";
+  document.getElementById("sExposure").textContent = "$" + ps.riskExposureUSD.toLocaleString();
+  document.getElementById("summaryChip").textContent = `${ps.chargebackCount} chargebacks · ${ps.chargebackRatePercent}% rate · ${meta.scoreType || "heuristic"} scoring`;
+
+  // AI Summary
+  document.getElementById("aiSummary").innerHTML = `
+    <div class="ai-summary-text">${escapeHTML(ai.executiveSummary)}</div>
+    ${ai.whatHappened ? `<div class="ai-summary-text" style="margin-top:12px;color:var(--muted);">${escapeHTML(ai.whatHappened)}</div>` : ""}
+    ${ai.whyItMatters ? `<div class="ai-summary-text" style="margin-top:12px;color:var(--muted);">${escapeHTML(ai.whyItMatters)}</div>` : ""}
+  `;
+
+  // Patterns
+  document.getElementById("patternList").innerHTML = (ai.riskPatterns.length ? ai.riskPatterns : ["No patterns detected"]).map(p => `
+    <li class="pattern-item"><span class="pattern-bullet">→</span><span>${escapeHTML(p)}</span></li>`).join("");
+
+  // Integrity flags
+  const fc = (n) => `<span class="flag-count${n>0?' flagged':''}">${n}</span>`;
+  document.getElementById("fDup").outerHTML = `<span class="flag-count${ir.duplicatesFound>0?' flagged':''}" id="fDup">${ir.duplicatesFound}</span>`;
+  document.getElementById("fOut").outerHTML = `<span class="flag-count${ir.outlierAmounts>0?' flagged':''}" id="fOut">${ir.outlierAmounts}</span>`;
+  document.getElementById("fVel").outerHTML = `<span class="flag-count${ir.velocityViolations>0?' flagged':''}" id="fVel">${ir.velocityViolations}</span>`;
+  document.getElementById("fRnd").outerHTML = `<span class="flag-count${ir.roundNumberFlags>0?' flagged':''}" id="fRnd">${ir.roundNumberFlags}</span>`;
+  document.getElementById("fFut").outerHTML = `<span class="flag-count${ir.futureTimestamps>0?' flagged':''}" id="fFut">${ir.futureTimestamps}</span>`;
+  document.getElementById("fMis").outerHTML = `<span class="flag-count${ir.missingCountries>0?' flagged':''}" id="fMis">${ir.missingCountries}</span>`;
+
+  // Recommendations
+  document.getElementById("recList").innerHTML = (ai.recommendations.length ? ai.recommendations : ["No recommendations"]).map((rec, i) => `
+    <li class="rec-item"><span class="rec-num">0${i+1}</span><span>${escapeHTML(rec)}</span></li>`).join("");
+
+  renderNetworkThresholds(r.networkThresholds || null);
+  renderRoiPanel(r.roiPanel || null);
+  prefillRoiCalculatorFromReport(r);
+  validationScoreThreshold = r.validationMetrics?.scoreThreshold ?? 65;
+  renderValidationMetrics(r.validationMetrics || computeClientValidationMetrics(allTxns, validationScoreThreshold));
+  renderMlTraining(r.mlTraining || null);
+  if (r.mlTraining?.status === "training" && r.mlTrainingStatusUrl) {
+    pollMlTrainingStatus(r.mlTrainingStatusUrl);
+  } else {
+    stopMlTrainingPoll();
+  }
+  populateFilterDropdowns(allTxns);
+  document.getElementById("filterCount").textContent = `${allTxns.length} transactions`;
+  renderComparisonCharts(r);
+  renderTrendWatch(r.timeSeriesReport || {});
+  renderMerchantBaselines(r.merchantBaselineReport || {});
+  renderDataCoverage(r.dataCoverage || {});
+  renderReasonCodes(r.reasonCodeReport || {});
+  renderDisputeWindowPanel(r.integrityReport?.disputeWindow || {});
+  renderReasonNetworkPanel(r.reasonCodeReport?.networkValidation || {});
+  renderVelocityClusterPanel(r.merchantVelocityReport || {});
+  renderThresholdSimulator(r.thresholdSimulation || null);
+  renderCountryIntelligence(r.countryRiskIntelligence || null);
+  renderEnterpriseProof(r);
+
+  // Country table
+  document.getElementById("countryTable").innerHTML = r.countryBreakdown.slice(0,8).map(c => `
+    <tr>
+      <td style="font-family:var(--sans)">${escapeHTML(c.countryDisplay || c.country)}</td>
+      <td>${c.total ?? c.totalTransactions}</td>
+      <td>${c.chargebacks}</td>
+      <td style="color:${(c.rate ?? c.chargebackRate)>50?'var(--high)':(c.rate ?? c.chargebackRate)>20?'var(--med)':'var(--low)'}">${c.rate ?? c.chargebackRate}%</td>
+    </tr>`).join("");
+
+  // Merchant table
+  document.getElementById("merchantTable").innerHTML = r.merchantBreakdown.slice(0,8).map(m => `
+    <tr>
+      <td style="font-family:var(--sans)">${escapeHTML(m.merchant)}</td>
+      <td>${m.chargebacks}</td>
+      <td>$${(m.exposure ?? m.chargebackExposure).toLocaleString()}</td>
+      <td style="color:${(m.rate ?? m.chargebackRate)>50?'var(--high)':(m.rate ?? m.chargebackRate)>20?'var(--med)':'var(--low)'}">${m.rate ?? m.chargebackRate}%</td>
+    </tr>`).join("");
+
+  renderTxnTable(allTxns);
+  renderCharts(r);
+  document.getElementById("results").style.display = "block";
+  document.getElementById("results").scrollIntoView({ behavior: "smooth" });
+}
+
+function destroyCharts() {
+  Object.keys(chartInstances).forEach(key => {
+    if (chartInstances[key]) { chartInstances[key].destroy(); }
+    delete chartInstances[key];
+  });
+  compareMode = "merchant";
+  const m = document.getElementById("cmpMerchant");
+  const c = document.getElementById("cmpCountry");
+  if (m) m.classList.add("active");
+  if (c) c.classList.remove("active");
+}
+
+function renderCharts(r) {
+  if (typeof Chart === "undefined") return;
+  destroyCharts();
+
+  const periods = (r.timeSeriesReport?.periods || []).slice(-12);
+  const trendCtx = document.getElementById("chartTrend");
+  if (trendCtx && periods.length) {
+    chartInstances.trend = new Chart(trendCtx, {
+      type: "line",
+      data: {
+        labels: periods.map(p => p.period || p.label),
+        datasets: [{
+          label: "Chargeback %",
+          data: periods.map(p => p.chargebackRate ?? p.chargebackRatePercent ?? 0),
+          borderColor: "#bd3426",
+          tension: 0.3,
+          fill: false
+        }]
+      },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+    });
+  }
+
+  const dist = r.portfolioSummary?.riskDistribution || {};
+  const riskCtx = document.getElementById("chartRisk");
+  if (riskCtx) {
+    const critical = typeof dist.CRITICAL === "object" ? dist.CRITICAL.count : dist.CRITICAL || 0;
+    const high = typeof dist.HIGH === "object" ? dist.HIGH.count : dist.HIGH || 0;
+    const med = typeof dist.MEDIUM === "object" ? dist.MEDIUM.count : dist.MEDIUM || 0;
+    const low = typeof dist.LOW === "object" ? dist.LOW.count : dist.LOW || 0;
+    chartInstances.risk = new Chart(riskCtx, {
+      type: "doughnut",
+      data: {
+        labels: ["Critical", "High", "Medium", "Low"],
+        datasets: [{ data: [critical, high, med, low], backgroundColor: ["#8b1a12", "#bd3426", "#b76710", "#1f7a4b"] }]
+      },
+      options: { responsive: true, maintainAspectRatio: false }
+    });
+  }
+
+  const countries = (r.countryBreakdown || []).slice(0, 8);
+  const countryCtx = document.getElementById("chartCountries");
+  if (countryCtx && countries.length) {
+    chartInstances.countries = new Chart(countryCtx, {
+      type: "bar",
+      data: {
+        labels: countries.map(c => c.countryDisplay || c.country),
+        datasets: [{
+          label: "Chargeback %",
+          data: countries.map(c => c.chargebackRate ?? c.rate ?? 0),
+          backgroundColor: "#191713"
+        }]
+      },
+      options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+    });
+  }
+
+  const reasons = (r.reasonCodeReport?.categories || []).filter(c => c.count > 0);
+  const reasonCtx = document.getElementById("chartReasons");
+  if (reasonCtx) {
+    chartInstances.reasons = new Chart(reasonCtx, {
+      type: "pie",
+      data: {
+        labels: reasons.length ? reasons.map(c => c.category || c.name) : ["No reason codes"],
+        datasets: [{
+          data: reasons.length ? reasons.map(c => c.count) : [1],
+          backgroundColor: ["#bd3426", "#b76710", "#1f7a4b", "#817a70", "#302b25"]
+        }]
+      },
+      options: { responsive: true, maintainAspectRatio: false }
+    });
+  }
+}
+
+async function loadApiKeys() {
+  try {
+    const res = await fetch(`${API_BASE}/api/keys`, { headers: authHeaders() });
+    const data = await res.json();
+    document.getElementById("apiKeysList").innerHTML = (data.keys || []).map(k =>
+      `<div>${escapeHTML(k.label)} · ${escapeHTML(k.key_prefix)}… · ${escapeHTML(k.created_at)}</div>`
+    ).join("") || "<div>No keys yet</div>";
+  } catch { /* ignore */ }
+}
+
+async function createApiKey() {
+  const res = await fetch(`${API_BASE}/api/keys`, {
+    method: "POST",
+    headers: authHeaders(),
+    body: JSON.stringify({ label: "webhook" })
+  });
+  const data = await res.json();
+  if (!res.ok) {
+    setStatus(data.error || "Could not create key", "error");
+    return;
+  }
+  const el = document.getElementById("newApiKey");
+  el.classList.remove("hidden");
+  el.textContent = `New key (copy now): ${data.key}`;
+  loadApiKeys();
+}
+
+async function downloadExport(format) {
+  if (!currentReportId) return;
+  const accept = (format === "csv" || format === "ml-csv") ? "text/csv" : "application/json";
+  const res = await fetch(`${API_BASE}/api/reports/${currentReportId}/export?format=${format}`, {
+    headers: authHeaders({ Accept: accept })
+  });
+  if (!res.ok) {
+    setStatus(`Export failed: ${res.status}`, "error");
+    return;
+  }
+  const blob = await res.blob();
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  const ext = format === "ml-csv" ? "csv" : format;
+  a.download = format === "ml-csv" ? `coinflow-ml-dataset-${currentReportId}.csv` : `coinflow-report.${ext}`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+async function downloadMlExport() {
+  if (!currentReportId) return;
+  await downloadExport("ml-csv");
+  const dictRes = await fetch(`${API_BASE}/api/reports/${currentReportId}/export?format=ml-dictionary`, {
+    headers: authHeaders({ Accept: "application/json" })
+  });
+  if (!dictRes.ok) {
+    setStatus(`ML dictionary export failed: ${dictRes.status}`, "error");
+    return;
+  }
+  const blob = await dictRes.blob();
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "coinflow-ml-data-dictionary.json";
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+// ── Filter bar ─────────────────────────────────────────────
+let activeFilters = { merchant: "", country: "", risk: "", method: "", cb: "" };
+
+function populateFilterDropdowns(txns) {
+  const merchants = [...new Set(txns.map(t => t.merchant))].sort();
+  const countries = [...new Set(txns.map(t => t.country))].sort();
+  const methods   = [...new Set(txns.map(t => t.method))].sort();
+
+  const fill = (id, values) => {
+    const el = document.getElementById(id);
+    const cur = el.value;
+    el.innerHTML = '<option value="">All</option>';
+    values.forEach(v => {
+      const o = document.createElement("option");
+      o.value = v; o.textContent = v;
+      if (v === cur) o.selected = true;
+      el.appendChild(o);
+    });
+  };
+  fill("fMerchant", merchants);
+  fill("fCountry",  countries);
+  fill("fMethod",   methods);
+}
+
+function applyResultFilters() {
+  activeFilters = {
+    merchant: document.getElementById("fMerchant").value,
+    country:  document.getElementById("fCountry").value,
+    risk:     document.getElementById("fRisk2").value,
+    method:   document.getElementById("fMethod").value,
+    cb:       document.getElementById("fCb").value
+  };
+  const filtered = allTxns.filter(t => {
+    if (activeFilters.merchant && t.merchant !== activeFilters.merchant) return false;
+    if (activeFilters.country  && t.country  !== activeFilters.country)  return false;
+    if (activeFilters.risk     && t.riskLevel !== activeFilters.risk)     return false;
+    if (activeFilters.method   && t.method   !== activeFilters.method)    return false;
+    if (activeFilters.cb === "yes" && !t.chargeback)  return false;
+    if (activeFilters.cb === "no"  &&  t.chargeback)  return false;
+    return true;
+  });
+  const active = Object.values(activeFilters).filter(Boolean).length;
+  document.getElementById("filterCount").textContent = active
+    ? `${filtered.length} of ${allTxns.length} transactions`
+    : `${allTxns.length} transactions`;
+  renderTxnTable(filtered);
+}
+
+function resetResultFilters() {
+  ["fMerchant","fCountry","fRisk2","fMethod","fCb"].forEach(id => {
+    document.getElementById(id).value = "";
+  });
+  activeFilters = { merchant:"", country:"", risk:"", method:"", cb:"" };
+  document.getElementById("filterCount").textContent = `${allTxns.length} transactions`;
+  renderTxnTable(allTxns);
+}
+
+// ── Comparison charts ───────────────────────────────────────
+let compareMode = "merchant";
+
+function setCompareMode(mode) {
+  compareMode = mode;
+  document.getElementById("cmpMerchant").classList.toggle("active", mode === "merchant");
+  document.getElementById("cmpCountry").classList.toggle("active",  mode === "country");
+  if (reportData) renderComparisonCharts(reportData);
+}
+
+function renderComparisonCharts(r) {
+  const isMerchant = compareMode === "merchant";
+  const source     = isMerchant ? r.merchantBreakdown : r.countryBreakdown;
+  const labelField = isMerchant ? "merchant" : "country";
+  const label      = isMerchant ? "Merchant" : "Country";
+
+  const top = source.slice(0, 8);
+  const labels    = top.map(d => d[labelField]);
+  const cbRates   = top.map(d => d.chargebackRate ?? d.rate ?? 0);
+  const volumes   = top.map(d => d.totalVolume ?? d.totalVolumeUSD ?? d.volume ?? 0);
+  const cbCounts  = top.map(d => d.chargebacks ?? 0);
+  const cleanCounts = top.map(d => (d.totalTransactions ?? d.total ?? 0) - (d.chargebacks ?? 0));
+
+  const rateColor = "#bd3426";
+  const volColor  = "#191713";
+
+  document.getElementById("cmpBarTitle").textContent    = `Chargeback rate by ${label.toLowerCase()}`;
+  document.getElementById("cmpVolumeTitle").textContent = `Transaction volume by ${label.toLowerCase()}`;
+  document.getElementById("cmpStackTitle").textContent  = `Chargebacks vs clean — per ${label.toLowerCase()}`;
+
+  // Bar — CB rate
+  if (chartInstances.cmpBar) chartInstances.cmpBar.destroy();
+  const barCtx = document.getElementById("chartCmpBar");
+  if (barCtx) {
+    chartInstances.cmpBar = new Chart(barCtx, {
+      type: "bar",
+      data: {
+        labels,
+        datasets: [{
+          label: "CB Rate %",
+          data: cbRates,
+          backgroundColor: cbRates.map(r => r >= 20 ? "#bd3426cc" : r >= 5 ? "#b76710cc" : "#1f7a4bcc"),
+          borderRadius: 4
+        }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => `${ctx.parsed.y}% chargeback rate` } } },
+        scales: { x: { grid: { display: false } }, y: { beginAtZero: true, ticks: { callback: v => v + "%" } } }
+      }
+    });
+  }
+
+  // Bar — volume
+  if (chartInstances.cmpVolume) chartInstances.cmpVolume.destroy();
+  const volCtx = document.getElementById("chartCmpVolume");
+  if (volCtx) {
+    chartInstances.cmpVolume = new Chart(volCtx, {
+      type: "bar",
+      data: {
+        labels,
+        datasets: [{
+          label: "Volume (USD)",
+          data: volumes,
+          backgroundColor: volColor + "cc",
+          borderRadius: 4
+        }]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => "$" + ctx.parsed.y.toLocaleString() } } },
+        scales: { x: { grid: { display: false } }, y: { beginAtZero: true, ticks: { callback: v => "$" + (v >= 1000 ? (v/1000).toFixed(0) + "k" : v) } } }
+      }
+    });
+  }
+
+  // Stacked bar — chargebacks vs clean
+  if (chartInstances.cmpStack) chartInstances.cmpStack.destroy();
+  const stackCtx = document.getElementById("chartCmpStack");
+  if (stackCtx) {
+    chartInstances.cmpStack = new Chart(stackCtx, {
+      type: "bar",
+      data: {
+        labels,
+        datasets: [
+          { label: "Chargebacks", data: cbCounts, backgroundColor: "#bd342699", borderRadius: 0 },
+          { label: "Clean",       data: cleanCounts, backgroundColor: "#1f7a4b55", borderRadius: 0 }
+        ]
+      },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { legend: { position: "top" } },
+        scales: {
+          x: { stacked: true, grid: { display: false } },
+          y: { stacked: true, beginAtZero: true }
+        }
+      }
+    });
+  }
+}
+
+function renderNetworkThresholds(nt) {
+  if (!nt) return;
+  const networks = [
+    { key: "visa",       label: "Visa",       color: "#1a1f71" },
+    { key: "mastercard", label: "Mastercard", color: "#eb001b" },
+    { key: "amex",       label: "Amex",       color: "#007bc1" }
+  ];
+  document.getElementById("thresholdNetworks").innerHTML = networks.map(({ key, label }) => {
+    const n = nt[key];
+    if (!n) return "";
+    const maxScale = n.excessiveThreshold * 100 * 1.4; // scale track to 140% of excessive
+    const fillPct  = Math.min((n.current / maxScale) * 100, 100);
+    const monPct   = Math.min((n.monitoringThreshold * 100 / maxScale) * 100, 100);
+    const excPct   = Math.min((n.excessiveThreshold  * 100 / maxScale) * 100, 100);
+    const fillClass = n.status === "EXCESSIVE" ? "excessive" : n.status === "MONITORING" ? "monitoring" : "safe";
+    const bpsLabel  = n.bpsFromMonitoring > 0
+      ? `${n.bpsFromMonitoring.toFixed(2)}% below monitoring threshold`
+      : `${Math.abs(n.bpsFromMonitoring).toFixed(2)}% ABOVE monitoring threshold`;
+    return `
+      <div class="threshold-network">
+        <div class="threshold-network-name">${escapeHTML(label)} <span class="threshold-status-pill ${n.status}">${n.status}</span></div>
+        <div class="threshold-track">
+          <div class="threshold-fill ${fillClass}" style="width:${fillPct}%"></div>
+          <div class="threshold-marker" style="left:${monPct}%" title="Monitoring ${(n.monitoringThreshold*100).toFixed(1)}%"></div>
+          <div class="threshold-marker excessive" style="left:${excPct}%" title="Excessive ${(n.excessiveThreshold*100).toFixed(1)}%"></div>
+        </div>
+        <div class="threshold-labels">
+          <span>${n.current}%</span>
+          <span>Mon. ${(n.monitoringThreshold*100).toFixed(1)}%</span>
+          <span>Exc. ${(n.excessiveThreshold*100).toFixed(1)}%</span>
+        </div>
+        <div class="threshold-bps">${bpsLabel}</div>
+      </div>`;
+  }).join("");
+}
+
+function renderRoiPanel(roi) {
+  if (!roi) return;
+  document.getElementById("roiCbVolume").textContent  = "$" + roi.totalChargebackVolume.toLocaleString();
+  document.getElementById("roiFeesEst").textContent   = "$" + roi.estimatedDisputeFees.toLocaleString();
+  document.getElementById("roiTotalLoss").textContent = "$" + roi.estimatedTotalLoss.toLocaleString();
+  document.getElementById("roiPerDollar").textContent = `$${roi.fraudMultiplier.toFixed(2)}`;
+}
+
+// ── ROI Calculator (client-side; mirrors lib/roi-calculator.js) ──
+const ROI_DEFAULT_AVG_FEE = 35;
+const ROI_DEFAULT_MULTIPLIER = 2.8;
+
+function normalizeRoiPreventionRate(value) {
+  const n = Number(value);
+  if (!Number.isFinite(n) || n < 0) return 0;
+  return n > 1 ? Math.min(1, n / 100) : Math.min(1, n);
+}
+
+function calculateRoiClient(raw) {
+  const totalChargebackAmount = Number(raw.totalChargebackAmount) || 0;
+  const numberOfChargebacks = Number(raw.numberOfChargebacks) || 0;
+  const averageChargebackFee = Number(raw.averageChargebackFee ?? ROI_DEFAULT_AVG_FEE);
+  const fraudLossMultiplier = Number(raw.fraudLossMultiplier ?? ROI_DEFAULT_MULTIPLIER);
+  const productCost = Number(raw.productCost) || 0;
+  const preventionRate = normalizeRoiPreventionRate(raw.preventionRate);
+
+  const currentDirectChargebackLoss = totalChargebackAmount;
+  const currentDisputeFees = numberOfChargebacks * averageChargebackFee;
+  const estimatedTotalFraudCost =
+    totalChargebackAmount * fraudLossMultiplier + currentDisputeFees;
+  const estimatedPreventableLoss = estimatedTotalFraudCost * preventionRate;
+  const netSavings = estimatedPreventableLoss - productCost;
+  const roiMultiple =
+    productCost > 0 ? estimatedPreventableLoss / productCost : null;
+
+  return {
+    currentDirectChargebackLoss,
+    currentDisputeFees,
+    estimatedTotalFraudCost,
+    estimatedPreventableLoss,
+    netSavings,
+    roiMultiple
+  };
+}
+
+function readRoiCalculatorInputs() {
+  return {
+    totalTransactionVolume: Number(document.getElementById("roiTotalVolume").value) || 0,
+    totalChargebackAmount: Number(document.getElementById("roiCbAmount").value) || 0,
+    numberOfChargebacks: Number(document.getElementById("roiCbCount").value) || 0,
+    averageChargebackFee: Number(document.getElementById("roiAvgFee").value) || ROI_DEFAULT_AVG_FEE,
+    fraudLossMultiplier: Number(document.getElementById("roiMultiplier").value) || ROI_DEFAULT_MULTIPLIER,
+    productCost: Number(document.getElementById("roiProductCost").value) || 0,
+    preventionRate: Number(document.getElementById("roiPrevention").value) || 0
+  };
+}
+
+function setRoiCalculatorInputs(defaults) {
+  if (!defaults) return;
+  const set = (id, val) => {
+    const el = document.getElementById(id);
+    if (el != null && val != null && val !== "") el.value = val;
+  };
+  set("roiTotalVolume", defaults.totalTransactionVolume);
+  set("roiCbAmount", defaults.totalChargebackAmount);
+  set("roiCbCount", defaults.numberOfChargebacks);
+  set("roiAvgFee", defaults.averageChargebackFee ?? ROI_DEFAULT_AVG_FEE);
+  set("roiMultiplier", defaults.fraudLossMultiplier ?? ROI_DEFAULT_MULTIPLIER);
+  set("roiProductCost", defaults.productCost ?? 0);
+  const prev = defaults.preventionRate;
+  set(
+    "roiPrevention",
+    prev != null && prev <= 1 && prev > 0 ? prev * 100 : prev ?? 0
+  );
+}
+
+function prefillRoiCalculatorFromReport(report) {
+  const defaults =
+    report.roiCalculatorDefaults ||
+    buildRoiDefaultsFromReportClient(report);
+  setRoiCalculatorInputs(defaults);
+  recalcRoiCalculator();
+}
+
+function buildRoiDefaultsFromReportClient(report) {
+  const ps = report.portfolioSummary || {};
+  const roiPanel = report.roiPanel || {};
+  const chargebacks = (report.transactions || []).filter(t => t.chargeback);
+  const cbSum = chargebacks.reduce((s, t) => s + (Number(t.amount) || 0), 0);
+  return {
+    totalTransactionVolume: ps.totalVolumeUSD ?? 0,
+    totalChargebackAmount:
+      roiPanel.totalChargebackVolume ?? parseFloat(cbSum.toFixed(2)),
+    numberOfChargebacks: ps.chargebackCount ?? chargebacks.length,
+    averageChargebackFee: roiPanel.avgDisputeFee ?? ROI_DEFAULT_AVG_FEE,
+    fraudLossMultiplier: roiPanel.fraudMultiplier ?? ROI_DEFAULT_MULTIPLIER,
+    productCost: 0,
+    preventionRate: 0
+  };
+}
+
+function formatRoiUsd(n) {
+  return "$" + Math.round(n).toLocaleString();
+}
+
+function recalcRoiCalculator() {
+  const result = calculateRoiClient(readRoiCalculatorInputs());
+  document.getElementById("roiOutTotalLoss").textContent =
+    formatRoiUsd(result.estimatedTotalFraudCost);
+  document.getElementById("roiOutLossBreakdown").textContent =
+    `Direct ${formatRoiUsd(result.currentDirectChargebackLoss)} · Fees ${formatRoiUsd(result.currentDisputeFees)}`;
+  document.getElementById("roiOutPreventable").textContent =
+    formatRoiUsd(result.estimatedPreventableLoss);
+  const netEl = document.getElementById("roiOutNetSavings");
+  netEl.textContent = formatRoiUsd(result.netSavings);
+  netEl.classList.toggle("positive", result.netSavings >= 0);
+  netEl.classList.toggle("danger", result.netSavings < 0);
+  if (result.netSavings < 0) netEl.style.color = "var(--high)";
+  else netEl.style.color = "";
+
+  const multEl = document.getElementById("roiOutMultiple");
+  if (result.roiMultiple == null || !Number.isFinite(result.roiMultiple)) {
+    multEl.textContent = "N/A";
+  } else {
+    multEl.textContent = result.roiMultiple.toFixed(1) + "x";
+  }
+  if (reportData) renderEnterpriseProof(reportData);
+}
+
+function renderDisputeWindowPanel(dw) {
+  const items = [
+    ...(dw.exceeded || []).map(x => ({ label: `${x.id} · ${x.days}d`, tone: "high" })),
+    ...(dw.nearLimit || []).map(x => ({ label: `${x.id} · ${x.days}d near limit`, tone: "med" })),
+    ...(dw.invalid || []).map(x => ({ label: `${x.id} · invalid date order`, tone: "high" }))
+  ];
+  document.getElementById("disputeWindowPanel").innerHTML = items.length
+    ? items.map(i => `<div class="signal-row"><div class="signal-title" style="color:var(--${i.tone})">${escapeHTML(i.label)}</div></div>`).join("")
+    : `<div class="empty-state">No dispute window issues</div>`;
+}
+
+function renderReasonNetworkPanel(report) {
+  const mismatches = (report.validations || []).filter(v => v.status === "mismatch").slice(0, 6);
+  document.getElementById("reasonNetworkPanel").innerHTML = mismatches.length
+    ? mismatches.map(v => `<div class="signal-row"><div class="signal-title">${escapeHTML(v.id)} · ${escapeHTML(v.code)}</div><div class="signal-meta">Network ${escapeHTML(v.network)} — expected ${(v.expectedNetworks || []).join(", ")}</div></div>`).join("")
+    : `<div class="empty-state">No reason/network mismatches</div>`;
+}
+
+function fmtSimPct(value) {
+  if (value == null || Number.isNaN(value)) return "—";
+  return (value * 100).toFixed(1) + "%";
+}
+
+function renderThresholdSimulator(sim) {
+  const body = document.getElementById("thresholdSimulatorBody");
+  const chartWrap = document.querySelector("#thresholdSimulatorSection .chart-card");
+  if (!body) return;
+
+  if (!sim || !sim.available) {
+    body.innerHTML = `<div class="threshold-sim-unavail">${escapeHTML(sim?.unavailableReason || "Validation metrics unavailable because this dataset does not include actual chargeback outcomes.")}</div>`;
+    if (chartWrap) chartWrap.style.display = "none";
+    if (chartInstances.thresholdSim) {
+      chartInstances.thresholdSim.destroy();
+      delete chartInstances.thresholdSim;
+    }
+    return;
+  }
+
+  if (chartWrap) chartWrap.style.display = "";
+  const rec = sim.recommendations || {};
+  const recCard = (title, item, metricKey, metricLabel) => {
+    if (!item) return `<div class="threshold-sim-rec"><h4>${escapeHTML(title)}</h4><div class="rec-threshold">—</div></div>`;
+    const metricVal = item[metricKey];
+    return `
+      <div class="threshold-sim-rec">
+        <h4>${escapeHTML(title)}</h4>
+        <div class="rec-threshold">≥ ${item.threshold}</div>
+        <div class="rec-detail">${metricLabel}: ${fmtSimPct(metricVal)} · flagged ${item.transactionsFlagged ?? "—"}</div>
+      </div>`;
+  };
+
+  const defaultT = sim.defaultThreshold ?? 65;
+  const tableRows = (sim.rows || []).map(row => {
+    const isDefault = row.threshold === defaultT;
+    return `<tr class="${isDefault ? "row-default" : ""}">
+      <td>${row.threshold}</td>
+      <td>${fmtSimPct(row.precision)}</td>
+      <td>${fmtSimPct(row.recall)}</td>
+      <td>${fmtSimPct(row.accuracy)}</td>
+      <td>${fmtSimPct(row.falsePositiveRate)}</td>
+      <td>${fmtSimPct(row.falseNegativeRate)}</td>
+      <td>${fmtSimPct(row.f1)}</td>
+      <td>${row.transactionsFlagged ?? "—"}</td>
+      <td>${row.estimatedChargebacksCaught ?? "—"}</td>
+      <td>${row.estimatedCleanIncorrectlyFlagged ?? "—"}</td>
+    </tr>`;
+  }).join("");
+
+  body.innerHTML = `
+    <div class="threshold-sim-recs">
+      ${recCard("Max recall", rec.maxRecall, "recall", "Recall")}
+      ${recCard("Max precision", rec.maxPrecision, "precision", "Precision")}
+      ${recCard("Balanced F1", rec.balancedF1, "f1", "F1")}
+    </div>
+    <div class="threshold-sim-table-wrap">
+      <table class="threshold-sim-table">
+        <thead>
+          <tr>
+            <th>Threshold</th>
+            <th>Precision</th>
+            <th>Recall</th>
+            <th>Accuracy</th>
+            <th>FPR</th>
+            <th>FNR</th>
+            <th>F1</th>
+            <th>Flagged</th>
+            <th>CB caught</th>
+            <th>Clean flagged</th>
+          </tr>
+        </thead>
+        <tbody>${tableRows}</tbody>
+      </table>
+    </div>
+    <p style="font-family:var(--mono);font-size:10px;color:var(--muted);margin:0;">Score ≥ threshold → predicted risky. Metrics computed on rows with definitive chargeback labels.</p>
+  `;
+
+  if (typeof Chart === "undefined") return;
+  const ctx = document.getElementById("chartThresholdSim");
+  if (!ctx || !(sim.rows || []).length) return;
+  if (chartInstances.thresholdSim) chartInstances.thresholdSim.destroy();
+  const labels = sim.rows.map(r => r.threshold);
+  chartInstances.thresholdSim = new Chart(ctx, {
+    type: "line",
+    data: {
+      labels,
+      datasets: [
+        { label: "Precision", data: sim.rows.map(r => (r.precision ?? 0) * 100), borderColor: "#1f7a4b", tension: 0.25 },
+        { label: "Recall", data: sim.rows.map(r => (r.recall ?? 0) * 100), borderColor: "#bd3426", tension: 0.25 },
+        { label: "F1", data: sim.rows.map(r => (r.f1 ?? 0) * 100), borderColor: "#b76710", tension: 0.25 }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      scales: {
+        x: { title: { display: true, text: "Threshold" } },
+        y: { min: 0, max: 100, title: { display: true, text: "%" } }
+      }
+    }
+  });
+}
+
+function renderVelocityClusterPanel(report) {
+  const columnHits = (report.velocityViolations || []).filter(v => v.type === "velocity_column").slice(0, 5);
+  const clusters = (report.topClusters || []).slice(0, 5);
+  const rows = [
+    ...columnHits.map(v => ({
+      title: `${(v.transactions || [])[0] || "—"} · ${escapeHTML(v.merchant || "")}`,
+      meta: `${v.count} txns in 24h (reported velocity)`
+    })),
+    ...clusters.map(c => ({
+      title: escapeHTML(c.merchant),
+      meta: `${c.transactionCount} txns · $${Number(c.volume).toLocaleString()} · ${c.windowDays}d window`
+    }))
+  ];
+  document.getElementById("velocityClusterPanel").innerHTML = rows.length
+    ? rows.map(r => `<div class="signal-row"><div class="signal-title">${r.title}</div><div class="signal-meta">${r.meta}</div></div>`).join("")
+    : `<div class="empty-state">No merchant velocity clusters</div>`;
+}
+
+function renderTrendWatch(timeSeries) {
+  const trends = [
+    ...(timeSeries.worseningMerchants || []).map(t => ({ ...t, label: "Merchant" })),
+    ...(timeSeries.worseningCountries || []).map(t => ({ ...t, label: "Country" }))
+  ].slice(0, 6);
+
+  document.getElementById("trendWatchList").innerHTML = trends.length ? trends.map(t => `
+    <div class="signal-row">
+      <div class="signal-title">
+        <span>${escapeHTML(t.name)}</span>
+        <span style="color:var(--high);">${escapeHTML(t.label)}</span>
+      </div>
+      <div class="signal-meta">
+        ${escapeHTML(t.previousPeriod || "prior")} ${t.previousRate ?? 0}% → ${escapeHTML(t.currentPeriod)} ${t.currentRate ?? 0}% · +${t.deltaPctPoints ?? 0} pts
+      </div>
+    </div>
+  `).join("") : `<div class="empty-state">No worsening trend detected yet. More dated history will make this stronger.</div>`;
+}
+
+function renderMerchantBaselines(report) {
+  const rows = (report.topAnomalies || report.merchants || []).slice(0, 8);
+  document.getElementById("baselineTable").innerHTML = rows.length ? rows.map(m => `
+    <tr>
+      <td style="font-family:var(--sans)">${escapeHTML(m.merchant)}</td>
+      <td>${m.transactionCount}</td>
+      <td style="color:${m.chargebackRate>=20?'var(--high)':m.chargebackRate>0?'var(--med)':'var(--low)'}">${m.chargebackRate}%</td>
+      <td>$${Number(m.maxAmount || 0).toLocaleString()}</td>
+      <td>${(m.flags || []).slice(0,2).map(f => `<span class="flag-tag">${escapeHTML(f)}</span>`).join("") || `<span style="color:var(--muted)">—</span>`}</td>
+    </tr>
+  `).join("") : `<tr><td colspan="5" class="empty-state">No merchant baseline anomalies detected</td></tr>`;
+}
+
+function renderDataCoverage(dataCoverage) {
+  const details = dataCoverage.details || {};
+  const labels = {
+    coreTransaction: "Core transaction",
+    merchantHistory: "Merchant history",
+    chargebackReasons: "Reason codes",
+    binIntelligence: "BIN intelligence",
+    identityFingerprinting: "Device/IP/customer"
+  };
+  const entries = Object.entries(labels);
+
+  document.getElementById("dataCoverageGrid").innerHTML = entries.map(([key, label]) => {
+    const item = details[key] || { available: false, presentFields: [], missingFields: [] };
+    return `
+      <div class="signal-pill-card">
+        <strong>${escapeHTML(label)}</strong>
+        <span>${item.available ? "Available" : "Missing"} · ${escapeHTML((item.presentFields || []).join(", ") || "no fields detected")}</span>
+      </div>
+    `;
+  }).join("");
+}
+
+function renderReasonCodes(report) {
+  const card = document.getElementById("reasonCodeCard");
+  const categories = (report.categories || []).filter(c => c.category !== "UNKNOWN" || c.chargebacks > 0);
+  card.style.display = report.available ? "block" : "none";
+  document.getElementById("reasonCodeTable").innerHTML = categories.length ? categories.map(c => `
+    <tr>
+      <td style="font-family:var(--sans)">${escapeHTML(c.category.replaceAll("_", " "))}</td>
+      <td>${c.count}</td>
+      <td>${c.chargebacks}</td>
+      <td style="color:${c.chargebackRate>=20?'var(--high)':c.chargebackRate>0?'var(--med)':'var(--low)'}">${c.chargebackRate}%</td>
+    </tr>
+  `).join("") : `<tr><td colspan="4" class="empty-state">No reason-code data detected</td></tr>`;
+}
+
+function prioritizeFlags(flags = []) {
+  const priority = [
+    "CHARGEBACK_REPORTED",
+    "MERCHANT_CHARGEBACK_RATE_SPIKE",
+    "MERCHANT_CHARGEBACK_RATE_HIGH",
+    "MERCHANT_AMOUNT_SPIKE",
+    "BIN_COUNTRY_MISMATCH",
+    "IP_BILLING_COUNTRY_MISMATCH",
+    "DISPUTE_WINDOW_EXCEEDED",
+    "REASON_CODE_NETWORK_MISMATCH",
+    "DISPUTE_LOST_WITH_REFUND",
+    "MERCHANT_VELOCITY_HIGH_24H",
+    "VELOCITY_VIOLATION",
+    "POTENTIAL_DUPLICATE"
+  ];
+  return [...flags].sort((a, b) => {
+    const ai = priority.includes(a) ? priority.indexOf(a) : priority.length;
+    const bi = priority.includes(b) ? priority.indexOf(b) : priority.length;
+    return ai - bi || a.localeCompare(b);
+  }).slice(0, 5);
+}
+
+const SCORE_BREAKDOWN_LABELS = {
+  countryRisk: "Country",
+  amountRisk: "Amount",
+  paymentMethodRisk: "Payment method",
+  integrityRisk: "Integrity",
+  merchantBaselineRisk: "Merchant baseline",
+  velocityRisk: "Velocity",
+  chargebackHistoryRisk: "Chargeback / dispute",
+  optionalIdentityRisk: "Identity signals"
+};
+
+function formatScoreBreakdownHtml(sb) {
+  if (!sb) return "";
+  return Object.entries(sb)
+    .filter(([, v]) => v > 0)
+    .map(([k, v]) => `<span class="txn-breakdown-cat">${escapeHTML(SCORE_BREAKDOWN_LABELS[k] || k)}: +${v}</span>`)
+    .join("");
+}
+
+function renderCountryIntelligence(ci) {
+  const noteEl = document.getElementById("countryIntelNote");
+  const bodyEl = document.getElementById("countryIntelBody");
+  if (!noteEl || !bodyEl) return;
+
+  ci = ci || {};
+  const countries = ci.countries || [];
+  noteEl.textContent = ci.note || "";
+
+  if (!countries.length) {
+    bodyEl.innerHTML = `<tr><td colspan="9" style="color:var(--muted);text-align:center;padding:20px;">No country data</td></tr>`;
+    return;
+  }
+
+  const confColor = (c) => c === "VERY_HIGH" ? "var(--low)" : c === "HIGH" ? "var(--low)"
+    : c === "MEDIUM" ? "var(--med)" : "var(--muted)";
+  const ptsColor = (p) => p >= 25 ? "var(--high)" : p >= 12 ? "var(--med)" : "var(--low)";
+
+  bodyEl.innerHTML = countries.map(c => {
+    const dm = c.dominantPaymentMethodRisk;
+    const methodCell = dm
+      ? `${escapeHTML(dm.method)} · ${dm.chargebackRatePercent}%${dm.applied ? ` (+${dm.riskPoints})` : ' (low vol)'}`
+      : "—";
+    const fraud = (c.dominantFraudTypes || []).length
+      ? c.dominantFraudTypes.map(f => `${escapeHTML(f.type)} (${f.ratePercent}%)`).join(", ")
+      : "—";
+    const fp = c.falsePositiveRatePercent == null ? "" : ` · FP ${c.falsePositiveRatePercent}%`;
+    return `
+    <tr>
+      <td style="font-family:var(--sans)">${escapeHTML(c.country)}${c.isoCode ? ` <span style="color:var(--muted)">${escapeHTML(c.isoCode)}</span>` : ""}</td>
+      <td><span style="font-family:var(--mono);font-size:10px;color:var(--muted)">${escapeHTML(c.region)}</span></td>
+      <td style="text-align:right">${c.transactionCount}</td>
+      <td style="text-align:right;color:${c.chargebackRatePercent>6?'var(--high)':c.chargebackRatePercent>1?'var(--med)':'var(--low)'}">${c.chargebackRatePercent}%${fp}</td>
+      <td>${methodCell}</td>
+      <td style="font-size:11px">${fraud}</td>
+      <td><span style="font-weight:600;color:${confColor(c.confidence)}">${escapeHTML(c.confidence)}</span></td>
+      <td style="text-align:right;font-weight:700;color:${ptsColor(c.finalCountryRiskPoints)}">${c.finalCountryRiskPoints}</td>
+      <td style="font-size:10px;color:var(--muted);max-width:340px">${escapeHTML(c.explanation || "")}</td>
+    </tr>`;
+  }).join("");
+}
+
+function renderTxnBreakdownPanel(t) {
+  const rules = t.triggeredRules || [];
+  const cats = formatScoreBreakdownHtml(t.scoreBreakdown);
+  const rulesList = rules.length
+    ? `<ul class="txn-breakdown-rules">${rules.map(r =>
+        `<li><strong>${escapeHTML(r.ruleName)}</strong> (+${r.pointsAdded}): ${escapeHTML(r.explanation)}</li>`
+      ).join("")}</ul>`
+    : `<div style="color:var(--muted)">No scoring rules triggered.</div>`;
+  return `<div class="txn-breakdown-panel">${cats ? `<div class="txn-breakdown-cats">${cats}</div>` : ""}${rulesList}</div>`;
+}
+
+function toggleTxnBreakdown(btn) {
+  const rowId = btn.getAttribute("data-txn-id");
+  const panel = document.getElementById(`txn-bd-${rowId}`);
+  if (!panel) return;
+  const open = !panel.classList.contains("hidden");
+  panel.classList.toggle("hidden", open);
+  btn.textContent = open ? "Score" : "Hide";
+  btn.setAttribute("aria-expanded", String(!open));
+}
+
+function renderTxnTable(txns) {
+  if (!txns.length) {
+    document.getElementById("txnTable").innerHTML = `<tr><td colspan="10" style="text-align:center;color:var(--muted);padding:32px;font-family:var(--mono);font-size:12px;">No transactions match</td></tr>`;
+    return;
+  }
+  document.getElementById("txnTable").innerHTML = txns.map(t => {
+    const txnId = escapeHTML(t.transactionId || t.id);
+    const score = t.finalRiskScore ?? t.heuristicRiskScore ?? t.riskScore;
+    const scoreColor = score>=85?"var(--critical)":score>=65?"var(--high)":score>=35?"var(--med)":"var(--low)";
+    const flags = prioritizeFlags(t.integrityFlags).map(f=>`<span class="flag-tag">${escapeHTML(f)}</span>`).join("") || "<span style='color:var(--muted);font-size:11px;font-family:var(--mono)'>—</span>";
+    return `
+    <tr data-txn-id="${txnId}">
+      <td class="td-id">${txnId}</td>
+      <td class="td-merchant">${escapeHTML(t.merchant)}</td>
+      <td class="td-country">${escapeHTML(t.country)}</td>
+      <td class="td-amount" style="text-align:right">$${t.amount.toLocaleString()}</td>
+      <td class="td-method">${escapeHTML(t.method)}</td>
+      <td><span class="risk-pill risk-${escapeHTML(t.riskLevel)}">${escapeHTML(t.riskLevel)}</span></td>
+      <td>
+        <div class="score-bar-wrap">
+          <div class="score-bar-bg"><div class="score-bar-fill" style="width:${score}%;background:${scoreColor}"></div></div>
+          <span class="score-num" title="Final risk score">${score}</span>
+        </div>
+      </td>
+      <td class="td-flags">${flags}</td>
+      <td class="td-reason">${escapeHTML(t.aiReason||"—")}</td>
+      <td>
+        <button type="button" class="txn-expand-btn" data-txn-id="${txnId}" aria-expanded="false" onclick="toggleTxnBreakdown(this)">Score</button>
+      </td>
+    </tr>
+    <tr id="txn-bd-${txnId}" class="txn-breakdown-row hidden">
+      <td colspan="10">${renderTxnBreakdownPanel(t)}</td>
+    </tr>`;
+  }).join("");
+}
+
+function filterTable() {
+  const search = document.getElementById("searchBox").value.toLowerCase();
+  const filtered = allTxns.filter(t => {
+    if (activeFilters.merchant && t.merchant !== activeFilters.merchant) return false;
+    if (activeFilters.country  && t.country  !== activeFilters.country)  return false;
+    if (activeFilters.risk     && t.riskLevel !== activeFilters.risk)     return false;
+    if (activeFilters.method   && t.method    !== activeFilters.method)   return false;
+    if (activeFilters.cb === "yes" && !t.chargeback) return false;
+    if (activeFilters.cb === "no"  &&  t.chargeback) return false;
+    if (search && ![t.id,t.merchant,t.country,t.method].some(v => String(v).toLowerCase().includes(search))) return false;
+    return true;
+  });
+  document.getElementById("filterCount").textContent = `${filtered.length} of ${allTxns.length} transactions`;
+  renderTxnTable(filtered);
+}
+
+// Drag and drop
+const ua = document.getElementById("uploadArea");
+ua.addEventListener("dragover", e => { e.preventDefault(); ua.classList.add("dragover"); });
+ua.addEventListener("dragleave", () => ua.classList.remove("dragover"));
+ua.addEventListener("drop", e => {
+  e.preventDefault(); ua.classList.remove("dragover");
+  const file = e.dataTransfer.files[0];
+  if (!file) return;
+  document.getElementById("fileInput").files = e.dataTransfer.files;
+  handleFile({ target: { files: e.dataTransfer.files } });
+});
+
+(async function init() {
+  if (authToken) {
+    const ok = await ensureAuth();
+    if (ok) checkBackendStatus();
+  } else {
+    document.getElementById("authGate").classList.remove("hidden");
+  }
+})();
+</script>
+</body>
+</html>

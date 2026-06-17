@@ -1,0 +1,27 @@
+{
+  "name": "coinflow-risk-intelligence",
+  "version": "2.0.0",
+  "description": "Coinflow chargeback risk intelligence platform",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "migrate": "node scripts/migrate.js",
+    "seed": "node scripts/seed.js",
+    "test": "node scripts/rules-fixtures-test.js && node scripts/ml-export-test.js && node scripts/roi-calculator-test.js && node scripts/scoring-feedback-test.js && node scripts/smoke-test.js",
+    "test:feedback": "node scripts/scoring-feedback-test.js",
+    "test:roi": "node scripts/roi-calculator-test.js",
+    "test:rules": "node scripts/rules-fixtures-test.js",
+    "test:ml": "node scripts/ml-export-test.js",
+    "test:ml-auto": "node scripts/ml-auto-train-test.js",
+    "test:smoke": "node scripts/smoke-test.js",
+    "ml:retrain": "node scripts/ml-retrain.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.2",
+    "uuid": "^11.0.3"
+  }
+}
