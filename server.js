@@ -6,7 +6,7 @@ const { v4: uuidv4 } = require("uuid");
 
 const { loadLocalEnv } = require("./lib/env");
 const { migrate, checkDb } = require("./lib/db");
-const { CoinflowRiskEngine } = require("./lib/engine");
+const { ChargebackRiskEngine } = require("./lib/engine");
 const {
   registerOrgAndUser,
   loginUser,
@@ -37,7 +37,7 @@ loadLocalEnv();
 migrate();
 
 const port = Number(process.env.PORT || 3000);
-const dashboardPath = path.join(__dirname, "coinflow-dashboard.html");
+const dashboardPath = path.join(__dirname, "dashboard.html");
 const allowRegistration = process.env.ALLOW_REGISTRATION !== "false";
 
 function parseUrl(req) {
@@ -151,7 +151,7 @@ function rawDataFromParsed(parsed) {
 
 function rowsFromRawData(rawData) {
   if (Array.isArray(rawData)) return rawData;
-  const engine = new CoinflowRiskEngine();
+  const engine = new ChargebackRiskEngine();
   const ing = engine._ingest(rawData, {});
   if (!ing.success) {
     if (rawData && typeof rawData === "object") {
@@ -296,7 +296,7 @@ async function handlePreflight(req, res) {
       chargebackMode: parsed.chargebackMode || "inferred",
       fieldMapOverrides: parsed.fieldMapOverrides || null
     };
-    const engine = new CoinflowRiskEngine();
+    const engine = new ChargebackRiskEngine();
     const result = engine.preflight(rawData, options);
     sendJson(res, req, result.error ? 400 : 200, result);
   } catch (err) {
@@ -349,7 +349,7 @@ async function handleAnalyze(req, res) {
       chargebackMode: parsed.chargebackMode || "inferred",
       fieldMapOverrides: parsed.fieldMapOverrides || null
     };
-    const engine = new CoinflowRiskEngine();
+    const engine = new ChargebackRiskEngine();
     let rawData;
 
     if (parsed.source === "database") {
@@ -443,7 +443,7 @@ async function handleExport(req, res, reportId, format) {
   if (format === "csv") {
     const csv = reportToCsv(found.report);
     sendText(res, req, 200, csv, "text/csv", {
-      "Content-Disposition": `attachment; filename="coinflow-report-${reportId}.csv"`
+      "Content-Disposition": `attachment; filename="chargeback-risk-report-${reportId}.csv"`
     });
     return;
   }
@@ -452,20 +452,20 @@ async function handleExport(req, res, reportId, format) {
     const rows = reportToMlRows(found.report);
     const csv = mlDatasetToCsv(rows);
     sendText(res, req, 200, csv, "text/csv", {
-      "Content-Disposition": `attachment; filename="coinflow-ml-dataset-${reportId}.csv"`
+      "Content-Disposition": `attachment; filename="chargeback-risk-dataset-${reportId}.csv"`
     });
     return;
   }
 
   if (format === "ml-dictionary") {
     sendText(res, req, 200, JSON.stringify(getMlDataDictionary(), null, 2), "application/json", {
-      "Content-Disposition": `attachment; filename="coinflow-ml-data-dictionary.json"`
+      "Content-Disposition": `attachment; filename="chargeback-risk-data-dictionary.json"`
     });
     return;
   }
 
   sendText(res, req, 200, JSON.stringify(found.report, null, 2), "application/json", {
-    "Content-Disposition": `attachment; filename="coinflow-report-${reportId}.json"`
+    "Content-Disposition": `attachment; filename="chargeback-risk-report-${reportId}.json"`
   });
 }
 
@@ -601,7 +601,7 @@ const server = http.createServer(async (req, res) => {
   const url = parseUrl(req);
 
   // Lightweight live request log (skips static dashboard + preflight noise).
-  if (req.method !== "OPTIONS" && url.pathname !== "/" && url.pathname !== "/coinflow-dashboard.html") {
+  if (req.method !== "OPTIONS" && url.pathname !== "/" && url.pathname !== "/dashboard.html") {
     const startedAt = Date.now();
     res.on("finish", () => {
       console.log(`[req] ${req.method} ${url.pathname} -> ${res.statusCode} (${Date.now() - startedAt}ms)`);
@@ -614,7 +614,7 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  if (req.method === "GET" && (url.pathname === "/" || url.pathname === "/coinflow-dashboard.html")) {
+  if (req.method === "GET" && (url.pathname === "/" || url.pathname === "/dashboard.html")) {
     fs.readFile(dashboardPath, "utf8", (err, html) => {
       if (err) {
         sendJson(res, req, 500, { error: "Dashboard file not found." });
@@ -681,13 +681,13 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(port, () => {
-  console.log(`Coinflow Risk API v2.0 running at http://localhost:${port}`);
+  console.log(`Chargeback Risk Model API v2.0 running at http://localhost:${port}`);
   const aiOff = /^(1|true|yes)$/i.test(String(process.env.COINFLOW_DISABLE_AI || ""));
   console.log(aiOff
     ? "Claude analysis DISABLED (COINFLOW_DISABLE_AI) — heuristic + country intelligence only."
     : (process.env.ANTHROPIC_API_KEY
-      ? "Claude analysis enabled."
+      ? `Claude analysis enabled (model: ${process.env.ANTHROPIC_MODEL || "claude-haiku-4-5-20251001"}).`
       : "Set ANTHROPIC_API_KEY in .env for Claude analysis."));
-  console.log(`Database: ${path.join(__dirname, process.env.DATABASE_PATH || "coinflow.db")}`);
+  console.log(`Database: ${path.join(__dirname, process.env.DATABASE_PATH || "chargeback-risk.db")}`);
   console.log(allowRegistration ? "Registration enabled." : "Registration disabled.");
 });

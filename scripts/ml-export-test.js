@@ -1,4 +1,4 @@
-const { CoinflowRiskEngine } = require("../lib/engine");
+const { ChargebackRiskEngine } = require("../lib/engine");
 const {
   ML_COLUMNS,
   buildMlDatasetRows,
@@ -7,7 +7,7 @@ const {
   reportToMlRows
 } = require("../lib/ml-dataset-export");
 
-const engine = new CoinflowRiskEngine();
+const engine = new ChargebackRiskEngine();
 let passed = 0;
 let failed = 0;
 

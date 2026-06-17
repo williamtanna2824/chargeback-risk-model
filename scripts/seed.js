@@ -5,9 +5,9 @@ const { loadLocalEnv } = require("../lib/env");
 loadLocalEnv();
 migrate();
 
-const email = process.env.SEED_EMAIL || "admin@coinflow.local";
-const password = process.env.SEED_PASSWORD || "coinflow123";
-const orgName = process.env.SEED_ORG || "Coinflow Demo";
+const email = process.env.SEED_EMAIL || "admin@riskmodel.local";
+const password = process.env.SEED_PASSWORD || "riskmodel123";
+const orgName = process.env.SEED_ORG || "Risk Model Demo";
 
 try {
   const { token, user, org } = registerOrgAndUser({ orgName, email, password });

@@ -39,15 +39,15 @@ function assert(name, cond) {
 }
 
 async function run() {
-  console.log("Coinflow smoke tests\n");
+  console.log("Chargeback Risk Model smoke tests\n");
 
   const health = await request("GET", "/api/health");
   assert("health ok", health.status === 200 && health.json.version === "2.0.0");
   assert("db ok", health.json.dbOk === true);
 
   const login = await request("POST", "/api/auth/login", {
-    email: process.env.SEED_EMAIL || "admin@coinflow.local",
-    password: process.env.SEED_PASSWORD || "coinflow123"
+    email: process.env.SEED_EMAIL || "admin@riskmodel.local",
+    password: process.env.SEED_PASSWORD || "riskmodel123"
   });
   assert("login", login.status === 200 && login.json.token);
   const token = login.json.token;

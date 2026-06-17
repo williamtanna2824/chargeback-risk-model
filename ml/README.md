@@ -1,6 +1,6 @@
-# Coinflow chargeback ML pipeline
+# Chargeback risk ML pipeline
 
-This folder trains simple machine learning models that **predict whether a transaction will become a chargeback**, using the same 23-column export Coinflow already produces for analytics.
+This folder trains machine learning models that **predict whether a transaction will become a chargeback**, using the 23-column export from the Chargeback Risk Model platform.
 
 Nothing here changes the Node.js app. Python runs only under `ml/`.
 

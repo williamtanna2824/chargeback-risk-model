@@ -1,7 +1,7 @@
 {
-  "name": "coinflow-risk-intelligence",
+  "name": "chargeback-risk-model",
   "version": "2.0.0",
-  "description": "Coinflow chargeback risk intelligence platform",
+  "description": "Chargeback risk model — explainable scoring, validation metrics, and ML export",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

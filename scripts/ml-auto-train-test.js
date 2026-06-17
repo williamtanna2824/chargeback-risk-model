@@ -1,5 +1,5 @@
 const { assessReportForTraining } = require("../lib/ml-auto-train");
-const { CoinflowRiskEngine } = require("../lib/engine");
+const { ChargebackRiskEngine } = require("../lib/engine");
 
 let passed = 0;
 let failed = 0;
@@ -9,7 +9,7 @@ function assert(name, ok) {
 }
 
 (async () => {
-  const engine = new CoinflowRiskEngine();
+  const engine = new ChargebackRiskEngine();
   const rows = Array.from({ length: 100 }, (_, i) => ({
     id: `T${i}`,
     merchant: "M",

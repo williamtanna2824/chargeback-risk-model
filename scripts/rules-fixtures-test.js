@@ -1,9 +1,9 @@
-const { CoinflowRiskEngine } = require("../lib/engine");
+const { ChargebackRiskEngine } = require("../lib/engine");
 const { buildValidationMetrics, hasChargebackLabels } = require("../lib/validation-metrics");
 const { getCountryRisk } = require("../lib/country-risk");
 const { buildThresholdSimulation } = require("../lib/threshold-simulator");
 
-const engine = new CoinflowRiskEngine();
+const engine = new ChargebackRiskEngine();
 let passed = 0;
 let failed = 0;
 
@@ -122,24 +122,24 @@ async function run() {
   const fs = require("node:fs");
   const path = require("node:path");
   const csvPath = path.join(__dirname, "..", "..", "coinflow_chargeback_risk_data.csv");
-  const partialCsv = `id,merchant,country,amount,method,date,chargeback
-TX-A,Alpha Co,US,120,Visa,2026-01-01,true
-TX-B,Beta LLC,US,85,Card,2026-01-02,false
-TX-C,Gamma Inc,GB,200,Amex,2026-01-03,
-TX-D,Delta Shop,US,45,Visa,2026-01-04,
-TX-E,Epsilon,US,90,ACH,2026-01-05,
-TX-F,Zeta Pay,US,110,Visa,2026-01-06,
-TX-G,Eta Store,US,60,Card,2026-01-07,
-TX-H,Theta Ltd,US,75,Visa,2026-01-08,
-TX-I,Iota Merch,US,95,Card,2026-01-09,
-TX-J,Kappa Co,US,130,Visa,2026-01-10,`;
+  const partialCsv = `id,merchant,country,amount,method,date
+TX-A,Alpha Co,US,120,Visa,2026-01-01
+TX-B,Beta LLC,US,85,Card,2026-01-02
+TX-C,Gamma Inc,GB,200,Amex,2026-01-03
+TX-D,Delta Shop,US,45,Visa,2026-01-04
+TX-E,Epsilon,US,90,ACH,2026-01-05
+TX-F,Zeta Pay,US,110,Visa,2026-01-06
+TX-G,Eta Store,US,60,Card,2026-01-07
+TX-H,Theta Ltd,US,75,Visa,2026-01-08
+TX-I,Iota Merch,US,95,Card,2026-01-09
+TX-J,Kappa Co,US,130,Visa,2026-01-10`;
   const partialPreflight = engine.preflight(partialCsv, { chargebackMode: "strict" });
   const dq = partialPreflight.dataQualityReport;
   assert("partial CSV dataQualityReport present", Boolean(dq));
   assert("partial CSV missing chargeback label warning", (dq.warnings || []).some(w => /chargeback label missing/i.test(w)));
   assert("partial CSV LOW or MEDIUM grade", dq.qualityGrade === "LOW" || dq.qualityGrade === "MEDIUM");
   assert("partial CSV usableRowsPercent below 90", dq.usableRowsPercent < 90);
-  assert("partial CSV 2 ML-usable rows", dq.mlTrainingUsableCount === 2);
+  assert("partial CSV 0 ML-usable rows", dq.mlTrainingUsableCount === 0);
 
   if (fs.existsSync(csvPath)) {
     const csvReport = await engine.analyze(fs.readFileSync(csvPath, "utf8"), { chargebackMode: "strict" });
@@ -151,6 +151,9 @@ TX-J,Kappa Co,US,130,Visa,2026-01-10,`;
     assert("CSV velocity column flags", csvReport.transactions.filter(t => t.integrityFlags.includes("MERCHANT_VELOCITY_HIGH_24H")).length >= 2);
     assert("CSV IP mismatch flags", csvReport.transactions.filter(t => t.integrityFlags.includes("IP_BILLING_COUNTRY_MISMATCH")).length >= 4);
     assert("CSV analyze includes dataQualityReport", Boolean(csvReport.dataQualityReport || csvReport.meta?.dataQualityReport));
+    const csvDq = csvReport.dataQualityReport || csvReport.meta?.dataQualityReport;
+    assert("CSV ML-usable rows match labeled outcomes", csvDq.mlTrainingUsableCount >= 25);
+    assert("CSV missing chargeback label percent low", csvDq.missingChargebackLabelPercent < 50);
   }
 
   const thresholdLabeledFixture = [

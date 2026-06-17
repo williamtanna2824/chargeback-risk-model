@@ -3,47 +3,47 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Coinflow — Risk Monitor</title>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<title>Chargeback Risk Model</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 :root {
-  --bg: #f6f4ef;
+  --bg: #f1f5f9;
   --white: #ffffff;
-  --border: #e6dfd3;
-  --text: #191713;
-  --muted: #817a70;
-  --soft: #fbfaf7;
-  --ink-soft: #302b25;
-  --high: #bd3426;
-  --high-bg: #fff0ed;
-  --critical: #8b1a12;
-  --critical-bg: #fde8e6;
-  --med: #b76710;
-  --med-bg: #fff6e8;
-  --low: #1f7a4b;
-  --low-bg: #eef9f2;
-  --accent: #191713;
-  --accent-soft: #efe6d8;
-  --shadow: 0 22px 70px rgba(57, 47, 35, 0.10);
-  --mono: 'IBM Plex Mono', monospace;
-  --sans: 'IBM Plex Sans', sans-serif;
+  --border: #cbd5e1;
+  --border-light: #e2e8f0;
+  --text: #0f172a;
+  --muted: #64748b;
+  --soft: #f8fafc;
+  --ink-soft: #334155;
+  --high: #dc2626;
+  --high-bg: #fef2f2;
+  --critical: #991b1b;
+  --critical-bg: #fee2e2;
+  --med: #d97706;
+  --med-bg: #fffbeb;
+  --low: #059669;
+  --low-bg: #ecfdf5;
+  --accent: #1d4ed8;
+  --accent-hover: #1e40af;
+  --accent-soft: #dbeafe;
+  --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 4px 12px rgba(15, 23, 42, 0.04);
+  --mono: 'JetBrains Mono', monospace;
+  --sans: 'Inter', system-ui, sans-serif;
 }
 
 body {
-  background:
-    radial-gradient(circle at top left, rgba(225, 205, 170, 0.35), transparent 34rem),
-    linear-gradient(180deg, #fbfaf7 0%, var(--bg) 42%, #f2eee7 100%);
+  background: var(--bg);
   color: var(--text);
   font-family: var(--sans);
   font-size: 14px;
-  line-height: 1.6;
+  line-height: 1.5;
   min-height: 100vh;
 }
 
 /* ── Layout ── */
-.page { max-width: 1180px; margin: 0 auto; padding: 28px 24px 80px; }
+.page { max-width: 1280px; margin: 0 auto; padding: 20px 24px 64px; }
 
 /* ── Header ── */
 header {
@@ -51,18 +51,23 @@ header {
   align-items: center;
   justify-content: space-between;
   gap: 18px;
-  margin-bottom: 28px;
-  padding: 14px 0 24px;
+  margin-bottom: 24px;
+  padding: 16px 20px;
+  background: var(--white);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
 }
 
 .logo {
-  font-family: var(--mono);
-  font-size: 14px;
-  font-weight: 500;
-  letter-spacing: -0.3px;
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
 }
 
-.logo span { color: var(--muted); font-weight: 300; }
+.logo span { color: var(--accent); font-weight: 600; }
 
 .tagline {
   color: var(--muted);
@@ -87,23 +92,11 @@ header {
 }
 
 .hero-copy {
-  background: rgba(255, 255, 255, 0.58);
-  border: 1px solid rgba(230, 223, 211, 0.8);
-  border-radius: 24px;
-  padding: 36px;
+  background: var(--white);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  padding: 28px;
   box-shadow: var(--shadow);
-  position: relative;
-  overflow: hidden;
-}
-
-.hero-copy::after {
-  content: "";
-  position: absolute;
-  inset: auto -110px -150px auto;
-  width: 280px;
-  height: 280px;
-  background: radial-gradient(circle, rgba(189, 52, 38, 0.12), transparent 68%);
-  pointer-events: none;
 }
 
 .eyebrow {
@@ -142,20 +135,20 @@ h1 {
 .api-pill,
 .file-chip {
   align-items: center;
-  border: 1px solid var(--border);
-  border-radius: 999px;
+  border: 1px solid var(--border-light);
+  border-radius: 4px;
   display: inline-flex;
   font-family: var(--mono);
   font-size: 11px;
   gap: 8px;
-  padding: 8px 12px;
-  background: rgba(255, 255, 255, 0.7);
+  padding: 6px 10px;
+  background: var(--soft);
   color: var(--ink-soft);
 }
 
 .api-pill {
   background: var(--white);
-  box-shadow: 0 10px 30px rgba(57, 47, 35, 0.08);
+  box-shadow: var(--shadow);
   white-space: nowrap;
 }
 
@@ -179,8 +172,8 @@ h1 {
 
 .hero-panel {
   background: var(--white);
-  border: 1px solid var(--border);
-  border-radius: 24px;
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
   box-shadow: var(--shadow);
   overflow: hidden;
 }
@@ -214,20 +207,18 @@ h1 {
 }
 
 .upload-area {
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(251, 250, 247, 0.94)),
-    repeating-linear-gradient(135deg, rgba(25, 23, 19, 0.04) 0 1px, transparent 1px 10px);
-  border: 1.5px dashed #d4c8b7;
-  border-radius: 18px;
-  padding: 34px 26px;
+  background: var(--soft);
+  border: 2px dashed var(--border);
+  border-radius: 8px;
+  padding: 32px 24px;
   text-align: center;
   cursor: pointer;
-  transition: border-color 0.15s, transform 0.15s, background 0.15s;
+  transition: border-color 0.15s, background 0.15s;
   position: relative;
 }
 
-.upload-area:hover { border-color: var(--text); transform: translateY(-1px); }
-.upload-area.dragover { border-color: var(--high); background: var(--high-bg); }
+.upload-area:hover { border-color: var(--accent); background: var(--accent-soft); }
+.upload-area.dragover { border-color: var(--accent); background: var(--accent-soft); }
 
 .upload-area input {
   position: absolute;
@@ -241,15 +232,15 @@ h1 {
 .upload-icon {
   align-items: center;
   background: var(--accent);
-  border-radius: 16px;
+  border-radius: 8px;
   color: var(--white);
   display: inline-flex;
   font-family: var(--mono);
-  font-size: 18px;
-  height: 48px;
+  font-size: 16px;
+  height: 44px;
   justify-content: center;
-  margin-bottom: 16px;
-  width: 48px;
+  margin-bottom: 14px;
+  width: 44px;
 }
 
 .upload-main { font-size: 17px; font-weight: 600; margin-bottom: 6px; letter-spacing: -0.2px; }
@@ -273,29 +264,28 @@ h1 {
 }
 
 .btn {
-  font-family: var(--mono);
-  font-size: 12px;
+  font-family: var(--sans);
+  font-size: 13px;
   font-weight: 500;
-  padding: 11px 18px;
-  border-radius: 999px;
+  padding: 10px 16px;
+  border-radius: 6px;
   border: 1px solid var(--border);
   cursor: pointer;
-  transition: all 0.15s;
+  transition: background 0.15s, border-color 0.15s;
   background: var(--white);
   color: var(--text);
-  letter-spacing: 0.3px;
 }
 
-.btn:hover { border-color: var(--text); transform: translateY(-1px); }
+.btn:hover { border-color: var(--ink-soft); background: var(--soft); }
 
 .btn-primary {
-  background: var(--text);
+  background: var(--accent);
   color: var(--white);
-  border-color: var(--text);
+  border-color: var(--accent);
 }
 
-.btn-primary:hover { opacity: 0.85; }
-.btn-primary:disabled { opacity: 0.35; cursor: not-allowed; }
+.btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
 
 .btn-sm { padding: 9px 14px; font-size: 11px; }
 
@@ -368,11 +358,11 @@ h1 {
 
 .summary-chip {
   background: var(--accent);
-  border-radius: 999px;
+  border-radius: 6px;
   color: var(--white);
   font-family: var(--mono);
   font-size: 11px;
-  padding: 9px 13px;
+  padding: 8px 12px;
   white-space: nowrap;
 }
 
@@ -386,10 +376,10 @@ h1 {
 
 .stat-cell {
   background: var(--white);
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  box-shadow: 0 14px 40px rgba(57, 47, 35, 0.06);
-  padding: 19px;
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  padding: 16px 18px;
 }
 
 .stat-cell-label {
@@ -431,10 +421,10 @@ h1 {
 /* ── Cards ── */
 .card {
   background: var(--white);
-  border: 1px solid var(--border);
-  border-radius: 18px;
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
   overflow: hidden;
-  box-shadow: 0 14px 44px rgba(57, 47, 35, 0.06);
+  box-shadow: var(--shadow);
 }
 
 .card-header {
@@ -651,19 +641,20 @@ h1 {
 }
 
 .mode-btn {
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-light);
   background: var(--white);
-  border-radius: 999px;
+  border-radius: 6px;
   padding: 8px 12px;
-  font-family: var(--mono);
-  font-size: 11px;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 500;
   cursor: pointer;
 }
 
 .mode-btn.active {
-  background: var(--text);
+  background: var(--accent);
   color: var(--white);
-  border-color: var(--text);
+  border-color: var(--accent);
 }
 
 .confidence-badge {
@@ -680,11 +671,11 @@ h1 {
 
 .data-quality-panel {
   margin-top: 14px;
-  border: 1px solid var(--border);
-  border-radius: 14px;
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
   background: var(--white);
   padding: 16px;
-  box-shadow: 0 4px 16px rgba(57, 47, 35, 0.05);
+  box-shadow: var(--shadow);
 }
 
 .data-quality-header {
@@ -916,10 +907,10 @@ td {
   display: inline-block;
   font-family: var(--mono);
   font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.5px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
   padding: 3px 8px;
-  border-radius: 999px;
+  border-radius: 4px;
 }
 
 .risk-CRITICAL { background: var(--critical-bg); color: var(--critical); font-weight: 600; }
@@ -1113,11 +1104,11 @@ td {
 
 .auth-gate {
   position: fixed; inset: 0; z-index: 1000;
-  background: rgba(246, 244, 239, 0.96);
+  background: rgba(241, 245, 249, 0.97);
   display: flex; align-items: center; justify-content: center; padding: 24px;
 }
 .auth-card {
-  background: var(--white); border: 1px solid var(--border); border-radius: 20px;
+  background: var(--white); border: 1px solid var(--border-light); border-radius: 8px;
   padding: 32px; width: 100%; max-width: 400px; box-shadow: var(--shadow);
 }
 .auth-card h2 { font-size: 22px; margin-bottom: 8px; letter-spacing: -0.5px; }
@@ -1140,7 +1131,7 @@ td {
   display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 16px 0 24px;
 }
 .chart-card {
-  background: var(--white); border: 1px solid var(--border); border-radius: 16px; padding: 16px;
+  background: var(--white); border: 1px solid var(--border-light); border-radius: 8px; padding: 16px;
 }
 .chart-card h3 { font-size: 13px; margin-bottom: 12px; color: var(--muted); font-weight: 500; }
 .chart-wrap { position: relative; height: 220px; }
@@ -1148,7 +1139,7 @@ td {
 
 /* ── Network Threshold Bar ── */
 .threshold-bar-wrap {
-  background: var(--white); border: 1px solid var(--border); border-radius: 18px;
+  background: var(--white); border: 1px solid var(--border-light); border-radius: 8px;
   padding: 20px 24px; margin-bottom: 20px;
   box-shadow: 0 14px 44px rgba(57,47,35,0.06);
 }
@@ -1459,8 +1450,8 @@ td {
 
 <div id="authGate" class="auth-gate">
   <div class="auth-card">
-    <h2>Coinflow Risk Monitor</h2>
-    <p>Sign in to run chargeback analysis. Local demo: admin@coinflow.local / coinflow123</p>
+    <h2>Chargeback Risk Model</h2>
+    <p>Sign in to run chargeback analysis. Local demo: admin@riskmodel.local / riskmodel123</p>
     <div class="auth-tabs">
       <button type="button" class="auth-tab active" id="tabLogin" onclick="setAuthTab('login')">Login</button>
       <button type="button" class="auth-tab" id="tabRegister" onclick="setAuthTab('register')">Register</button>
@@ -1487,7 +1478,7 @@ td {
   <!-- Header -->
   <header>
     <div>
-      <div class="logo">Coinflow <span>/ Risk Monitor</span></div>
+      <div class="logo">Chargeback Risk <span>Model</span></div>
     </div>
     <div class="user-bar">
       <div class="api-pill" id="apiStatus">
@@ -1501,7 +1492,7 @@ td {
 
   <!-- Upload Panel -->
   <section class="hero" style="grid-template-columns:1fr;">
-    <div class="hero-panel" style="border-radius:18px;">
+    <div class="hero-panel" style="border-radius:8px;">
       <div class="panel-top" style="display:flex;align-items:center;justify-content:space-between;gap:16px;">
         <div>
           <div class="panel-title">Chargeback Risk Analysis</div>
@@ -2127,7 +2118,7 @@ let preflightData = null;
 let chargebackMode = "inferred";
 let currentReportId = null;
 let validationScoreThreshold = 65;
-let authToken = sessionStorage.getItem("coinflow_token") || null;
+let authToken = sessionStorage.getItem("crm_token") || null;
 let currentUser = null;
 let authTab = "login";
 const chartInstances = {};
@@ -2165,7 +2156,7 @@ async function submitAuth() {
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || "Authentication failed");
     authToken = data.token;
-    sessionStorage.setItem("coinflow_token", authToken);
+    sessionStorage.setItem("crm_token", authToken);
     currentUser = data.user;
     document.getElementById("authGate").classList.add("hidden");
     document.getElementById("userEmail").textContent = data.user?.email || email;
@@ -2183,7 +2174,7 @@ async function submitAuth() {
 function logout() {
   authToken = null;
   currentUser = null;
-  sessionStorage.removeItem("coinflow_token");
+  sessionStorage.removeItem("crm_token");
   document.getElementById("authGate").classList.remove("hidden");
   document.getElementById("userEmail").textContent = "";
   clearAll();
@@ -2358,7 +2349,7 @@ async function runPreflight() {
     preflightData = null;
     document.getElementById("preflightPanel").classList.remove("visible");
     document.getElementById("analyzeBtn").disabled = true;
-    setStatus(`Preflight failed: ${err.message}. Start the backend with node coinflow-backend.js`, "error");
+    setStatus(`Preflight failed: ${err.message}. Start the backend with npm start`, "error");
     setApiStatus("offline", "Backend unavailable");
   }
 }
@@ -2940,6 +2931,8 @@ function renderReport(r) {
   document.getElementById("sExposure").textContent = "$" + ps.riskExposureUSD.toLocaleString();
   document.getElementById("summaryChip").textContent = `${ps.chargebackCount} chargebacks · ${ps.chargebackRatePercent}% rate · ${meta.scoreType || "heuristic"} scoring`;
 
+  document.getElementById("results").style.display = "block";
+
   // AI Summary
   document.getElementById("aiSummary").innerHTML = `
     <div class="ai-summary-text">${escapeHTML(ai.executiveSummary)}</div>
@@ -2977,7 +2970,6 @@ function renderReport(r) {
   }
   populateFilterDropdowns(allTxns);
   document.getElementById("filterCount").textContent = `${allTxns.length} transactions`;
-  renderComparisonCharts(r);
   renderTrendWatch(r.timeSeriesReport || {});
   renderMerchantBaselines(r.merchantBaselineReport || {});
   renderDataCoverage(r.dataCoverage || {});
@@ -2990,7 +2982,7 @@ function renderReport(r) {
   renderEnterpriseProof(r);
 
   // Country table
-  document.getElementById("countryTable").innerHTML = r.countryBreakdown.slice(0,8).map(c => `
+  document.getElementById("countryTable").innerHTML = (r.countryBreakdown || []).slice(0,8).map(c => `
     <tr>
       <td style="font-family:var(--sans)">${escapeHTML(c.countryDisplay || c.country)}</td>
       <td>${c.total ?? c.totalTransactions}</td>
@@ -2999,7 +2991,7 @@ function renderReport(r) {
     </tr>`).join("");
 
   // Merchant table
-  document.getElementById("merchantTable").innerHTML = r.merchantBreakdown.slice(0,8).map(m => `
+  document.getElementById("merchantTable").innerHTML = (r.merchantBreakdown || []).slice(0,8).map(m => `
     <tr>
       <td style="font-family:var(--sans)">${escapeHTML(m.merchant)}</td>
       <td>${m.chargebacks}</td>
@@ -3008,8 +3000,9 @@ function renderReport(r) {
     </tr>`).join("");
 
   renderTxnTable(allTxns);
-  renderCharts(r);
-  document.getElementById("results").style.display = "block";
+
+  try { renderComparisonCharts(r); } catch (e) { console.warn("Comparison charts failed:", e); }
+  try { renderCharts(r); } catch (e) { console.warn("Charts failed:", e); }
   document.getElementById("results").scrollIntoView({ behavior: "smooth" });
 }
 
@@ -3141,7 +3134,7 @@ async function downloadExport(format) {
   const a = document.createElement("a");
   a.href = url;
   const ext = format === "ml-csv" ? "csv" : format;
-  a.download = format === "ml-csv" ? `coinflow-ml-dataset-${currentReportId}.csv` : `coinflow-report.${ext}`;
+  a.download = format === "ml-csv" ? `chargeback-risk-dataset-${currentReportId}.csv` : `chargeback-risk-report.${ext}`;
   a.click();
   URL.revokeObjectURL(url);
 }
@@ -3160,7 +3153,7 @@ async function downloadMlExport() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = "coinflow-ml-data-dictionary.json";
+  a.download = "chargeback-risk-data-dictionary.json";
   a.click();
   URL.revokeObjectURL(url);
 }
@@ -3234,9 +3227,35 @@ function setCompareMode(mode) {
 
 function renderComparisonCharts(r) {
   const isMerchant = compareMode === "merchant";
-  const source     = isMerchant ? r.merchantBreakdown : r.countryBreakdown;
-  const labelField = isMerchant ? "merchant" : "country";
   const label      = isMerchant ? "Merchant" : "Country";
+
+  document.getElementById("cmpBarTitle").textContent    = `Chargeback rate by ${label.toLowerCase()}`;
+  document.getElementById("cmpVolumeTitle").textContent = `Transaction volume by ${label.toLowerCase()}`;
+  document.getElementById("cmpStackTitle").textContent  = `Chargebacks vs clean — per ${label.toLowerCase()}`;
+
+  const chartNote = (canvasId, message) => {
+    const canvas = document.getElementById(canvasId);
+    if (!canvas?.parentElement) return;
+    const existing = canvas.parentElement.querySelector(".chart-fallback");
+    if (existing) existing.remove();
+    if (!message) return;
+    const note = document.createElement("div");
+    note.className = "chart-fallback empty-state";
+    note.textContent = message;
+    canvas.parentElement.appendChild(note);
+  };
+
+  if (typeof Chart === "undefined") {
+    ["chartCmpBar", "chartCmpVolume", "chartCmpStack"].forEach(id =>
+      chartNote(id, "Charts unavailable — Chart.js did not load. Check network or ad blockers.")
+    );
+    return;
+  }
+
+  ["chartCmpBar", "chartCmpVolume", "chartCmpStack"].forEach(id => chartNote(id, null));
+
+  const source     = isMerchant ? (r.merchantBreakdown || []) : (r.countryBreakdown || []);
+  const labelField = isMerchant ? "merchant" : "country";
 
   const top = source.slice(0, 8);
   const labels    = top.map(d => d[labelField]);
@@ -3247,10 +3266,6 @@ function renderComparisonCharts(r) {
 
   const rateColor = "#bd3426";
   const volColor  = "#191713";
-
-  document.getElementById("cmpBarTitle").textContent    = `Chargeback rate by ${label.toLowerCase()}`;
-  document.getElementById("cmpVolumeTitle").textContent = `Transaction volume by ${label.toLowerCase()}`;
-  document.getElementById("cmpStackTitle").textContent  = `Chargebacks vs clean — per ${label.toLowerCase()}`;
 
   // Bar — CB rate
   if (chartInstances.cmpBar) chartInstances.cmpBar.destroy();
